@@ -85,7 +85,7 @@ body.printing #kol{display:flex;flex-direction:column;gap:7px;position:fixed;lef
 #kol .kt{font-size:8.8px;color:var(--k2)}#kol .kt b{color:var(--k1)}
 #kol .ix svg{display:block;width:146px;height:auto;color:var(--k1)}
 #kol .bwh{display:flex;gap:12px;align-items:flex-start}#kol .bwh>div{min-width:0}#kol .bwh .ix{flex:none}
-#kol .pbt{display:flex;flex-direction:column;align-items:flex-start;gap:5px}#kol .pbt .lk{--t:25px}#kol .pbt .pt{font-size:7.8px;color:var(--k1)}#kol .pbt .ub{box-shadow:0 1px 3px rgba(0,0,0,.25)!important}
+#kol .pbt{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px}#kol .pbt .lk{--h:34px;--p:4px;width:100%;column-gap:10px}#kol .pbt .ub{border-radius:8px}#kol .pbt .pt{font-size:7.4px;margin-top:3px;color:var(--k1)}#kol .pbt .ub{box-shadow:0 1px 3px rgba(0,0,0,.25)!important}
 #kol .pbt span{font-size:8.8px;line-height:1.3}#kol .pbt small{display:block;font-size:8px;color:var(--k3)}
 body.printing #map{position:relative!important;width:708px!important;height:698px!important;margin:20px!important;flex:none!important}
 #grt{display:none}
@@ -318,7 +318,7 @@ function isiKolom(){
   <div class="blk lgd"><h2>Legenda</h2><div class="leg">${gp.map(([t,r])=>`<div class="gp${r.length>9?' pj':''}"><h4>${esc(t)}</h4>${r.join('')}</div>`).join('')}</div>${dtmOn?'<div style="margin-top:4px"><h4>Tinggi DTM (rentang area data)</h4><div class="rmp"></div><div class="rl"><span>102 m</span><span>155</span><span>208 m</span></div></div>':''}${on('c-demnas')?`<div style="margin-top:4px"><h4>DEMNAS (BIG, ±8 m)</h4><div class="rmp"></div><div class="rl"><span>0 m</span><span>230</span><span>460 m</span></div></div>`:''}</div>
   <div class="blk kt"><b>Proyeksi:</b> WGS 84 / UTM zona 50S (EPSG:32750)<br><b>Sistem grid:</b> Grid geografis WGS 84<br><b>Sumber:</b> Survei toponimi 4 Sep 2026 · Digitasi ortofoto 1 Des 2026 · DTM foto udara · Batas wilayah: BIG, Batas Kelurahan/Desa 1:10.000${on('c-demnas')?' · '+DEMNAS_KET:''}${dasar}<br><b>Tahun:</b> ${TAHUN}</div>
   <div class="blk bwh">${lo?`<div class="ix"><h2>Peta indeks Kab. Kutai Barat</h2>${indeksKoordinat(lo)}</div>`:''}
-  <div class="pbt">${($('#info .by .lk')||{outerHTML:''}).outerHTML}<span><b>Dibuat oleh</b><br>Yunan Aryagama, Farihin Alwi, Muhammad Fiqia Akbar</span></div></div>`;
+  <div class="pbt">${($('#info .by .lk')||{outerHTML:''}).outerHTML}<span><b>Dibuat oleh</b><span class="nmp"><i>Yunan Aryagama,</i> <i>Farihin Alwi,</i> <i>Muhammad Fiqia Akbar</i></span></span></div></div>`;
   /* Perkecil bertahap sampai semuanya muat; langkah terakhir memakai tiga kolom lalu menyusutkan seluruh kolom. */
   const muat=()=>k.scrollHeight<=k.clientHeight+.5&&k.scrollWidth<=k.clientWidth+.5&&k.lastElementChild.getBoundingClientRect().bottom<=k.getBoundingClientRect().bottom+.5;
   k.style.zoom='';k.style.setProperty('--kl',2);k.style.setProperty('--ut',(window.arahPeta?window.arahPeta():0)+'deg');let f=9.4;k.style.setProperty('--fs',f+'px');

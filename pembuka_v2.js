@@ -13,7 +13,7 @@ const css=`
 #pv2 .src{position:absolute;right:22px;top:16px;max-width:min(420px,60vw);text-align:right;font-size:10px;line-height:1.4;opacity:.55}
 #pv2 .isi{position:absolute;left:clamp(28px,6vw,96px);top:50%;transform:translateY(-50%);width:min(620px,47vw);display:flex;flex-direction:column;align-items:flex-start}
 #pv2 .m{opacity:0}
-#pv2 .lgb{--t:64px}#pv2 .lgb .pt{justify-self:start;text-align:left;font-size:12.5px;color:#e9f3f0}#pv2 .lgb{--sep:rgba(255,255,255,.4)}#pv2 .lgb .ub{opacity:0}
+#pv2 .lgb{--h:84px;--p:12px;width:356px;max-width:100%}#pv2 .lgb .pt{font-size:12.5px;color:#e9f3f0}#pv2 .lgb{--sep:rgba(255,255,255,.4)}#pv2 .lgb .ub{opacity:0}
 #pv2 h1{margin:30px 0 0 -.03em;font-weight:700;font-size:clamp(32px,4.2vw,60px);letter-spacing:-.02em;line-height:1.05}
 #pv2 h1 span{display:inline-block}
 #pv2 .ga{width:56px;height:4px;border-radius:2px;background:var(--aksen);margin:19px 0;transform-origin:0 50%}
@@ -37,19 +37,19 @@ const css=`
 @media (max-width:760px){
  #pv2 .isi{left:20px;right:20px;width:auto;top:auto;bottom:66px;transform:none}
  #pv2 .gl{background:linear-gradient(0deg,rgba(3,14,12,.94) 56%,rgba(3,14,12,.45) 68%,rgba(3,14,12,0) 78%)}#pv2 .src{right:14px;left:14px;max-width:none;top:auto;bottom:8px;text-align:left;font-size:8.5px;padding-right:110px}#pv2 .st{bottom:40px}
- #pv2 .lgb{--t:48px}#pv2 .lgb .pt{font-size:10.5px}
+ #pv2 .lgb{--h:66px;--p:9px;width:290px}#pv2 .lgb .pt{font-size:12px}
  #pv2 h1{margin-top:20px}#pv2 .ga{margin:18px 0}
  #pv2 .sj span:first-child{display:block}#pv2 .sj span:first-child+i{display:none}
  #pv2 .pb{font-size:16px;margin-top:32px}#pv2 .pb i,#pv2 .pb wbr{display:none}#pv2 .pb span{display:block}
  #pv2 .ak{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:20px;width:100%}#pv2 .ak div{min-width:0;padding:7px 9px}#pv2 .ak b{font-size:18px}#pv2 .ak span{font-size:10.5px}
  #pv2 .st{left:20px}
 }
-@media (max-height:620px){#pv2 .lgb{--t:44px}#pv2 h1{margin-top:14px;font-size:clamp(32px,4.2vw,50px)}#pv2 .ga{margin:12px 0}#pv2 .pb{margin-top:16px}#pv2 .ak{margin-top:14px}}
+@media (max-height:620px){#pv2 .lgb{--h:58px;--p:8px;width:290px}#pv2 h1{margin-top:14px;font-size:clamp(32px,4.2vw,50px)}#pv2 .ga{margin:12px 0}#pv2 .pb{margin-top:16px}#pv2 .ak{margin-top:14px}}
 @media (prefers-reduced-motion:reduce){#pv2 .m,#pv2 .lgb .ub,#pv2 .gl{opacity:1!important}}
 @media print{#pv2{display:none!important}}
 `;
 document.head.insertAdjacentHTML('beforeend','<style>'+css+'</style>');
-document.body.insertAdjacentHTML('afterbegin','<div id="pv2" role="dialog" aria-modal="true" aria-label="Pembuka"><canvas aria-hidden="true"></canvas><div class="gl"></div><div class="src">Batas: Natural Earth 1:10m (domain publik). Di data ini Kalimantan Utara masih tergabung dalam Kalimantan Timur.</div><div class="isi"><div class="lk lgb m"><span class="ub u1"><img src="logo/upi.svg" alt="Logo UPI" onerror="this.parentNode.remove()"></span><i class="hb" aria-hidden="true"></i><span class="ub u2"><img src="logo/xcel.webp" alt="Logo Xcel Dynamics" onerror="this.parentNode.remove()"></span><em class="pt">Universitas Pendidikan Indonesia · Xcel Dynamics</em></div><h1 class="m"><span>Peta</span> <span>Rupabumi</span></h1><div class="ga m" aria-hidden="true"></div><div class="sj m"><span>Kecamatan Barong Tongkok</span><i>·</i><wbr><span>Kabupaten Kutai Barat</span><i>·</i><wbr><span>2026</span></div><div class="pb m"><small>Dibuat oleh</small><span>Yunan Aryagama</span><i>•</i><wbr><span>Farihin Alwi</span><i>•</i><wbr><span>Muhammad Fiqia Akbar</span></div><div class="ak"></div></div><div class="st" role="status">Memuat…</div><button type="button" class="lw">Lewati</button><div class="mt"><i></i></div></div>');
+document.body.insertAdjacentHTML('afterbegin','<div id="pv2" role="dialog" aria-modal="true" aria-label="Pembuka"><canvas aria-hidden="true"></canvas><div class="gl"></div><div class="src">Batas: Natural Earth 1:10m (domain publik). Di data ini Kalimantan Utara masih tergabung dalam Kalimantan Timur.</div><div class="isi"><div class="lk lgb m"><span class="ub u1"><img src="logo/upi.svg" alt="Logo UPI" onerror="this.parentNode.remove()"></span><i class="hb" aria-hidden="true"></i><span class="ub u2"><img src="logo/xcel.webp" alt="Logo Xcel Dynamics" onerror="this.parentNode.remove()"></span><em class="pt">Universitas Pendidikan Indonesia</em><em class="pt">Xcel Dynamics</em></div><h1 class="m"><span>Peta</span> <span>Rupabumi</span></h1><div class="ga m" aria-hidden="true"></div><div class="sj m"><span>Kecamatan Barong Tongkok</span><i>·</i><wbr><span>Kabupaten Kutai Barat</span><i>·</i><wbr><span>2026</span></div><div class="pb m"><small>Dibuat oleh</small><span>Yunan Aryagama</span><i>•</i><wbr><span>Farihin Alwi</span><i>•</i><wbr><span>Muhammad Fiqia Akbar</span></div><div class="ak"></div></div><div class="st" role="status">Memuat…</div><button type="button" class="lw">Lewati</button><div class="mt"><i></i></div></div>');
 const box=document.getElementById('pv2'),cv=box.querySelector('canvas'),g=cv.getContext('2d'),q=s=>box.querySelector(s);
 q('.lw').focus({preventScroll:true});
 const punya=f=>{try{return f();}catch(e){return false;}};
@@ -154,7 +154,7 @@ function masuk(){
   const M=(e,mulai,lama,dari)=>{if(!e)return;e.animate([{opacity:0,transform:dari},{opacity:1,transform:'none'}],{delay:mulai*1000,duration:lama*1000,easing:HALUS,fill:'both'});};
   M(q('.gl'),2.3,1.3,'none');
   M(q('.lgb'),2.5,.5,'none');
-  const u=box.querySelectorAll('.lgb .ub');M(u[0],2.5,1,'translateY(26px) scale(.82)');M(u[1],2.66,1,'translateY(26px) scale(.82)');M(q('.lgb .hb'),2.95,.8,'scaleY(.2)');M(q('.lgb .pt'),3.05,.8,'translateY(10px)');
+  const u=box.querySelectorAll('.lgb .ub');M(u[0],2.5,1,'translateY(26px) scale(.82)');M(u[1],2.66,1,'translateY(26px) scale(.82)');M(q('.lgb .hb'),2.95,.8,'scaleY(.2)');box.querySelectorAll('.lgb .pt').forEach(e=>M(e,3.05,.8,'translateY(10px)'));
   u.forEach((e,i)=>{const k=document.createElement('b');k.style.cssText='position:absolute;top:-20%;bottom:-20%;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,214,120,.6),transparent);opacity:0';e.appendChild(k);k.animate([{opacity:1,transform:'translateX(0) skewX(-14deg)'},{opacity:1,transform:'translateX(520%) skewX(-14deg)'}],{delay:3300+i*260,duration:1300,easing:'cubic-bezier(.4,0,.2,1)'});});
 M(q('h1'),3,.95,'translateY(26px)');M(q('.ga'),3.3,.8,'translateY(10px) scaleX(0)');
   M(q('.sj'),3.5,.9,'translateY(16px)');M(q('.pb'),3.8,.9,'translateY(16px)');kartu.forEach((e,i)=>M(e,4.1+i*.14,.9,'translateY(18px)'));
