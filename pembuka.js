@@ -19,13 +19,13 @@ const css=`
 #pmb .mt i::after{content:"";display:block;height:100%;width:var(--p,4%);background:#fff;border-radius:3px;transition:width .35s}
 #pmb .mt span{display:block;margin-top:7px;font-size:12px;opacity:.85;min-height:17px}
 #pmb button{position:absolute;right:18px;bottom:18px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.14);color:#fff;border-radius:22px;padding:8px 18px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
-#pmb button:focus-visible{outline:2px solid #ffc078;outline-offset:2px}
+#pmb button:focus-visible{outline:2px solid #bff7ec;outline-offset:2px}
 @media (max-width:760px){#pmb .lg img{height:46px}#pmb .lg{padding:10px 16px;gap:13px}#pmb .lg img+img{padding-left:13px}}
 @media (prefers-reduced-motion:reduce){#pmb{transition:none}#pmb .mt i::after{transition:none}}
 @media print{#pmb{display:none!important}}
 `;
 document.head.insertAdjacentHTML('beforeend','<style>'+css+'</style>');
-document.body.insertAdjacentHTML('afterbegin','<div id="pmb" role="dialog" aria-modal="true" aria-label="Pembuka"><div class="lg"><img src="logo/upi.svg" alt="Logo UPI"><img src="logo/xcel.webp" alt="Logo Xcel Dynamics"></div><h1>Peta Rupabumi dan Toponimi Segmen Sendawar</h1><div class="sj">Koridor Bangkanai–Melak · Kabupaten Kutai Barat · 2026</div><div class="pbt"><b>Dibuat oleh</b>Yunan Aryagama, Farihin Alwi, Muhammad Fiqia Akbar</div><div class="mt"><i></i><span role="status">Memuat…</span></div><button type="button">Lewati</button></div>');
+document.body.insertAdjacentHTML('afterbegin','<div id="pmb" role="dialog" aria-modal="true" aria-label="Pembuka"><div class="lg"><img src="logo/upi.svg" alt="Logo UPI"><img src="logo/xcel.webp" alt="Logo Xcel Dynamics"></div><h1>Peta Rupabumi</h1><div class="sj">Kecamatan Barong Tongkok · Kabupaten Kutai Barat · 2026 · 2026</div><div class="pbt"><b>Dibuat oleh</b>Yunan Aryagama, Farihin Alwi, Muhammad Fiqia Akbar</div><div class="mt"><i></i><span role="status">Memuat…</span></div><button type="button">Lewati</button></div>');
 const box=document.getElementById('pmb'),bar=box.querySelector('.mt i'),tx=box.querySelector('.mt span'),t0=performance.now();
 let selesai=false,dtmSiap=false,dtmDiikuti=false,jam=0;
 box.querySelector('button').focus({preventScroll:true});

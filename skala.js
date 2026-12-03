@@ -24,8 +24,8 @@ const css=`
 .skl .bb{display:flex;align-items:center;gap:6px;margin-bottom:8px}
 .skl .bb input{width:92px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:4px 7px;font:inherit}
 .skl .pr{font-size:11px;color:var(--muted);line-height:1.4}
-.skl .pr b{color:#c2410c}
-:root[data-theme="dark"] .skl .pr b{color:#ffa94d}
+.skl .pr b{color:var(--acc)}
+:root[data-theme="dark"] .skl .pr b{color:#6fe3d2}
 @media screen and (max-width:760px){.skl .buka{padding:3px 6px;gap:6px}.skl .pnl{width:min(250px,calc(100vw - 24px))}}
 @media print{.skl .pnl,.skl .rs{display:none!important}.skl .ctk{display:block;font-weight:700;white-space:nowrap}.skl .buka{box-shadow:none}}
 `;

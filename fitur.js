@@ -12,12 +12,12 @@ const css=`
 .qc-f button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:20px;padding:3px 10px;font-size:12px;font-weight:600;cursor:pointer}
 .qc-f button[aria-pressed=true]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
 ul.qc{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-ul.qc li{background:var(--panel);border:1px solid var(--line);border-left:4px solid #e8590c;border-radius:10px;padding:8px 10px;cursor:pointer}
-ul.qc li.lv2{border-left-color:#f2b705}ul.qc li.lv3{border-left-color:#8a9391}
+ul.qc li{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:8px 10px;cursor:pointer}
+ul.qc li.lv2{border-left-color:#5fb39f}ul.qc li.lv3{border-left-color:#8a9391}
 ul.qc li:hover,ul.qc li:focus{border-color:var(--acc);outline:none}
 ul.qc b{font-size:13px}ul.qc .k{font-size:11px;color:var(--muted)}
 ul.qc .m{font-size:12px;margin-top:3px}
-ul.qc .m em{font-style:normal;font-weight:700;color:#c2410c}
+ul.qc .m em{font-style:normal;font-weight:700;color:var(--acc)}
 .qc-ok{background:var(--acc-soft);border-radius:10px;padding:10px;font-size:12.5px}
 /* alat */
 .tools{display:flex;flex-direction:column;background:var(--panel);border-radius:10px;box-shadow:var(--shadow);overflow:hidden}
@@ -80,7 +80,7 @@ body.printing #kol{display:flex;flex-direction:column;gap:7px;position:fixed;lef
 #kol .sw{width:11px;height:8px;flex:none;border:.6px solid var(--k3);border-radius:1.5px;margin:0}
 #kol .badge{width:11px;height:11px;flex:none}#kol .badge svg{width:7px;height:7px}
 #kol .ln{width:18px;flex:none;border-top-width:2px}
-#kol .rmp{height:8px;border-radius:2px;background:linear-gradient(90deg,#0000ff,#00a2ff,#00ffa0,#3cdc00,#ffff00,#ff9a00,#ff0000);background-size:191.5% 100%;background-position:99% 0}
+#kol .rmp{height:8px;border-radius:2px;background:linear-gradient(90deg,#e5f5e0,#b5e0ab,#74c476,#2f9e57,#00512d)}
 #kol .rl{display:flex;justify-content:space-between}
 #kol .kt{font-size:8.8px;color:var(--k2)}#kol .kt b{color:var(--k1)}
 #kol .ix svg{display:block;width:146px;height:auto;color:var(--k1)}
@@ -108,14 +108,14 @@ document.head.insertAdjacentHTML('beforeend','<style>'+css+'</style>');
 /* ================= 1. Pemeriksaan nama ================= */
 const nav=$('nav[role=tablist]');
 nav.insertAdjacentHTML('beforeend','<button role="tab" aria-selected="false" data-t="periksa"><svg class="i" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/></svg>Periksa</button>');
-$('#t-tentang').insertAdjacentHTML('beforebegin','<section class="tab" id="t-periksa"><h2>Pemeriksaan nama toponimi</h2><p class="note" style="margin:0 2px 8px">Daftar otomatis untuk dicek ulang sebelum laporan. Ini hanya tanda, bukan kesalahan pasti. Klik satu baris untuk membuka titiknya.</p><div class="qc-sum" id="qc-sum"></div><div class="qc-f" id="qc-f"></div><div class="dl"><button id="qc-csv"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Unduh daftar (CSV)</button></div><ul class="qc" id="qc-list"></ul></section>');
+$('#t-tentang').insertAdjacentHTML('beforebegin','<section class="tab" id="t-periksa"><h2>Pemeriksaan nama toponimi</h2><p class="note" style="margin:0 2px 8px">Daftar otomatis untuk dicek ulang sebelum laporan. Ini hanya tanda, bukan kesalahan pasti. Klik satu baris untuk membuka titiknya.</p><div class="qc-sum" id="qc-sum"></div><div class="qc-f" id="qc-f"></div><ul class="qc" id="qc-list"></ul></section>');
 nav.querySelectorAll('button').forEach(b=>b.onclick=()=>{nav.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id==='t-'+b.dataset.t));});
 
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
 function lev(a,b){if(a===b)return 0;const m=a.length,n=b.length;if(Math.abs(m-n)>2)return 9;let p=Array.from({length:n+1},(_,j)=>j);
   for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c;}return p[n];}
 const LV={1:'Perlu dicek',2:'Saran',3:'Info'};
-const CAT={eja:'Ejaan berbeda',hilang:'Nama spesifik tidak ada di nama',unsur:'Unsur tidak cocok',ulang:'Huruf berulang',tanda:'Tanda baca / spasi',kapital:'Huruf kapital',ganda:'Nama ganda',kosong:'Data kosong',dtm:'Tanpa tinggi DTM'};
+const CAT={eja:'Ejaan berbeda',hilang:'Nama spesifik tidak ada di nama',unsur:'Unsur tidak cocok',ulang:'Huruf berulang',tanda:'Tanda baca / spasi',kapital:'Huruf kapital',ganda:'Nama ganda',singkatan:'Mengandung singkatan',kosong:'Data kosong',dtm:'Tanpa tinggi DTM'};
 let ISSUES=[],qcFilter=null;
 window.hasilPeriksa=()=>TOP.length&&ISSUES.length?ISSUES:null; // dipakai popup_v2.js
 function runQC(){
@@ -137,6 +137,8 @@ function runQC(){
     if(/gereja|masjid|musholla|pura|vihara/.test(gn)&&!/gereja|masjid|musholla|pura|vihara|ibadah/i.test(u))add(p,'unsur',2,`Generik tempat ibadah tetapi unsur “${esc(u)}”.`);
     // huruf berulang
     [p.nama,p.spesifik].forEach(s=>{const m=String(s||'').match(/([A-Za-z])\1\1/);if(m&&!/^[IVXivx]+$/.test(m[0]))add(p,'ulang',1,`Huruf <em>${esc(m[0])}</em> di “${esc(s)}”.`);});
+    // singkatan yang belum dipanjangkan
+    const sk=String(p.nama||'').match(/\b(JL|JLN|GG|KM|ST|CV|UD|GOR|KSP|SPBU|SD|SDN|SMP|SMPN|SMA|SMAN|SMK|SMKN|MI|MTS|MA|TK|PAUD|RS|RSUD|GKII|GBI|GKKA|GPDI|GPIB|HKBP|PIKI|PDIP|PUPR|BKAD|BPBD|DISHUB|DISPAR|DISPORA|BAPENDA|BAPPEDA|DEKRANASDA|KEHATI|POLSEK|POLRES|KORAMIL|RESMOB|PONPES|PUSKESMAS)\b/i);if(sk)add(p,'singkatan',2,`Masih memuat singkatan <em>${esc(sk[0])}</em>.`);
     // tanda baca / spasi
     if(/\.[A-Za-z]/.test(p.nama))add(p,'tanda',2,`Tidak ada spasi setelah titik: “${esc(p.nama)}”.`);
     if(/\s{2,}|^\s|\s$/.test(p.nama||''))add(p,'tanda',2,'Spasi ganda atau spasi di awal/akhir nama.');
@@ -158,9 +160,6 @@ function drawQC(){
   $('#qc-list').innerHTML=L.length?L.map(i=>`<li tabindex="0" class="lv${i.lv}" data-k="${esc(i.kode)}"><b>${esc(i.nama)}</b> <span class="k">· ${esc(i.kode)} · ${CAT[i.cat]} · ${LV[i.lv]}</span><div class="m">${i.msg}</div></li>`).join(''):'<li class="qc-ok" style="border:0">Tidak ada tanda pada kategori ini.</li>';
   $('#qc-list').querySelectorAll('li[data-k]').forEach(li=>{const go=()=>{const m=markers[li.dataset.k];if(!m)return;map.setView(m.getLatLng(),Math.max(map.getZoom(),18));m.openPopup();if(innerWidth<=760&&typeof setMin==='function')setMin(true);};li.onclick=go;li.onkeydown=e=>{if(e.key==='Enter')go();};});
 }
-$('#qc-csv').onclick=()=>{const q=v=>{v=String(v??'').replace(/<[^>]+>/g,'');return /[",\n;]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};
-  const rows=ISSUES.map(i=>[i.kode,i.nama,CAT[i.cat],LV[i.lv],i.msg].map(q).join(';'));
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿kode;nama;kategori;tingkat;keterangan\n'+rows.join('\n')],{type:'text/csv'}));a.download='pemeriksaan_toponimi.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);};
 (function wait(){if(typeof TOP!=='undefined'&&TOP.length){ISSUES=runQC();drawQC();}else setTimeout(wait,300);})();
 
 /* ================= 2–4. Alat di peta ================= */
@@ -215,15 +214,16 @@ window.saringPeriksa=c=>{if(c===undefined)return qcFilter;qcFilter=c&&CAT[c]?c:n
 
 /* ---- Profil ---- */
 async function makeProfile(){
+  const cek=k=>document.getElementById(k).checked,pakaiDemnas=cek('c-demnas')&&!cek('c-dtm'),SB=pakaiDemnas?'DEMNAS':'DTM';
   const P=pts.slice();const total=lenOf(P);if(total<=0)return;
   const N=Math.min(400,Math.max(40,Math.round(total/2)));const step=total/N;
-  prof.innerHTML='<div class="hd"><b>Profil ketinggian</b><span class="st">Membaca DTM…</span></div>';if(innerWidth<=760&&typeof setMin==='function')setMin(true);prof.classList.add('on');mbox.classList.remove('on');
+  prof.innerHTML='<div class="hd"><b>Profil ketinggian</b><span class="st">Membaca '+SB+'…</span></div>';if(innerWidth<=760&&typeof setMin==='function')setMin(true);prof.classList.add('on');mbox.classList.remove('on');
   L.DomEvent.disableClickPropagation(prof);L.DomEvent.disableScrollPropagation(prof);
   const U=P.map(utm);const seg=[];let acc=0;for(let i=1;i<U.length;i++){const l=Math.hypot(U[i][0]-U[i-1][0],U[i][1]-U[i-1][1]);seg.push([acc,l,i]);acc+=l;}
   const S=[];for(let k=0;k<=N;k++){const d=k*step;let s=seg.find(x=>d<=x[0]+x[1])||seg[seg.length-1];const t=s[1]?(d-s[0])/s[1]:0;const a=P[s[2]-1],b=P[s[2]];
-    const ll=L.latLng(a.lat+(b.lat-a.lat)*t,a.lng+(b.lng-a.lng)*t);S.push({d,ll,z:await dtmAt(ll)});}
+    const ll=L.latLng(a.lat+(b.lat-a.lat)*t,a.lng+(b.lng-a.lng)*t);S.push({d,ll,z:await (pakaiDemnas?demnasAt:dtmAt)(ll)});}
   const V=S.filter(s=>s.z!=null);
-  if(!V.length){prof.innerHTML='<div class="hd"><b>Profil ketinggian</b><span class="st">Garis berada di luar cakupan DTM.</span><button type="button">Tutup</button></div>';prof.querySelector('button').onclick=()=>{prof.classList.remove('on');drawM();};return;}
+  if(!V.length){prof.innerHTML='<div class="hd"><b>Profil ketinggian</b><span class="st">Garis berada di luar cakupan '+SB+'.</span><button type="button">Tutup</button></div>';prof.querySelector('button').onclick=()=>{prof.classList.remove('on');drawM();};return;}
   const zmin=Math.min(...V.map(s=>s.z)),zmax=Math.max(...V.map(s=>s.z));let up=0,dn=0;for(let i=1;i<V.length;i++){const dz=V[i].z-V[i-1].z;dz>0?up+=dz:dn-=dz;}
   let W=700,H=150;const ml=40,mr=22,mt=10,mb=22;const lo=Math.floor(zmin-2),hi=Math.ceil(zmax+2);
   const X=d=>ml+(W-ml-mr)*d/total,Y=z=>mt+(H-mt-mb)*(1-(z-lo)/(hi-lo||1));
@@ -233,8 +233,8 @@ async function makeProfile(){
   const yt=[lo,(lo+hi)/2,hi].map(z=>`<line x1="${ml}" x2="${W-mr}" y1="${Y(z)}" y2="${Y(z)}" stroke="currentColor" opacity=".12"/><text x="${ml-5}" y="${Y(z)+3.5}" font-size="10" text-anchor="end" fill="currentColor" opacity=".7">${fmt(z,0)}</text>`).join('');
   const xt=(W<480?[0,.5,1]:[0,.25,.5,.75,1]).map(f=>`<text x="${X(total*f)+(f===1?mr-4:0)}" y="${H-6}" font-size="10" text-anchor="${f===0?'start':f===1?'end':'middle'}" fill="currentColor" opacity=".7">${fLen(total*f)}</text>`).join('');
   return `${yt}<path d="${area}" fill="#0e6b63" opacity=".18"/><path d="${path}" fill="none" stroke="#0e6b63" stroke-width="2" vector-effect="non-scaling-stroke"/><text x="4" y="${mt+8}" font-size="10" fill="currentColor" opacity=".7">m</text>${xt}<line id="pcur" y1="${mt}" y2="${H-mb}" stroke="#e8590c" stroke-width="1.5" vector-effect="non-scaling-stroke" style="display:none"/>`;};
-  prof.innerHTML=`<div class="hd"><b>Profil ketinggian</b><span class="st">Panjang ${fLen(total)} · tinggi ${fmt(zmin,1)}–${fmt(zmax,1)} m · naik ${fmt(up,1)} m · turun ${fmt(dn,1)} m</span><button type="button" data-a="csv">CSV</button><button type="button" data-a="tutup" style="margin-left:6px">Tutup</button></div>
-  <svg role="img" aria-label="Grafik profil ketinggian"></svg><div class="tt" id="ptt">Arahkan atau sentuh grafik untuk melihat titiknya di peta. Bagian tanpa garis berada di luar cakupan DTM.</div>`;
+  prof.innerHTML=`<div class="hd"><b>Profil ketinggian ${SB}</b><span class="st">${pakaiDemnas?'DEMNAS BIG ±8 m, bukan hasil survei ini · ':''}Panjang ${fLen(total)} · tinggi ${fmt(zmin,1)}–${fmt(zmax,1)} m · naik ${fmt(up,1)} m · turun ${fmt(dn,1)} m</span><button type="button" data-a="tutup" style="margin-left:6px">Tutup</button></div>
+  <svg role="img" aria-label="Grafik profil ketinggian"></svg><div class="tt" id="ptt">Arahkan atau sentuh grafik untuk melihat titiknya di peta. Bagian tanpa garis berada di luar cakupan ${SB}.</div>`;
   const svg=prof.querySelector('svg'),tt=prof.querySelector('#ptt');let cur,best0=null;
   const gambar=()=>{const r=svg.getBoundingClientRect();if(!r.width||!r.height)return;W=r.width;H=r.height;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=isi();cur=svg.querySelector('#pcur');if(best0){cur.setAttribute('x1',X(best0.d));cur.setAttribute('x2',X(best0.d));cur.style.display='';}};
   gambar();if(profRO)profRO.disconnect();profRO=new ResizeObserver(gambar);profRO.observe(svg);
@@ -244,8 +244,6 @@ async function makeProfile(){
     if(!hoverM)hoverM=L.circleMarker(best.ll,{radius:6,color:'#fff',weight:2,fillColor:'#e8590c',fillOpacity:1,interactive:false}).addTo(grp);else hoverM.setLatLng(best.ll);};
   svg.addEventListener('mousemove',mv);svg.addEventListener('touchmove',e=>{mv(e);e.preventDefault();},{passive:false});svg.addEventListener('touchstart',mv,{passive:true});
   prof.querySelector('[data-a=tutup]').onclick=()=>{prof.classList.remove('on');hoverM=null;drawM();};
-  prof.querySelector('[data-a=csv]').onclick=()=>{const rows=S.map(s=>[s.d.toFixed(1),s.z==null?'':s.z.toFixed(2),s.ll.lat.toFixed(7),s.ll.lng.toFixed(7)].concat(utm(s.ll).map(v=>v.toFixed(1))).join(';').replace(/\./g,','));
-    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿jarak_m;tinggi_m;lintang;bujur;x_utm50s;y_utm50s\n'+rows.join('\n')],{type:'text/csv'}));a.download='profil_ketinggian.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);};
   hoverM=null;
 }
 
@@ -290,11 +288,11 @@ function gambarKoordinat(){
 }
 /* Peta indeks: bingkai, centang, dan label kecil di tepinya. Skala sama dengan peta indeks di layar (180 x 116). */
 function indeksKoordinat(lo){
-  const x0=115.10,y0=-.61,sk=Math.min(168/(115.83-x0),90/(-.19-y0)),X=o=>6+(o-x0)*sk,Y=a=>110-(a-y0)*sk,isi=lo.innerHTML.replace(/<text[^>]*>Peta indeks[^<]*<\/text>/,'');
+  const I=window.INDEKS,x0=I.x0,y0=I.y0,sk=I.s,deret=(a,b)=>{const o=[];for(let v=Math.ceil(a+.1);v<=b-.1;v++)o.push(v);return o;},X=o=>6+(o-x0)*sk,Y=a=>110-(a-y0)*sk,isi=lo.innerHTML.replace(/<text[^>]*>Peta indeks[^<]*<\/text>/,'');
   let t='<rect x="0" y="16" width="180" height="100" fill="none" stroke="currentColor" stroke-width=".9"/>';
-  if(gridCetak!=='mati'){for(const o of [115.25,115.5,115.75])t+=`<line x1="${X(o)}" x2="${X(o)}" y1="113" y2="119" stroke="currentColor" stroke-width=".8"/><text class="kr" x="${X(o)}" y="127" font-size="8" text-anchor="middle">${dms(o*3600,true)}</text>`;
-    for(const a of [-.25,-.5]){const y=Y(a);t+=`<line x1="3" x2="-3" y1="${y}" y2="${y}" stroke="currentColor" stroke-width=".8"/><text class="kr" x="-9" y="${y}" font-size="8" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 -9 ${y})">${dms(a*3600,false)}</text>`;}}
-  return `<svg viewBox="-16 13 200 117" role="img" aria-label="Peta indeks koridor">${isi}${t}</svg>`;
+  if(gridCetak!=='mati'){for(const o of deret(I.x0,I.x1))t+=`<line x1="${X(o)}" x2="${X(o)}" y1="113" y2="119" stroke="currentColor" stroke-width=".8"/><text class="kr" x="${X(o)}" y="127" font-size="8" text-anchor="middle">${dms(o*3600,true)}</text>`;
+    for(const a of deret(I.y0,I.y1)){const y=Y(a);t+=`<line x1="3" x2="-3" y1="${y}" y2="${y}" stroke="currentColor" stroke-width=".8"/><text class="kr" x="-9" y="${y}" font-size="8" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 -9 ${y})">${dms(a*3600,false)}</text>`;}}
+  return `<svg viewBox="-16 13 200 117" role="img" aria-label="Peta indeks Kabupaten Kutai Barat">${isi}${t}</svg>`;
 }
 /* Isi kolom kanan. Legenda hanya memuat kelas yang tampil di luas cetak dan lapisan yang aktif. */
 function isiKolom(){
@@ -302,7 +300,8 @@ function isiKolom(){
   const B=map.getBounds(),on=id=>{const c=document.getElementById(id);return c&&c.checked;},gp=[];
   if(on('c-topo')){const ada=new Set(shown().filter(f=>B.contains([f.geometry.coordinates[1],f.geometry.coordinates[0]])).map(f=>f.properties.kelompok));
     const r=Object.keys(KCOL).filter(x=>ada.has(x)).map(x=>`<div class="r">${badge(x)}<span>${esc(x.replace(' (jalan, jembatan)',''))}</span></div>`);if(r.length)gp.push(['Titik toponimi',r]);}
-  const gr=[];if(on('c-aoi'))gr.push('<div class="r"><span class="ln" style="border-top:2px dashed #0e6b63"></span><span>Batas area segmen</span></div>');
+  const gr=[];if(on('c-aoi'))gr.push('<div class="r"><span class="ln" style="border-top:2px dashed #0e6b63"></span><span>Batas area data</span></div>');
+  if(on('c-kec'))gr.push('<div class="r"><span class="ln kc"></span><span>Batas kecamatan</span></div>');if(on('c-desa'))gr.push('<div class="r"><span class="ln ds"></span><span>Batas desa/kelurahan</span></div>');
   if(on('c-jalan'))gr.push('<div class="r"><span class="ln" style="border-top:2px dashed #b35c00"></span><span>Nama jalan</span></div>');
   if(on('c-garis'))gr.push('<div class="r"><span class="ln" style="border-top:2px solid #5a1f1c"></span><span>Garis digitasi asli</span></div>');
   if(gr.length)gp.push(['Garis',gr]);
@@ -314,11 +313,11 @@ function isiKolom(){
   const c=map.getCenter(),lebar=748*40075016.686*Math.cos(c.lat*Math.PI/180)/(256*2**map.getZoom()),skala=lebar/(BINGKAI_MM/1000),mpx=lebar/748;
   let pj=window.bilahPilihan?window.bilahPilihan():0;if(!pj||pj/mpx>200||pj/mpx<20){const mk=150*mpx,d=10**Math.floor(Math.log10(mk));pj=[5,2,1].map(x=>x*d).find(v=>v<=mk);}
   const tj=pj>=1000?fmt(pj/1000,pj%1000?1:0)+' km':fmt(pj)+' m',ut=$('.north svg'),lo=$('#loc svg');
-  k.innerHTML=`<div><h1>${esc(JUDUL)}</h1><div class="sb">Koridor Bangkanai–Melak · Kab. Kutai Barat, Kalimantan Timur</div></div>
+  k.innerHTML=`<div><h1>${esc(JUDUL)}</h1><div class="sb">Kecamatan Barong Tongkok · Kabupaten Kutai Barat · ${TAHUN}</div></div>
   <div class="blk as"><div class="ut">${ut?ut.outerHTML:''}U</div><div><b class="s">Skala 1:${fmt(Math.round(skala))}</b><div class="bl" style="width:${(pj/mpx).toFixed(1)}px"></div><div class="lbb" style="width:${(pj/mpx).toFixed(1)}px"><span>0</span><span>${tj}</span></div></div></div>
-  <div class="blk lgd"><h2>Legenda</h2><div class="leg">${gp.map(([t,r])=>`<div class="gp${r.length>9?' pj':''}"><h4>${esc(t)}</h4>${r.join('')}</div>`).join('')}</div>${dtmOn?'<div style="margin-top:4px"><h4>Tinggi DTM (rentang segmen)</h4><div class="rmp"></div><div class="rl"><span>102 m</span><span>155</span><span>208 m</span></div></div>':''}</div>
-  <div class="blk kt"><b>Proyeksi:</b> WGS 84 / UTM zona 50S (EPSG:32750)<br><b>Sistem grid:</b> Grid geografis WGS 84<br><b>Sumber:</b> Survei toponimi 4 Sep 2026 · Digitasi ortofoto 1 Des 2026 · DTM foto udara${dasar}<br><b>Tahun:</b> ${TAHUN}</div>
-  <div class="blk bwh">${lo?`<div class="ix"><h2>Peta indeks koridor</h2>${indeksKoordinat(lo)}</div>`:''}
+  <div class="blk lgd"><h2>Legenda</h2><div class="leg">${gp.map(([t,r])=>`<div class="gp${r.length>9?' pj':''}"><h4>${esc(t)}</h4>${r.join('')}</div>`).join('')}</div>${dtmOn?'<div style="margin-top:4px"><h4>Tinggi DTM (rentang area data)</h4><div class="rmp"></div><div class="rl"><span>102 m</span><span>155</span><span>208 m</span></div></div>':''}${on('c-demnas')?`<div style="margin-top:4px"><h4>DEMNAS (BIG, ±8 m)</h4><div class="rmp"></div><div class="rl"><span>0 m</span><span>230</span><span>460 m</span></div></div>`:''}</div>
+  <div class="blk kt"><b>Proyeksi:</b> WGS 84 / UTM zona 50S (EPSG:32750)<br><b>Sistem grid:</b> Grid geografis WGS 84<br><b>Sumber:</b> Survei toponimi 4 Sep 2026 · Digitasi ortofoto 1 Des 2026 · DTM foto udara · Batas wilayah: BIG, Batas Kelurahan/Desa 1:10.000${on('c-demnas')?' · '+DEMNAS_KET:''}${dasar}<br><b>Tahun:</b> ${TAHUN}</div>
+  <div class="blk bwh">${lo?`<div class="ix"><h2>Peta indeks Kab. Kutai Barat</h2>${indeksKoordinat(lo)}</div>`:''}
   <div class="pbt">${($('#info .by .lk')||{outerHTML:''}).outerHTML}<span><b>Dibuat oleh</b><br>Yunan Aryagama, Farihin Alwi, Muhammad Fiqia Akbar</span></div></div>`;
   /* Perkecil bertahap sampai semuanya muat; langkah terakhir memakai tiga kolom lalu menyusutkan seluruh kolom. */
   const muat=()=>k.scrollHeight<=k.clientHeight+.5&&k.scrollWidth<=k.clientWidth+.5&&k.lastElementChild.getBoundingClientRect().bottom<=k.getBoundingClientRect().bottom+.5;

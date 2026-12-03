@@ -50,7 +50,7 @@ const css=`
 @media print{#t3{display:none!important}}
 `;
 document.head.insertAdjacentHTML('beforeend','<style>'+css+'</style>');
-document.body.insertAdjacentHTML('beforeend',`<div id="t3" role="dialog" aria-modal="true" aria-label="DTM 3D"><div class="bar"><div class="kotak"><b>DTM 3D</b></div><div class="kotak grup" role="group" aria-label="Pembesaran tinggi"><span>Tinggi</span>${[1,2,3].map(n=>`<button type="button" data-x="${n}" aria-pressed="${n===2}">${n}x</button>`).join('')}</div><div class="kotak grup" role="group" aria-label="Permukaan">${[["citra","Citra"],["warna","Warna tinggi"],["relief","Bayangan relief"]].map(([k,t])=>`<button type="button" data-p="${k}" aria-pressed="${k==="citra"}">${t}</button>`).join("")}</div><div class="kotak leg3" hidden></div><button type="button" class="tutup">Tutup</button></div><div class="lbls"></div><div class="atr">Citra sekitar © Esri World Imagery</div><div class="kotak baca" hidden></div><div class="navi" hidden><button type="button" class="kom" title="Hadap utara" aria-label="Hadap utara"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 3l5 12H10z" fill="#e03131"/><path d="M15 27l5-12H10z" fill="currentColor" opacity=".55"/><text x="15" y="13" font-size="6" text-anchor="middle" fill="#fff" font-weight="700">U</text></svg></button><button type="button" class="mir"></button><button type="button" class="awl" title="Tampilan awal" aria-label="Tampilan awal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></button><button type="button" class="zin" aria-label="Perbesar">+</button><button type="button" class="zout" aria-label="Perkecil">−</button></div><button type="button" class="info3" aria-label="Keterangan 3D" aria-expanded="false" hidden>i</button><div class="kotak ket" hidden></div><div class="kotak kartu" hidden></div><div class="kotak pesan" role="status"></div></div>`);
+document.body.insertAdjacentHTML('beforeend',`<div id="t3" role="dialog" aria-modal="true" aria-label="DTM 3D"><div class="bar"><div class="kotak"><b>DTM 3D</b></div><div class="kotak grup" role="group" aria-label="Pembesaran tinggi"><span>Tinggi</span>${[1,2,3].map(n=>`<button type="button" data-x="${n}" aria-pressed="${n===2}">${n}x</button>`).join('')}</div><div class="kotak grup" role="group" aria-label="Permukaan">${[["citra","Citra"],["warna","Warna tinggi"],["relief","Bayangan relief"]].map(([k,t])=>`<button type="button" data-p="${k}" aria-pressed="${k==="citra"}">${t}</button>`).join("")}</div><div class="kotak leg3" hidden></div><button type="button" class="tutup">Tutup</button></div><div class="lbls"></div><div class="atr">Citra sekitar © Esri World Imagery</div><div class="kotak baca" hidden></div><div class="navi" hidden><button type="button" class="kom" title="Hadap utara" aria-label="Hadap utara"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 3l5 12H10z" fill="#14a08f"/><path d="M15 27l5-12H10z" fill="currentColor" opacity=".55"/><text x="15" y="13" font-size="6" text-anchor="middle" fill="#fff" font-weight="700">U</text></svg></button><button type="button" class="mir"></button><button type="button" class="awl" title="Tampilan awal" aria-label="Tampilan awal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></button><button type="button" class="zin" aria-label="Perbesar">+</button><button type="button" class="zout" aria-label="Perkecil">−</button></div><button type="button" class="info3" aria-label="Keterangan 3D" aria-expanded="false" hidden>i</button><div class="kotak ket" hidden></div><div class="kotak kartu" hidden></div><div class="kotak pesan" role="status"></div></div>`);
 const box=document.getElementById('t3'),ket=box.querySelector('.ket'),inf=box.querySelector('.info3'),kartu=box.querySelector('.kartu'),navi=box.querySelector('.navi'),lbls=box.querySelector('.lbls'),baca=box.querySelector('.baca'),leg3=box.querySelector('.leg3'),pesan=box.querySelector('.pesan');
 const tools=document.querySelector('.tools');
 const btn=document.createElement('button');btn.type='button';btn.className='t3';btn.textContent='3D';btn.title='Lihat DTM 3D';btn.setAttribute('aria-label','Lihat DTM 3D');
@@ -58,7 +58,7 @@ if(tools)tools.appendChild(btn);
 btn.onclick=()=>{const a=document.querySelector('.tools button[aria-pressed=true]');if(a)a.click();buka();};
 
 let sesi=0,S=null,exag=2,muka='citra';
-const HIPSO=['#1f7a3a','#7fb24a','#e8d96a','#c98f45','#8a5a34'];
+const HIPSO=['#e5f5e0','#b5e0ab','#74c476','#2f9e57','#00512d'];
 const jeda=()=>new Promise(r=>setTimeout(r,0));
 const hp=()=>innerWidth<=760||(matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<=760);
 
@@ -84,7 +84,7 @@ box.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{muka=b.dataset.p;box.
 /* Permukaan: citra, warna tinggi (hipsometrik), atau bayangan relief. Legenda memakai tinggi asli. */
 function terapMuka(){
   if(!S)return;S.jalur.material=S.bahan[muka];const dt=muka!=='citra';S.hemi.intensity=dt?.95:2.2;S.sun.intensity=dt?2.9:1.6;S.dasarMat.forEach(m=>m.color.set(dt?'#8c8c8c':'#ffffff'));
-  leg3.hidden=!dt;leg3.innerHTML=muka==='warna'?`<b>Tinggi asli (m)</b><i style="background:linear-gradient(90deg,${HIPSO.join(',')})"></i><div><span>${fmt(S.zmin,0)}</span><span>${fmt((S.zmin+S.zmax)/2,0)}</span><span>${fmt(S.zmax,0)}</span></div>rentang nyata segmen ini`:`<b>Bayangan relief</b><br>matahari dari barat laut<br>tinggi asli ${fmt(S.zmin,0)}–${fmt(S.zmax,0)} m`;
+  leg3.hidden=!dt;leg3.innerHTML=muka==='warna'?`<b>Tinggi asli (m)</b><i style="background:linear-gradient(90deg,${HIPSO.join(',')})"></i><div><span>${fmt(S.zmin,0)}</span><span>${fmt((S.zmin+S.zmax)/2,0)}</span><span>${fmt(S.zmax,0)}</span></div>rentang nyata area data`:`<b>Bayangan relief</b><br>matahari dari barat laut<br>tinggi asli ${fmt(S.zmin,0)}–${fmt(S.zmax,0)} m`;
 }
 function bersih(){
   lbls.innerHTML='';baca.hidden=leg3.hidden=true;
@@ -93,7 +93,7 @@ function bersih(){
   s.buang.forEach(x=>x.dispose());s.ren.dispose();s.ren.forceContextLoss();s.ren.domElement.remove();
 }
 function keterangan(){
-  ket.innerHTML=`<b>Sumber:</b> DTM GeoTIFF 2 m (6–209 m, koridor) · tekstur ortofoto zoom ${S.z} (${S.tex} px)<br><b>Jaring:</b> ${fmt(S.titik)} titik, resolusi ${S.res} m · <b>pembesaran tinggi ${exag}x</b><br>Tinggi di data: ${fmt(S.zmin,1)}–${fmt(S.zmax,1)} m · di luar koridor tinggi hanya <b>perkiraan</b> (interpolasi), bukan data`;
+  ket.innerHTML=`<b>Sumber:</b> DTM GeoTIFF 2 m (102–208 m) · tekstur ortofoto zoom ${S.z} (${S.tex} px)<br><b>Jaring:</b> ${fmt(S.titik)} titik, resolusi ${S.res} m · <b>pembesaran tinggi ${exag}x</b><br>Tinggi di data: ${fmt(S.zmin,1)}–${fmt(S.zmax,1)} m · di luar area data tinggi hanya <b>perkiraan</b> (interpolasi), bukan data`;
 }
 function bukaKet(b){ket.hidden=!b;inf.setAttribute('aria-expanded',b);}
 inf.onclick=()=>{const b=ket.hidden;bukaKet(b);if(b&&hp())kartu.hidden=true;};

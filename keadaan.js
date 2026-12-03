@@ -3,7 +3,7 @@
 (function(){
 'use strict';
 if(new URLSearchParams(location.search).get('pembuka')==='lama')return;
-const KUNCI='keadaan-peta-v1',VERSI=1,LAPIS=['c-topo','c-jalan','c-dig','c-garis','c-dtm','c-citra','c-aoi'],GESER=['o-dig','o-dtm','o-citra'];
+const KUNCI='keadaan-peta-v1',VERSI=2,LAPIS=['c-topo','c-jalan','c-dig','c-garis','c-dtm','c-demnas','c-citra','c-aoi','c-kec','c-desa'],GESER=['o-dig','o-dtm','o-demnas','o-citra'];
 const $=s=>document.querySelector(s),id=s=>document.getElementById(s),angka=v=>typeof v==='number'&&isFinite(v);
 const baca=()=>{try{const o=JSON.parse(localStorage.getItem(KUNCI));return o&&o.v===VERSI&&o.peta&&angka(o.peta.lat)&&angka(o.peta.lng)&&angka(o.peta.z)&&Math.abs(o.peta.lat)<=85?o:null;}catch(e){return null;}};
 const lama=baca();let siap=false,awal=null,jam=0;
@@ -75,7 +75,7 @@ function baru(){
   coba(()=>{const t=$('#t3.on .tutup');if(t)t.click();});coba(()=>{if(window.pulihkanUkur)window.pulihkanUkur(null);});coba(()=>map.closePopup());coba(()=>{const t=$('#lbr.on .tt');if(t)t.click();});
   coba(()=>{['[data-s="0"]','[data-b="0"]'].forEach(q=>{const b=$('.skl '+q);if(b)b.click();});});coba(()=>{['[data-x="2"]','[data-p="citra"]'].forEach(q=>{const b=$('#t3 '+q);if(b)b.click();});});
   if(awal)terap({...awal,popup:null,gulir:{},mati:[],cari:'',periksa:null,arah:null,cetak:'ikut',grid:'tepi'});
-  coba(()=>{aoi.eachLayer(l=>{if(l.getBounds)map.fitBounds(l.getBounds(),{padding:[10,10]});});});
+  coba(()=>keData());
   if(s)setTimeout(()=>{siap=true;},1200);
 }
 const css=`

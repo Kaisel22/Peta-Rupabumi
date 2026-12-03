@@ -7,8 +7,11 @@ const LAP=[
   ['c-dig','Tutupan lahan',()=>gabung(digLayer)],
   ['c-jalan','Nama jalan',()=>gabung(jalan)],
   ['c-dtm','DTM',()=>L.latLngBounds(dtm.options.bounds)],
+  ['c-demnas','DEMNAS (BIG, ±8 m)',()=>L.latLngBounds(demnas.options.bounds)],
   ['c-citra','Citra ortofoto',()=>citra&&L.latLngBounds(citra.options.bounds)],
-  ['c-aoi','Batas segmen',()=>gabung(aoi)]
+  ['c-aoi','Batas area data',()=>gabung(aoi)],
+  ['c-kec','Batas kecamatan',()=>gabung(kec)],
+  ['c-desa','Batas desa/kelurahan',()=>gabung(kec)]
 ];
 const css=`
 #mnu{position:fixed;z-index:1600;display:none;width:250px;max-height:calc(100vh - 16px);overflow:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:6px}
@@ -48,11 +51,11 @@ function zoomLapisan(id){const l=LAP.find(x=>x[0]===id),c=document.getElementByI
 async function salin(t){try{await navigator.clipboard.writeText(t);return true;}catch(e){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy');}catch(x){}a.remove();return ok;}}
 function menuPeta(ll,X,Y){
   const [x,y]=toUTM(ll.lat,ll.lng),utm=`X ${fmt(x,1)} Y ${fmt(y,1)}`;
-  M.innerHTML=`<div class="kt">UTM 50S ${utm}</div><button type="button" data-a="lap" aria-expanded="false">Zoom ke lapisan<span class="pnh">›</span></button><div class="sub" hidden>${LAP.map(l=>`<button type="button" data-l="${l[0]}">${l[1]}</button>`).join('')}</div><button type="button" data-a="seg">Zoom ke segmen</button><button type="button" data-a="pus">Pusatkan di sini</button><hr><button type="button" data-a="sal">Salin koordinat<small></small></button><button type="button" data-a="dtm">Tinggi DTM di sini<small>…</small></button><hr><button type="button" data-a="ukr">Ukur jarak dari sini</button><button type="button" data-a="t3">Buka 3D di sini</button>`;
+  M.innerHTML=`<div class="kt">UTM 50S ${utm}</div><button type="button" data-a="lap" aria-expanded="false">Zoom ke lapisan<span class="pnh">›</span></button><div class="sub" hidden>${LAP.map(l=>`<button type="button" data-l="${l[0]}">${l[1]}</button>`).join('')}</div><button type="button" data-a="seg">Zoom ke area data</button><button type="button" data-a="pus">Pusatkan di sini</button><hr><button type="button" data-a="sal">Salin koordinat<small></small></button><button type="button" data-a="dtm">Tinggi DTM di sini<small>…</small></button><hr><button type="button" data-a="ukr">Ukur jarak dari sini</button><button type="button" data-a="t3">Buka 3D di sini</button>`;
   const q=a=>M.querySelector(`[data-a=${a}]`);
   q('lap').onclick=()=>{const s=M.querySelector('.sub');s.hidden=!s.hidden;q('lap').setAttribute('aria-expanded',!s.hidden);tata(X,Y);};
   M.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{tutup();zoomLapisan(b.dataset.l);});
-  q('seg').onclick=()=>{tutup();const b=gabung(aoi);if(b.isValid())map.fitBounds(b,{padding:[10,10]});};
+  q('seg').onclick=()=>{tutup();keData();};
   q('pus').onclick=()=>{tutup();map.panTo(ll);};
   q('sal').onclick=async()=>{const ok=await salin(`UTM 50S X ${x.toFixed(1)} Y ${y.toFixed(1)}; ${ll.lat.toFixed(6)}, ${ll.lng.toFixed(6)}`);q('sal').querySelector('small').textContent=ok?'Disalin':'Gagal menyalin';waktu=setTimeout(tutup,1200);};
   let z=null;dtmAt(ll).then(v=>{z=v;const s=q('dtm')&&q('dtm').querySelector('small');if(s)s.textContent=v==null?'di luar DTM':fmt(v,1)+' m';}).catch(()=>{});
