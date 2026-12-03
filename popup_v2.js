@@ -9,7 +9,7 @@ const IK={tinggi:ic('<path d="M2 19l6-9 4 5 3-4 7 8z"/>'),utm:ic('<path d="M4 4h
 const css=`
 .leaflet-popup.pv .leaflet-popup-content-wrapper{padding:0;overflow:hidden;border-radius:18px;box-shadow:0 1px 2px rgba(0,0,0,.12),0 8px 20px rgba(0,0,0,.16),0 24px 60px rgba(0,0,0,.22)}
 .leaflet-popup.pv .leaflet-popup-content{margin:0;width:320px!important}
-.leaflet-popup.pv a.leaflet-popup-close-button{width:30px;height:30px;line-height:28px;right:8px;top:8px;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;font-size:18px;z-index:2}
+.leaflet-popup.pv a.leaflet-popup-close-button{width:30px;height:30px;line-height:28px;right:8px;top:8px;border-radius:50%;background:rgba(0,0,0,.66);color:#fff;font-size:18px;z-index:2}
 .leaflet-popup.pv .kp{animation:pvm .32s cubic-bezier(.2,.8,.2,1)}
 @keyframes pvm{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
 .kp{color:var(--ink);font-size:13px;line-height:1.4}
@@ -17,7 +17,7 @@ const css=`
 .kp .ft img{width:100%;height:100%;object-fit:cover;display:block}
 .kp .ft:focus-visible{outline:2px solid var(--hi);outline-offset:-3px}
 .kp .bd1{position:absolute;left:10px;bottom:10px;display:flex;align-items:center;gap:6px;border-radius:20px;padding:3px 11px 3px 4px;color:#fff;font-size:12px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.35)}
-.kp .bd1 .badge{width:20px;height:20px;background:rgba(255,255,255,.25)!important}.kp .bd1 .badge svg{width:12px;height:12px}
+.kp .bd1{background-image:linear-gradient(rgba(0,0,0,.24),rgba(0,0,0,.24))}.kp .bd1 .badge{width:20px;height:20px;background:rgba(255,255,255,.25)!important}.kp .bd1 .badge svg{width:12px;height:12px}
 .kp .nt{position:absolute;left:10px;top:10px;border-radius:20px;padding:2px 10px;background:rgba(0,0,0,.55);color:#fff;font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums}
 .kp .is{padding:10px 15px 10px}
 .kp h3{margin:0;font-size:20px;font-weight:800;letter-spacing:-.015em;line-height:1.18;text-wrap:balance}
@@ -75,7 +75,7 @@ function kartu(p,lat,lon){
   const L0=daftar(p.kode),i=L0.findIndex(f=>String(f.properties.kode)===String(p.kode)),z=p.tinggi_dtm;
   const br=(k,t,v)=>v===''||v==null?'':`<div>${IK[k]}<dt>${t}</dt><dd>${v}</dd></div>`;
   const tgl=String(p.tanggal||'').slice(0,10),T=tgl?new Date(tgl+'T00:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):'';
-  return `<div class="kp" data-kode="${esc(p.kode)}"><button type="button" class="ft" data-pv="foto" data-big="foto/${esc(p.foto)}" data-cap="${esc(p.nama)}" aria-label="Perbesar foto ${esc(p.nama)}"><img src="foto/${esc(p.foto)}" alt="Foto ${esc(p.nama)}"><span class="nt">No. ${esc(p.kode)}</span><span class="bd1" style="background:${KCOL[p.kelompok]||'#555'}">${badge(p.kelompok)}<span>${esc(p.unsur)}</span></span></button>
+  return `<div class="kp" data-kode="${esc(p.kode)}"><button type="button" class="ft" data-pv="foto" data-big="foto/${esc(p.foto)}" data-cap="${esc(p.nama)}" aria-label="Perbesar foto ${esc(p.nama)}"><img src="foto/${esc(p.foto)}" alt="Foto ${esc(p.nama)}"><span class="nt">No. ${esc(p.kode)}</span><span class="bd1" style="background-color:${KCOL[p.kelompok]||'#555'}">${badge(p.kelompok)}<span>${esc(p.unsur)}</span></span></button>
   <div class="is"><div class="jd"><h3>${esc(p.nama)}</h3><div class="gs">${esc(p.generik)} · ${esc(p.spesifik)}</div></div><div class="sisa">${status(p)}
   <div class="ak"><button type="button" data-pv="zoom">${IK.zoom}Zoom ke titik</button><button type="button" data-pv="salin">${IK.salin}<span>Salin koordinat</span></button><button type="button" data-pv="tiga">${IK.tiga}Buka 3D di sini</button><button type="button" data-pv="profil">${IK.prof}Profil dari sini</button></div>
   <dl>${br('tinggi','Tinggi DTM',z==null?'di luar cakupan DTM':fmt(z,1)+' m')}${br('utm','UTM 50S',`X ${fmt(p.x_utm,1)}<br>Y ${fmt(p.y_utm,1)}`)}${br('ll','Lintang, bujur',`${lat.toFixed(6)}, ${lon.toFixed(6)}`)}${br('desa','Wilayah',esc([p.desa,p.kecamatan,p.kabupaten].filter(Boolean).join(', ')))}${br('kode','Kode wilayah',esc(p.id_wilayah))}${br('tgl','Tanggal survei',esc(T))}</dl>
@@ -109,7 +109,9 @@ map.on('click',tutupLembar);
 new MutationObserver(()=>{if(map.getContainer().classList.contains('measuring'))tutupLembar();}).observe(map.getContainer(),{attributes:true,attributeFilter:['class']});
 addEventListener('resize',()=>{if(S.classList.contains('on')){if(hp())pasang(posisi);else tutupLembar();}});
 addEventListener('beforeprint',tutupLembar);
-addEventListener('keydown',e=>{if(e.key==='Escape'&&S.classList.contains('on')&&getComputedStyle(document.getElementById('lb')).display==='none')tutupLembar();});
+/* Fase tangkap, supaya Esc yang menutup foto atau panel lain tidak ikut menutup popup. */
+addEventListener('keydown',e=>{if(e.key!=='Escape'||e.cancelBubble||window.pembukaAktif||getComputedStyle(document.getElementById('lb')).display!=='none'||document.querySelector('#pnd.on,#mnu.on,#ctk.on,#t3.on,#arh.on,.measuring,.skl .pnl:not([hidden])'))return;
+  if(S.classList.contains('on'))tutupLembar();else if(map._popup&&map._popup.isOpen())map.closePopup();},true);
 let y0=0,p0=0,tarik=false,yA=0,tA=0,laju=0;
 pg.addEventListener('pointerdown',e=>{if(e.target.closest('.tt'))return;tarik=true;y0=yA=e.clientY;tA=e.timeStamp;laju=0;p0=POS[posisi]();S.classList.add('seret');pg.setPointerCapture(e.pointerId);});
 pg.addEventListener('pointermove',e=>{if(!tarik)return;const dt=e.timeStamp-tA;if(dt>0)laju=(e.clientY-yA)/dt;yA=e.clientY;tA=e.timeStamp;S.style.transform=`translateY(${Math.max(0,p0+e.clientY-y0)}px)`;});

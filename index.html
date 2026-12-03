@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 22s-8-7-8-12.5a8 8 0 0 1 16 0C20 15 12 22 12 22z' fill='%230e6b63'/%3E%3Ccircle cx='12' cy='9.5' r='3' fill='%23fff'/%3E%3C/svg%3E">
 <title>Peta Rupabumi</title>
 <meta name="description" content="Peta Rupabumi Kabupaten Kutai Barat (2026): DTM, citra ortofoto, digitasi tutupan lahan, dan titik toponimi berfoto.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,6 +25,8 @@
   --bg:#0f1514;--panel:#161d1c;--panel2:#1c2524;--ink:#e7eeec;--muted:#9fb0ad;--line:#2a3533;
   --acc:#4fc3b5;--acc-ink:#062521;--acc-soft:#173230;--hi:#8ff0e0;--hd1:#08201e;--hd2:#0e4741;--shadow:0 4px 16px rgba(0,0,0,.5)}
 *{box-sizing:border-box}
+:root[data-theme="dark"]{color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);
   font:14px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 button{font:inherit}
@@ -39,7 +42,7 @@ header::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;hei
 .eyebrow{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
 .eyebrow .yr{background:rgba(255,255,255,.18);border-radius:20px;padding:1px 8px;letter-spacing:.04em}
 header h1{font-size:21px;font-weight:800;line-height:1.2;margin:6px 0 3px;letter-spacing:-.01em}
-header p{margin:0;font-size:12.5px;opacity:.88}
+header p{margin:0;font-size:12.2px;letter-spacing:-.012em;opacity:.88}
 .kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px;position:relative;z-index:1}
 .kpi div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:6px 7px}
 .kpi b{display:block;font-size:16px;font-weight:800;line-height:1.15}
@@ -126,7 +129,7 @@ dl.meta dd{margin:0;font-weight:500}
 .leaflet-touch .leaflet-bar{border:0;box-shadow:var(--shadow);border-radius:10px;overflow:hidden}
 .box{background:var(--panel);color:var(--ink);padding:8px 10px;border-radius:10px;box-shadow:var(--shadow);font-size:12px}
 .leaflet-control-scale-line{background:var(--panel);color:var(--ink);border-color:var(--ink);font-weight:600}
-#cart{max-width:330px;padding:10px 14px 10px 12px;border-left:4px solid var(--acc)}
+#cart{max-width:370px;padding:10px 14px 10px 12px;border-left:4px solid var(--acc)}
 #cart .t{font-size:15px;font-weight:800;line-height:1.25}
 #cart .s{font-size:11.5px;color:var(--muted)}
 .north{width:46px;padding:5px 0 4px;text-align:center}
@@ -166,7 +169,7 @@ dl.meta dd{margin:0;font-weight:500}
 .lbl-d::before{display:none}
 .jauh12 .lbl-d{display:none}
 .jauh13 .tm{transform:scale(.55)}
-@media (max-width:760px){#side.min #subjudul{max-width:calc(100% - 180px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+@media (max-width:760px){#side.min #subjudul{max-width:calc(100% - 186px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 :root[data-theme=dark] .bts-k,:root[data-theme=dark] .bts-d{stroke:#7fe0b8}:root[data-theme=dark] .bts-c{stroke:#04110c}
 :root[data-theme=dark] .lbl-d{color:#a5f0cf;text-shadow:-1px -1px 0 #04110c,1px -1px 0 #04110c,-1px 1px 0 #04110c,1px 1px 0 #04110c,0 0 4px #04110c}
 .ln.kc{border-top:3px dashed var(--bts,#0b4f2f)}.ln.ds{border-top:1.5px dotted var(--bts,#0b4f2f)}:root[data-theme=dark] .ln{--bts:#7fe0b8}
@@ -212,16 +215,23 @@ header .eyebrow{padding-right:96px}
 .lk .hb{width:calc(var(--t)*.62);height:calc(var(--t)*.8);background:linear-gradient(var(--sep,rgba(128,140,138,.55)),var(--sep,rgba(128,140,138,.55))) center/1px 100% no-repeat}
 .lk .pt{grid-column:1/-1;width:0;min-width:100%;margin-top:calc(var(--t)*.22);font-style:normal;font-weight:700;font-size:10.5px;line-height:1.3;text-align:center}
 .lk:hover .ub{transform:translateY(-2px)}
-.lk .ub::after{content:"";position:absolute;inset:-20% auto -20% -60%;width:45%;background:linear-gradient(100deg,transparent,rgba(143,240,224,.6),transparent);transform:translateX(0) skewX(-14deg);opacity:0}
+.lk .ub::after{content:"";position:absolute;inset:-20% auto -20% -60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,214,120,.55),transparent);transform:translateX(0) skewX(-14deg);opacity:0}
 .lk.kilau .ub::after{animation:kilau 1.5s .9s cubic-bezier(.4,0,.2,1) 1}
 .lk.kilau .u2::after{animation-delay:1.25s}
 @keyframes kilau{0%{opacity:1;transform:translateX(0) skewX(-14deg)}100%{opacity:1;transform:translateX(520%) skewX(-14deg)}}
 :root[data-theme="dark"] .lk .ub{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 0 18px rgba(79,195,181,.30),0 8px 20px rgba(0,0,0,.45)}
 :root[data-theme="dark"] .lk .u2{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 0 18px rgba(79,195,181,.30),0 8px 20px rgba(0,0,0,.45)}
+.lk .ub{cursor:pointer;-webkit-tap-highlight-color:transparent}.lk .ub:focus-visible{outline:2px solid var(--hi);outline-offset:3px}
+#pv2 .ub:focus-visible,header .ub:focus-visible,.tim .ub:focus-visible,.credit .ub:focus-visible{outline-color:#fff}
+/* Kilat emas saat logo diklik atau Enter. Blend screen tidak terlihat di bingkai putih, jadi dipakai multiply. */
+.lk .ub.kilat{animation:kilat-tepi .9s ease-out}
+.lk .ub.kilat::after{inset:0;width:auto;transform:translateX(-100%);background:linear-gradient(115deg,transparent 30%,rgba(255,215,120,0) 38%,rgba(255,200,70,.85) 50%,rgba(255,200,90,0) 62%,transparent 70%);mix-blend-mode:multiply;animation:kilat-sapu .7s ease-out 1;animation-delay:0s}
+@keyframes kilat-sapu{0%{opacity:1;transform:translateX(-70%)}100%{opacity:1;transform:translateX(70%)}}
+@keyframes kilat-tepi{0%,25%{box-shadow:0 0 0 1px rgba(255,210,110,.6),0 0 14px rgba(255,200,90,.45)}}
 .credit .lk{--t:46px}.credit .lk,.tim .lk{--sep:rgba(255,255,255,.38)}.credit .pt{opacity:.95}
 .tim .lk{--t:68px;grid-template-columns:auto}.tim .lk .u2 img{height:64px}.tim .lk .hb{width:auto;height:16px;background:none}.tim .lk .pt{font-size:12.5px;margin-top:13px}
 #info .lk .pt{font-size:9.5px;color:var(--ink)}
-@media (prefers-reduced-motion:reduce){.lk .ub,.lk.kilau .ub::after{transition:none;animation:none}}
+@media (prefers-reduced-motion:reduce){.lk .ub,.lk.kilau .ub::after{transition:none;animation:none}.lk .ub.kilat{animation:kilat-tepi .5s ease-out}.lk .ub.kilat::after{animation:none;opacity:0}}
 #info .by{display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin:6px 0 2px;border:1px solid var(--line);border-radius:10px;padding:7px 9px;background:var(--panel2)}
 #info .by small{display:block;font-size:10px;margin-top:1px}
 @media screen and (max-width:760px){.credit{flex-wrap:nowrap}.credit .lk{--t:27px;flex:none}.credit .pt{display:none}}
@@ -233,7 +243,7 @@ header .eyebrow{padding-right:96px}
   #side.min nav,#side.min .tab,#side.min .kpi{display:none!important}
   header{padding:12px 16px}
   header h1{font-size:16.5px;margin:10px 0 1px;padding-right:110px}
-  #side.min header h1{font-size:14px;margin-top:0;padding-right:152px}
+  #side.min header h1{font-size:14px;margin-top:0;padding-right:184px}
   header p{font-size:11.5px}
   .kpi{margin-top:10px}
   .kpi b{font-size:14px}
@@ -257,6 +267,28 @@ header .eyebrow{padding-right:96px}
 @media (orientation:landscape) and (max-height:500px){
   #app{flex-direction:row}
   #side{width:300px;height:100%;border-top:0;border-right:1px solid var(--line)}
+}
+/* Peta sempit di desktop (lebar 800 px ke bawah): kotak tepi disembunyikan selama popup terbuka. */
+#map.sempit:has(.leaflet-popup) #info,#map.sempit:has(.leaflet-popup) #mleg,#map.sempit:has(.leaflet-popup) #loc,#map.sempit:has(.leaflet-popup) #cart{visibility:hidden}
+/* HP: sasaran sentuh minimal 40 px. */
+@media screen and (max-width:760px){
+  body nav button,body .chip,body .zlap,body #btn-pnd,body #btn-ulang,body #mbox button,body #prof button,body #t3 button,body #ctk button,body #arh button,body #pnd button,body #pulih button,body .qc-f button,body .skl .gr button,body .skl .bb button,body .skl .bb input,body .seg label{min-height:40px}
+  body .seg label{display:grid;place-items:center}
+  body .zlap{padding:2px 12px}
+  #map .leaflet-control-zoom a{width:40px;height:40px;line-height:40px}
+  #map .tools button{width:40px;height:40px}
+  #map .skl .buka{min-height:40px;align-items:center}
+  #map .north{width:40px}
+  #map .north.put{width:auto}
+  #mleg.min button.hd,#mleg button.hd{min-height:40px}
+  #side #theme{min-width:40px;height:40px;top:6px;right:134px;justify-content:center}
+  #side #toggle{height:40px;top:6px}
+  body #arh input[type=text],body #arh label.c,body #ctk label{min-height:40px}
+  body #t3 .grup button{min-width:40px;padding:5px 8px}body #t3 .info3{width:40px;height:40px}
+  #lb button{width:44px;height:44px}
+  body #lbr .pg{height:40px}body #lbr .tt{width:40px;height:40px;top:0}
+  body #lbr .kp .nv button{width:48px;height:40px;border-radius:20px}
+  body #lbr .kp .sts button{display:inline-block;padding:12px 0;margin:-12px 0}
 }
 </style>
 </head>
@@ -405,6 +437,7 @@ header .eyebrow{padding-right:96px}
 <div id="lb" role="dialog" aria-modal="true" aria-label="Foto toponimi"><button aria-label="Tutup">×</button><img alt=""><p></p></div>
 
 <script src="lib/leaflet.js"></script>
+<script src="lib/ubin.js"></script>
 <script src="lib/proj4.js"></script>
 <script src="lib/geotiff.js"></script>
 <script>
@@ -532,8 +565,8 @@ map.on('click',e=>Promise.all([dtmAt(e.latlng),isOn('c-demnas')?demnasAt(e.latln
 /* ---------- Popup: muat di peta dan tidak tertutup kontrol ---------- */
 function aturPopup(){const s=map.getSize(),o=L.Popup.prototype.options,hp=innerWidth<=760,lebar=!hp&&s.x>800,tinggi=hp&&s.y>560;
   const atas=lebar?95:10,bawah=tinggi?150:10;
-  map.getContainer().classList.toggle('pendek',hp&&!tinggi);
-  o.autoPanPaddingTopLeft=L.point(hp||lebar?52:10,atas);o.autoPanPaddingBottomRight=L.point(lebar?290:10,bawah);
+  map.getContainer().classList.toggle('pendek',hp&&!tinggi);map.getContainer().classList.toggle('sempit',!hp&&!lebar);
+  o.autoPanPaddingTopLeft=L.point(hp||lebar?52:10,atas);o.autoPanPaddingBottomRight=L.point(lebar?352:10,bawah);
   o.maxHeight=Math.max(150,s.y-atas-bawah-50);}
 aturPopup();map.on('resize',()=>{aturPopup();const p=map._popup;if(p&&p.isOpen())p.update();});
 
@@ -655,6 +688,12 @@ Promise.all([fetch('data/indeks_kabupaten.geojson').then(r=>r.json()),fetch('dat
   const kx=kc.flat().map(c=>c[0]),ky=kc.flat().map(c=>c[1]),b=P([Math.max(...kx),(Math.min(...ky)+Math.max(...ky))/2]).split(',');
   document.getElementById('loc').innerHTML=`<svg width="${I.W}" height="${I.H}" viewBox="0 0 ${I.W} ${I.H}" role="img" aria-label="Letak Kecamatan Barong Tongkok di Kabupaten Kutai Barat"><text x="8" y="15" font-size="10" font-weight="700" fill="currentColor">Peta indeks Kab. Kutai Barat</text><path d="${D(kb)}" fill="#9aa6a3" fill-opacity=".28" stroke="#7d8a87" stroke-width=".8"/><path d="${D(kc)}" style="fill:var(--acc);fill-opacity:.45;stroke:var(--acc)" stroke-width="1.4"/><path d="${D(sg)}" fill="none" stroke="currentColor" stroke-width=".9"/><text x="${+b[0]+3}" y="${+b[1]+3}" font-size="8.5" font-weight="700" style="fill:var(--acc);paint-order:stroke;stroke:var(--panel);stroke-width:2.5px">Barong Tongkok</text></svg>`;
 });
+/* Kilat emas pada logo */
+(()=>{const kilat=e=>{e.classList.remove('kilat');void e.offsetWidth;e.classList.add('kilat');clearTimeout(e._kl);e._kl=setTimeout(()=>e.classList.remove('kilat'),1000);},dari=e=>e.target.closest&&e.target.closest('.lk .ub');
+  const siap=()=>document.querySelectorAll('.lk .ub:not([tabindex])').forEach(e=>{e.tabIndex=0;if(!e.closest('a')){e.setAttribute('role','button');}});siap();addEventListener('load',siap);
+  document.addEventListener('click',e=>{const u=dari(e);if(!u)return;kilat(u);if(u.closest('#pv2'))e.stopPropagation();},true);
+  document.addEventListener('keydown',e=>{const u=dari(e);if(!u||(e.key!=='Enter'&&e.key!==' ')||u.closest('a'))return;e.preventDefault();kilat(u);},true);
+})();
 /* Tema cerah/gelap */
 const themeBtn=document.getElementById('theme');
 function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('tema-peta',t)}catch(e){}
@@ -664,9 +703,11 @@ setTheme(document.documentElement.dataset.theme==='dark'?'dark':'light');
 themeBtn.onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
 /* Foto besar */
 const lb=document.getElementById('lb');
-function lightbox(el){lb.querySelector('img').src=el.dataset.big;lb.querySelector('img').alt=el.alt;lb.querySelector('p').textContent=el.dataset.cap;lb.style.display='flex';lb.querySelector('button').focus();}
-lb.onclick=e=>{if(e.target!==lb.querySelector('img'))lb.style.display='none';};
-addEventListener('keydown',e=>{if(e.key==='Escape')lb.style.display='none';});
+let lbAsal=null;
+const tutupLb=()=>{if(lb.style.display!=='flex')return;lb.style.display='none';if(lbAsal&&lbAsal.focus)lbAsal.focus({preventScroll:true});};
+function lightbox(el){lbAsal=el;lb.querySelector('img').src=el.dataset.big;lb.querySelector('img').alt=el.alt;lb.querySelector('p').textContent=el.dataset.cap;lb.style.display='flex';lb.querySelector('button').focus();}
+lb.onclick=e=>{if(e.target!==lb.querySelector('img'))tutupLb();};
+addEventListener('keydown',e=>{if(e.key==='Escape')tutupLb();});
 </script>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 <script src="fitur.js"></script>

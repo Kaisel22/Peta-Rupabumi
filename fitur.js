@@ -51,7 +51,7 @@ nav[role=tablist]{gap:2px;padding:8px 6px}nav[role=tablist] button{gap:4px;paddi
 #mbox{left:8px;right:8px;bottom:34px;transform:none;max-width:none;font-size:12px;padding:6px 8px}#mbox>div{flex:1;min-width:0}#mbox .h{font-size:10.5px;line-height:1.25}
 .measuring #info,.measuring #loc,.measuring #mleg,#map:has(#prof.on) #info,#map:has(#prof.on) #mleg,#map:has(#prof.on) #loc,#map:has(#prof.on) .north{display:none!important}
 .measuring .north{margin-bottom:92px!important}
-#prof{left:6px;right:6px;bottom:34px;height:40vh;display:none;flex-direction:column;border-radius:14px}#prof.on{display:flex}#prof svg{flex:1;min-height:0;height:auto}#prof .hd{gap:4px 8px}#prof .hd .st{flex-basis:100%;order:3}
+#prof{left:6px;right:6px;bottom:34px;height:min(40vh,62%);display:none;flex-direction:column;border-radius:14px}#prof.on{display:flex}#prof svg{flex:1;min-height:0;height:auto}#prof .hd{gap:4px 8px}#prof .hd .st{flex-basis:100%;order:3}
 }
 /* cetak: bingkai peta di kiri, kolom keterangan di kanan (di luar peta). Ukuran dalam px CSS: 283 x 196 mm = 1069 x 740. */
 #kol{display:none}

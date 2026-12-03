@@ -26,7 +26,7 @@ const css=`
 #mnu small{margin-left:auto;font-weight:500;color:var(--muted)}
 #mnu-l{position:fixed;inset:0;z-index:1590;display:none}
 #mnu-l.on{display:block}
-.zlap{display:inline-block;border:1px solid var(--line);background:var(--panel2);color:var(--muted);border-radius:8px;margin:6px 0 0 44px;padding:2px 8px;font:inherit;font-size:11.5px;font-weight:600;cursor:pointer}
+.zlap{display:inline-block;border:1px solid var(--line);background:var(--panel2);color:var(--muted);border-radius:8px;margin:6px 0 0 44px;padding:3px 8px;min-height:26px;font:inherit;font-size:11.5px;font-weight:600;cursor:pointer}
 .zlap:hover{border-color:var(--acc);color:var(--acc)}
 @media screen and (max-width:760px){#mnu{left:0!important;right:0;top:auto!important;bottom:0;width:auto;max-height:72vh;border-radius:16px 16px 0 0;padding:10px 10px 14px}#mnu button{padding:11px 12px;font-size:14px}#mnu .sub button{padding:9px 12px}#mnu-l.on{background:rgba(0,0,0,.35)}}
 @media print{#mnu,#mnu-l,.zlap{display:none!important}}

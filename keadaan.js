@@ -7,11 +7,16 @@ const KUNCI='keadaan-peta-v1',VERSI=2,LAPIS=['c-topo','c-jalan','c-dig','c-garis
 const $=s=>document.querySelector(s),id=s=>document.getElementById(s),angka=v=>typeof v==='number'&&isFinite(v);
 const baca=()=>{try{const o=JSON.parse(localStorage.getItem(KUNCI));return o&&o.v===VERSI&&o.peta&&angka(o.peta.lat)&&angka(o.peta.lng)&&angka(o.peta.z)&&Math.abs(o.peta.lat)<=85?o:null;}catch(e){return null;}};
 const lama=baca();let siap=false,awal=null,jam=0;
+/* Tab yang tersembunyi selalu melaporkan gulir 0, jadi posisi terakhirnya dicatat dan dipasang lagi saat tab tampil. */
+const gulir={},tampilTab=new WeakSet();
+const pasangGulir=e=>{if(e.clientHeight)e.scrollTop=gulir[e.id]||0;};
+document.querySelectorAll('.tab').forEach(e=>{e.addEventListener('scroll',()=>{if(e.clientHeight&&tampilTab.has(e))gulir[e.id]=e.scrollTop;},{passive:true});
+  if(window.ResizeObserver)new ResizeObserver(()=>{if(!e.clientHeight){tampilTab.delete(e);return;}if(tampilTab.has(e))return;pasangGulir(e);tampilTab.add(e);}).observe(e);});
 function ambil(){
   const c=map.getCenter(),s={v:VERSI,waktu:Date.now(),peta:{lat:c.lat,lng:c.lng,z:map.getZoom()}};
   const bm=$('input[name=bm]:checked');s.dasar=bm&&bm.value;
   s.lapis=Object.fromEntries(LAPIS.filter(k=>id(k)).map(k=>[k,id(k).checked]));s.geser=Object.fromEntries(GESER.filter(k=>id(k)).map(k=>[k,+id(k).value]));
-  const t=$('nav button[aria-selected=true]');s.tab=t&&t.dataset.t;s.gulir=Object.fromEntries([...document.querySelectorAll('.tab')].filter(e=>e.scrollTop).map(e=>[e.id,e.scrollTop]));
+  const t=$('nav button[aria-selected=true]');s.tab=t&&t.dataset.t;s.gulir={...gulir};
   s.kecil=side.classList.contains('min');const lg=id('mleg');s.legenda=lg?lg.classList.contains('min'):null;
   s.cari=id('q').value;s.mati=[...document.querySelectorAll('.chip[aria-pressed=false]')].map(b=>b.dataset.k);
   const lb=$('#lbr.on .kp');s.popup=lb?lb.dataset.kode:Object.keys(markers).find(k=>markers[k].isPopupOpen())||null;
@@ -36,7 +41,8 @@ function terap(s){
   coba(()=>{const lg=id('mleg');if(lg&&typeof s.legenda==='boolean'&&lg.classList.contains('min')!==s.legenda)lg.querySelector('.hd').click();});
   coba(()=>{if(window.pulihkanArah)window.pulihkanArah(s.arah||null);});
   coba(()=>{if(window.keadaanCetak&&s.cetak)window.keadaanCetak(s.cetak);if(window.keadaanGrid&&s.grid)window.keadaanGrid(s.grid);});
-  setTimeout(()=>coba(()=>document.querySelectorAll('.tab').forEach(e=>{e.scrollTop=(s.gulir&&s.gulir[e.id])||0;})),60);
+  document.querySelectorAll('.tab').forEach(e=>{gulir[e.id]=(s.gulir&&+s.gulir[e.id])||0;});
+  setTimeout(()=>coba(()=>document.querySelectorAll('.tab').forEach(pasangGulir)),60);
 }
 function tampilan(s,terbang,selesai){
   /* Animasi zoom yang masih berjalan akan menimpa posisi ini saat selesai, jadi ditunggu. */
@@ -55,7 +61,9 @@ let sudahTerap=false;const t0=performance.now();
 window.keadaanPeta=lama?{pulihkan(terbang,selesai){tampilan(lama,terbang,selesai);}}:null;
 function bukaKembali(){
   const s=lama;
-  if(s){coba(()=>{if(window.pulihkanUkur&&s.ukur&&s.ukur.pts&&s.ukur.pts.length)window.pulihkanUkur(s.ukur);});
+  if(s){coba(()=>{if(window.pulihkanUkur&&s.ukur&&s.ukur.pts&&s.ukur.pts.length)window.pulihkanUkur(s.ukur);
+      /* Profil di HP menutup panel; panel dikembalikan seperti saat ditinggal. */
+      if(innerWidth<=760&&typeof s.kecil==='boolean')setMin(s.kecil);});
     coba(()=>{const m=s.popup&&markers[s.popup];if(m&&map.hasLayer(topoLayer)&&!(s.ukur&&s.ukur.mode)){m.openPopup();
       if(innerWidth>760)setTimeout(()=>tampilan(s,false),400);}});
     coba(()=>{if(s.tiga&&s.tiga.buka&&window.pulihkan3D)window.pulihkan3D(s.tiga);});roti();}

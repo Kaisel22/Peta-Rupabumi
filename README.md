@@ -27,7 +27,7 @@ Pembuat: Yunan Aryagama, Farihin Alwi, Muhammad Fiqia Akbar. Logo Universitas Pe
 | Toponimi | `data/toponimi.geojson`, `foto/` | 76 titik survei 4 September 2026, foto 1280 px dan miniatur 320 px |
 | Digitasi | `data/tutupan_lahan.geojson`, `data/garis_digitasi.geojson`, `data/nama_jalan.geojson` | poligon tutupan lahan (dirangkai dari garis + titik label) dan garis digitasi asli |
 | DTM | `tiles/dtm/` (ubin PNG zoom 12–17), `data/dtm_tinggi_2m.tif` | gradasi hijau 102–208 m dengan bayangan relief; GeoTIFF tinggi (cm, UInt16) untuk klik tinggi, profil, dan 3D |
-| Citra | `tiles/citra/` (ubin WEBP zoom 13–20) + `tiles/citra/info.json` | ortofoto dipotong sebatas area segmen |
+| Citra | `tiles/citra/` (ubin WEBP zoom 13–20) + `tiles/citra/info.json` | ortofoto dipotong sebatas area data |
 | Batas | `data/area_segmen.geojson`, `data/kotak_segmen.geojson`, `data/koridor.geojson` | area data; `koridor.geojson` sudah dipotong ke kecamatan dan tidak ditampilkan |
 | DEMNAS | `tiles/demnas/` (zoom 10–15) + `data/demnas_tinggi.tif` (8 m) | DEMNAS – Badan Informasi Geospasial, resolusi ±8 m (bukan hasil survei ini) |
 | Batas wilayah | `data/batas_kecamatan.geojson`, `data/batas_desa.geojson`, `data/indeks_kabupaten.geojson` | BIG, Batas Kelurahan/Desa 1:10.000 |
@@ -53,7 +53,7 @@ Di tempat lain, pakai server web apa pun, misalnya GitHub Pages. Membuka `index.
 `index.html` (peta utama), `fitur.js` (Periksa, ukur, profil, cetak), `tiga_d.js` (3D), `skala.js` (skala), `menu.js` (menu klik kanan), `pembuka_v2.js` (layar pembuka), `keadaan.js` (pulihkan pekerjaan), `popup_v2.js` (popup), `arah.js` (arah peta), `panduan.js` (panduan), `pembuka.js` (pembuka lama, hanya untuk `?pembuka=lama`).
 
 ## Pustaka
-Semua disimpan di `lib/`, tanpa CDN.
+Semua disimpan di `lib/`, tanpa CDN. `lib/ubin.js` bukan pustaka: daftar ubin yang ada, supaya ubin kosong tidak diminta (404). Buat ulang bila isi `tiles/` berubah.
 
 | Pustaka | Versi | Lisensi |
 |---|---|---|
@@ -77,3 +77,4 @@ Semua disimpan di `lib/`, tanpa CDN.
 - Judul menjadi Peta Rupabumi; tombol unduh dihapus; antarmuka dan DTM memakai rona hijau.
 - Nama toponimi dipanjangkan hanya bila kepanjangannya pasti. Nama lama ada di `_kerja`.
 - Garis di layar pembuka berhenti di batas citra.
+- Sampul pembuka dirapikan; logo berkilat emas saat diklik. Audit: ubin kosong tidak diminta lagi, Esc menutup popup, tombol HP minimal 40 px, posisi panel dan gulir dipulihkan utuh, popup tidak tertutup kotak info.

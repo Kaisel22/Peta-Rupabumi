@@ -9,20 +9,21 @@ const css=`
 #pv2{--bg1:#04100e;--bg2:#0b2f2b;--ink:#f2f7f5;--aksen:#6fe3d2;position:fixed;inset:0;z-index:5000;overflow:hidden;cursor:pointer;color:var(--ink);background:radial-gradient(120% 90% at 68% 42%,var(--bg2),var(--bg1) 70%)}
 :root[data-theme="light"] #pv2{--bg1:#072a27;--bg2:#12635b;--aksen:#8ff0e0}
 #pv2 canvas{position:absolute;inset:0;width:100%;height:100%}
-#pv2 .gl{position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,14,12,.88),rgba(3,14,12,.55) 38%,rgba(3,14,12,0) 60%);opacity:0}
+#pv2 .gl{position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,14,12,.92),rgba(3,14,12,.82) 30%,rgba(3,14,12,.45) 48%,rgba(3,14,12,0) 64%);opacity:0}
 #pv2 .src{position:absolute;right:22px;top:16px;max-width:min(420px,60vw);text-align:right;font-size:10px;line-height:1.4;opacity:.55}
-#pv2 .isi{position:absolute;left:clamp(28px,6vw,96px);top:50%;transform:translateY(-50%);width:min(600px,46vw);display:flex;flex-direction:column;align-items:flex-start}
+#pv2 .isi{position:absolute;left:clamp(28px,6vw,96px);top:50%;transform:translateY(-50%);width:min(620px,47vw);display:flex;flex-direction:column;align-items:flex-start}
 #pv2 .m{opacity:0}
-#pv2 strong i{display:inline-block;font-style:normal;opacity:0}
-#pv2 .lgb{--t:76px}#pv2 .lgb .pt{justify-self:start;font-size:12.5px;color:#e9f3f0}#pv2 .lgb{--sep:rgba(255,255,255,.4)}#pv2 .lgb .ub{opacity:0}
-#pv2 h1{margin:26px 0 0;font-weight:800;letter-spacing:-.025em;line-height:1.02;text-wrap:balance}
-#pv2 h1 span{display:block;font-size:clamp(17px,1.75vw,25px);letter-spacing:-.01em;line-height:1.25;font-weight:600;opacity:.92}
-#pv2 h1 strong{display:block;font-size:clamp(58px,7.6vw,116px);font-weight:800;letter-spacing:-.045em;margin-left:-.04em;line-height:1;white-space:nowrap}
-#pv2 .sj{margin-top:10px;font-size:clamp(13px,1.15vw,16px);color:#cfe0dc}
-#pv2 .pb{margin-top:14px;font-size:14px;line-height:1.5}
-#pv2 .pb small{display:block;font-size:12px;opacity:.7}
-#pv2 .pb i{font-style:normal;color:var(--aksen);padding:0 7px}
-#pv2 .ak{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+#pv2 .lgb{--t:64px}#pv2 .lgb .pt{justify-self:start;text-align:left;font-size:12.5px;color:#e9f3f0}#pv2 .lgb{--sep:rgba(255,255,255,.4)}#pv2 .lgb .ub{opacity:0}
+#pv2 h1{margin:30px 0 0 -.03em;font-weight:700;font-size:clamp(32px,4.2vw,60px);letter-spacing:-.02em;line-height:1.05}
+#pv2 h1 span{display:inline-block}
+#pv2 .ga{width:56px;height:4px;border-radius:2px;background:var(--aksen);margin:19px 0;transform-origin:0 50%}
+#pv2 .sj{font-size:clamp(16px,1.7vw,22px);line-height:1.4;color:rgba(242,247,245,.85)}
+#pv2 .sj i{font-style:normal;color:var(--aksen);margin:0 .5em}#pv2 .sj span{white-space:nowrap}
+@media (min-width:761px){#pv2 .sj{white-space:nowrap}#pv2 .sj wbr{display:none}}
+#pv2 .pb{margin-top:34px;font-size:16.5px;line-height:1.5}
+#pv2 .pb small{display:block;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8fc9bd;margin-bottom:5px}
+#pv2 .pb i{font-style:normal;color:var(--aksen);margin:0 .5em}#pv2 .pb span{white-space:nowrap}
+#pv2 .ak{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap}
 #pv2 .ak div{min-width:88px;border:1px solid rgba(255,255,255,.16);background:rgba(3,18,16,.55);border-radius:12px;padding:9px 13px}
 #pv2 .ak b{display:block;font-size:23px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.15;white-space:nowrap}
 #pv2 .ak span{font-size:11.5px;opacity:.75}
@@ -35,19 +36,20 @@ const css=`
 
 @media (max-width:760px){
  #pv2 .isi{left:20px;right:20px;width:auto;top:auto;bottom:66px;transform:none}
- #pv2 .gl{background:linear-gradient(0deg,rgba(3,14,12,.93) 48%,rgba(3,14,12,.4) 66%,rgba(3,14,12,0) 80%)}#pv2 .src{right:14px;left:14px;max-width:none;top:auto;bottom:8px;text-align:left;font-size:8.5px;padding-right:110px}#pv2 .st{bottom:40px}
+ #pv2 .gl{background:linear-gradient(0deg,rgba(3,14,12,.94) 56%,rgba(3,14,12,.45) 68%,rgba(3,14,12,0) 78%)}#pv2 .src{right:14px;left:14px;max-width:none;top:auto;bottom:8px;text-align:left;font-size:8.5px;padding-right:110px}#pv2 .st{bottom:40px}
  #pv2 .lgb{--t:48px}#pv2 .lgb .pt{font-size:10.5px}
- #pv2 h1{margin-top:16px}#pv2 h1 span{font-size:16px}#pv2 h1 strong{font-size:min(16.2vw,82px)}
- #pv2 .pb{font-size:13px;margin-top:10px}#pv2 .pb i{padding:0 4px}
- #pv2 .ak{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:15px;width:100%}#pv2 .ak div{min-width:0;padding:7px 9px}#pv2 .ak b{font-size:18px}#pv2 .ak span{font-size:10.5px}
+ #pv2 h1{margin-top:20px}#pv2 .ga{margin:18px 0}
+ #pv2 .sj span:first-child{display:block}#pv2 .sj span:first-child+i{display:none}
+ #pv2 .pb{font-size:16px;margin-top:32px}#pv2 .pb i,#pv2 .pb wbr{display:none}#pv2 .pb span{display:block}
+ #pv2 .ak{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:20px;width:100%}#pv2 .ak div{min-width:0;padding:7px 9px}#pv2 .ak b{font-size:18px}#pv2 .ak span{font-size:10.5px}
  #pv2 .st{left:20px}
 }
-@media (max-height:620px){#pv2 .lgb{--t:44px}#pv2 h1{margin-top:12px}#pv2 h1 strong{font-size:clamp(40px,11vh,70px)}#pv2 .ak{margin-top:12px}}
-@media (prefers-reduced-motion:reduce){#pv2 .m,#pv2 .lgb .ub,#pv2 strong i,#pv2 .gl{opacity:1!important}}
+@media (max-height:620px){#pv2 .lgb{--t:44px}#pv2 h1{margin-top:14px;font-size:clamp(32px,4.2vw,50px)}#pv2 .ga{margin:12px 0}#pv2 .pb{margin-top:16px}#pv2 .ak{margin-top:14px}}
+@media (prefers-reduced-motion:reduce){#pv2 .m,#pv2 .lgb .ub,#pv2 .gl{opacity:1!important}}
 @media print{#pv2{display:none!important}}
 `;
 document.head.insertAdjacentHTML('beforeend','<style>'+css+'</style>');
-document.body.insertAdjacentHTML('afterbegin','<div id="pv2" role="dialog" aria-modal="true" aria-label="Pembuka"><canvas aria-hidden="true"></canvas><div class="gl"></div><div class="src">Batas: Natural Earth 1:10m (domain publik). Di data ini Kalimantan Utara masih tergabung dalam Kalimantan Timur.</div><div class="isi"><div class="lk lgb m"><span class="ub u1"><img src="logo/upi.svg" alt="Logo UPI" onerror="this.parentNode.remove()"></span><i class="hb" aria-hidden="true"></i><span class="ub u2"><img src="logo/xcel.webp" alt="Logo Xcel Dynamics" onerror="this.parentNode.remove()"></span><em class="pt">Universitas Pendidikan Indonesia · Xcel Dynamics</em></div><h1><span class="m">Peta</span><strong aria-label="RUPABUMI">'+[...'RUPABUMI'].map((h,n)=>`<i aria-hidden="true" style="--n:${n}">${h}</i>`).join('')+'</strong></h1><div class="sj m">Kecamatan Barong Tongkok · Kabupaten Kutai Barat · 2026</div><div class="pb m"><small>Dibuat oleh</small>Yunan Aryagama<i>•</i>Farihin Alwi<i>•</i>Muhammad Fiqia Akbar</div><div class="ak"></div></div><div class="st" role="status">Memuat…</div><button type="button" class="lw">Lewati</button><div class="mt"><i></i></div></div>');
+document.body.insertAdjacentHTML('afterbegin','<div id="pv2" role="dialog" aria-modal="true" aria-label="Pembuka"><canvas aria-hidden="true"></canvas><div class="gl"></div><div class="src">Batas: Natural Earth 1:10m (domain publik). Di data ini Kalimantan Utara masih tergabung dalam Kalimantan Timur.</div><div class="isi"><div class="lk lgb m"><span class="ub u1"><img src="logo/upi.svg" alt="Logo UPI" onerror="this.parentNode.remove()"></span><i class="hb" aria-hidden="true"></i><span class="ub u2"><img src="logo/xcel.webp" alt="Logo Xcel Dynamics" onerror="this.parentNode.remove()"></span><em class="pt">Universitas Pendidikan Indonesia · Xcel Dynamics</em></div><h1 class="m"><span>Peta</span> <span>Rupabumi</span></h1><div class="ga m" aria-hidden="true"></div><div class="sj m"><span>Kecamatan Barong Tongkok</span><i>·</i><wbr><span>Kabupaten Kutai Barat</span><i>·</i><wbr><span>2026</span></div><div class="pb m"><small>Dibuat oleh</small><span>Yunan Aryagama</span><i>•</i><wbr><span>Farihin Alwi</span><i>•</i><wbr><span>Muhammad Fiqia Akbar</span></div><div class="ak"></div></div><div class="st" role="status">Memuat…</div><button type="button" class="lw">Lewati</button><div class="mt"><i></i></div></div>');
 const box=document.getElementById('pv2'),cv=box.querySelector('canvas'),g=cv.getContext('2d'),q=s=>box.querySelector(s);
 q('.lw').focus({preventScroll:true});
 const punya=f=>{try{return f();}catch(e){return false;}};
@@ -94,7 +96,7 @@ function praGambar(){
 }
 const kamera=()=>{const xs=jalur.flat(),b=[Math.min(...xs.map(p=>p[0])),Math.min(...xs.map(p=>p[1])),Math.max(...xs.map(p=>p[0])),Math.max(...xs.map(p=>p[1]))],F=kotak||b;
   const A=muat(bKec||b,W*(ponsel?.1:.3),H*(ponsel?.1:.2),W*(ponsel?.9:.92),H*(ponsel?.42:.8)),N=bPulau?muat(bPulau,W*(ponsel?.02:.2),H*(ponsel?.1:.05),W*(ponsel?.98:.8),H*(ponsel?.62:.95)):A;
-  const D=ponsel?muat(F,W*.16,H*.045,W*.84,H*.34):muat(F,W*.56,H*.16,W*.94,H*.84),C=muat(F,-W*2.2,-H*2.2,W*3.2,H*3.2);if(titik){const n=titik[titik.length>>1];C.ox=W/2-n.x*C.s;C.oy=H/2-n.y*C.s;}
+  const D=ponsel?muat(F,W*.18,H*.03,W*.82,H*.29):muat(F,W*.56,H*.16,W*.94,H*.84),C=muat(F,-W*2.2,-H*2.2,W*3.2,H*3.2);if(titik){const n=titik[titik.length>>1];C.ox=W/2-n.x*C.s;C.oy=H/2-n.y*C.s;}
   return {A,N,B:D,C};};
 let kam=null;
 function gambar(kini){
@@ -153,9 +155,9 @@ function masuk(){
   M(q('.gl'),2.3,1.3,'none');
   M(q('.lgb'),2.5,.5,'none');
   const u=box.querySelectorAll('.lgb .ub');M(u[0],2.5,1,'translateY(26px) scale(.82)');M(u[1],2.66,1,'translateY(26px) scale(.82)');M(q('.lgb .hb'),2.95,.8,'scaleY(.2)');M(q('.lgb .pt'),3.05,.8,'translateY(10px)');
-  u.forEach((e,i)=>{const k=document.createElement('b');k.style.cssText='position:absolute;top:-20%;bottom:-20%;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(143,240,224,.6),transparent);opacity:0';e.appendChild(k);k.animate([{opacity:1,transform:'translateX(0) skewX(-14deg)'},{opacity:1,transform:'translateX(520%) skewX(-14deg)'}],{delay:3300+i*260,duration:1300,easing:'cubic-bezier(.4,0,.2,1)'});});
-  M(q('h1 .m'),3,.9,'translateY(20px)');box.querySelectorAll('strong i').forEach((e,i)=>M(e,3.15+i*.05,.95,'translateY(.42em)'));
-  M(q('.sj'),3.6,.9,'translateY(16px)');M(q('.pb'),3.8,.9,'translateY(16px)');kartu.forEach((e,i)=>M(e,4.1+i*.14,.9,'translateY(18px)'));
+  u.forEach((e,i)=>{const k=document.createElement('b');k.style.cssText='position:absolute;top:-20%;bottom:-20%;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,214,120,.6),transparent);opacity:0';e.appendChild(k);k.animate([{opacity:1,transform:'translateX(0) skewX(-14deg)'},{opacity:1,transform:'translateX(520%) skewX(-14deg)'}],{delay:3300+i*260,duration:1300,easing:'cubic-bezier(.4,0,.2,1)'});});
+M(q('h1'),3,.95,'translateY(26px)');M(q('.ga'),3.3,.8,'translateY(10px) scaleX(0)');
+  M(q('.sj'),3.5,.9,'translateY(16px)');M(q('.pb'),3.8,.9,'translateY(16px)');kartu.forEach((e,i)=>M(e,4.1+i*.14,.9,'translateY(18px)'));
 }
 let dtmIkut=false,dtmSiap=false,hurufSiap=false,logoSiap=false;
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{hurufSiap=true;});else hurufSiap=true;
@@ -190,6 +192,6 @@ function akhir(penuh){
   box.animate([{opacity:.99},{opacity:0}],{delay:420,duration:850,easing:'cubic-bezier(.45,0,.25,1)',fill:'both'});
   usai(1430);
 }
-function tombol(e){if(e.key==='Escape'||e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();akhir(false);}}
+function tombol(e){if(e.target.closest&&e.target.closest('.ub')&&e.key!=='Escape')return;if(e.key==='Escape'||e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();akhir(false);}}
 addEventListener('keydown',tombol,true);box.addEventListener('click',()=>akhir(false));
 })();
