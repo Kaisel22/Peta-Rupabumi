@@ -71,6 +71,7 @@ body.printing #kol{display:flex;flex-direction:column;gap:7px;position:fixed;lef
 #kol .lbb{display:flex;justify-content:space-between;font-size:8.5px}
 #kol h2{margin:0 0 3px;font-size:11px;font-weight:800;text-transform:none;letter-spacing:0;color:var(--k1)}
 #kol .leg{columns:var(--kl,2);column-gap:10px}
+#kol .simb{font-size:.82em;line-height:1.25;margin-top:2px;opacity:.8}
 #kol .gp{break-inside:avoid-column}
 #kol .gp.pj{break-inside:auto}
 #kol h4{margin:3px 0 1px;font-size:calc(var(--fs,9.4px)*.94);font-weight:800;color:var(--k3);break-after:avoid-column;text-transform:none;letter-spacing:0}
@@ -326,7 +327,7 @@ function isiKolom(){
   if(on('c-garis'))gr.push('<div class="r"><span class="ln" style="border-top:2px solid #5a1f1c"></span><span>Garis digitasi asli</span></div>');
   if(gr.length)gp.push(['Garis',gr]);
   if(on('c-dig')&&dig){const ada=new Set();dig.eachLayer(l=>{const k=jenisOf(l.feature.properties);if(!ada.has(k)&&jenisOn(k)&&B.intersects(l.getBounds()))ada.add(k);});
-    const r=jenisAda().filter(k=>ada.has(k)).map(k=>`<div class="r">${swJenis(k)}<span>${esc(JN[k].n)} (${fmt(JN[k].m2/1e4,2)} ha)</span></div>`);if(r.length)gp.push(['Tutupan lahan (luas total)',r]);}
+    const r=jenisAda().filter(k=>ada.has(k)).map(k=>`<div class="r">${swJenis(k)}<span>${esc(JN[k].n)} (${fmt(JN[k].m2/1e4,2)} ha)</span></div>`);if(r.length){r.push(`<div class="simb">${SIMB}</div>`);gp.push(['Tutupan lahan (luas total)',r]);}}
   if(citra&&on('c-citra'))gp.push(['Citra',['<div class="r"><span class="sw" style="background:linear-gradient(135deg,#6b7f4e,#a99f84,#3f5a3a)"></span><span>Ortofoto foto udara</span></div>']]);
   const dtmOn=on('c-dtm'),bm=$('input[name=bm]:checked'),dasar=bm&&bm.value==='esri'?' · Peta dasar © Esri':bm&&bm.value==='osm'?' · Peta dasar © OpenStreetMap':'';
   /* Skala dari lebar bingkai peta di kertas. */

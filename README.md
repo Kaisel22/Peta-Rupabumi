@@ -63,7 +63,7 @@ Semua disimpan di `lib/`, tanpa CDN. `lib/ubin.js` bukan pustaka: daftar ubin ya
 | three.js | 0.160.0 | MIT |
 
 ## Catatan revisi 2 (2 Des 2026)
-- Tutupan lahan dibagi menjadi 14 jenis (mengacu SNI 7645 dan unsur RBI); tiap jenis punya kotak centang, luas, dan jumlah poligon. Warna mengikuti Style Peta Desa (Perka BIG No. 3 Tahun 2016), kecuali Lapangan Diperkeras, Perkebunan, dan Semak Belukar yang memakai warna umum RBI.
+- Tutupan lahan dibagi menjadi 14 jenis dengan nama kelas RBI (Juknis Digitasi RBI 5K, BIG 2020); tiap jenis punya kotak centang, luas, dan jumlah poligon. Simbologi: Perka BIG No. 3 Tahun 2016, Lampiran C.
 - Popup titik memuat foto dan semua kolom data survei. Penanda toponimi memakai ikon.
 - Unsur peta ditambahkan di peta: judul, legenda, skala, arah utara, proyeksi WGS 84 / UTM 50S, sumber data, dan tahun.
 - Titik 4026 GBI Jemaat Ngenyan Asa (X 359505.7, Y 9976179.9) berada sekitar 6 m di luar batas timur segmen, jadi tidak ditampilkan. Datanya disimpan di `_kerja\titik_luar_segmen_4026.geojson`.
