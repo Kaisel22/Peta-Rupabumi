@@ -28,10 +28,10 @@ const css=`
 .kp .sts button{all:unset;cursor:pointer;text-decoration:underline;font-weight:700}.kp .sts button:focus-visible{outline:2px solid var(--hi)}
 .kp .s0{background:#e2f4e6;color:#14602c}.kp .s1{background:#fde7e1;color:#9a2a0c}.kp .s2{background:#fff3cf;color:#765200}.kp .s3{background:var(--panel2);color:var(--muted)}
 :root[data-theme="dark"] .kp .s0{background:#12351f;color:#8fe0a8}:root[data-theme="dark"] .kp .s1{background:#42190f;color:#ffb39c}:root[data-theme="dark"] .kp .s2{background:#3a2d07;color:#ffd970}
-.kp dl{margin:8px 0 0;display:grid;gap:0}
-.kp dl div{display:grid;grid-template-columns:20px 86px 1fr;gap:6px;align-items:start;padding:3.5px 0;border-top:1px solid var(--line)}
-.kp dl .i{width:16px;height:16px;color:var(--acc);margin-top:1px}
-.kp dt{color:var(--muted);font-size:12.5px}.kp dd{margin:0;font-weight:600;font-size:12.5px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.kp .atr{width:100%;border-collapse:collapse;margin-top:10px;font-size:12.5px}
+.kp .atr caption{text-align:left;font-weight:800;padding:0 0 4px}
+.kp .atr th{width:106px;text-align:left;font-weight:400;color:var(--muted);vertical-align:top;padding:4px 8px 4px 0;border-top:1px solid var(--line)}
+.kp .atr td{font-weight:600;vertical-align:top;padding:4px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .kp .ak{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
 .kp .ak button,.kp .nv button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:11px;padding:7px 2px;font:inherit;font-size:10.5px;font-weight:700;line-height:1.2;cursor:pointer}
 .kp .ak .i{width:18px;height:18px;color:var(--acc)}
@@ -71,14 +71,25 @@ function status(p){
   if(!m.length)return `<div class="sts s0">${IK.ok}<div><b>Lolos pemeriksaan</b> otomatis${window.konfirmasiNama&&konfirmasiNama(p.kode)?`. ${esc(konfirmasiNama(p.kode))}`:''}</div></div>`;
   const lv=m[0].lv;return `<div class="sts s${lv}">${IK.cek}<div><b>${lv===1?'Perlu dicek':lv===2?'Saran':'Info'}:</b> ${m.map(i=>i.msg).join(' ')} <button type="button" data-pv="periksa">Buka tab Periksa</button></div></div>`;
 }
+/* Semua kolom titik; kolom tak dikenal tetap tampil, kolom kosong disembunyikan. */
+function rinci(p,lat,lon,T){
+  const ko=window.konfirmasiNama?konfirmasiNama(p.kode):'',pakai=new Set(['x_utm','y_utm','tanggal','bujur_survei','lintang_survei','tinggi_dtm','nama_survei']),
+  r=[['Kode titik','kode'],['Nama rupabumi','nama'],['Unsur','unsur'],['Elemen generik','generik'],['Elemen spesifik','spesifik'],['Kelompok','kelompok'],['Desa/kelurahan','desa'],['Kecamatan','kecamatan'],['Kabupaten','kabupaten'],['Provinsi','provinsi'],['Kode wilayah','id_wilayah']].map(([a,k])=>{pakai.add(k);return [a,esc(p[k]||'')];});
+  r.push(['Lintang, bujur',`${lat.toFixed(6)}, ${lon.toFixed(6)}`],['UTM zona 50S',`X ${fmt(p.x_utm,2)}<br>Y ${fmt(p.y_utm,2)}`],['Tinggi DTM',p.tinggi_dtm==null?'di luar cakupan DTM':fmt(p.tinggi_dtm,1)+' m']);
+  if(p.lintang_survei!=null)r.push(['Koordinat catatan survei',`${p.lintang_survei.toFixed(6)}, ${p.bujur_survei.toFixed(6)}`]);
+  r.push(['Tanggal survei',esc(T)]);
+  [['Surveyor','surveyor'],['Sumber data','sumber'],['Nama pada data survei','nama_survei'],['Berkas foto asal','foto_asal'],['Keterangan','keterangan']].forEach(([a,k])=>{pakai.add(k);r.push([a,esc(String(p[k]||'').replace(/ sebelum r\d\w*/g,' sebelumnya'))]);});
+  if(ko)r.push(['Catatan keputusan',esc(ko)]);
+  Object.keys(p).forEach(k=>{if(!pakai.has(k)&&k!=='foto')r.push([esc(k.replace(/_/g,' ').replace(/^./,c=>c.toUpperCase())),esc(p[k]==null?'':p[k])]);});
+  return r.filter(x=>x[1]!=='');
+}
 function kartu(p,lat,lon){
-  const L0=daftar(p.kode),i=L0.findIndex(f=>String(f.properties.kode)===String(p.kode)),z=p.tinggi_dtm;
-  const br=(k,t,v)=>v===''||v==null?'':`<div>${IK[k]}<dt>${t}</dt><dd>${v}</dd></div>`;
+  const L0=daftar(p.kode),i=L0.findIndex(f=>String(f.properties.kode)===String(p.kode));
   const tgl=String(p.tanggal||'').slice(0,10),T=tgl?new Date(tgl+'T00:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):'';
   return `<div class="kp" data-kode="${esc(p.kode)}"><button type="button" class="ft" data-pv="foto" data-big="foto/${esc(p.foto)}" data-cap="${esc(p.nama)}" aria-label="Perbesar foto ${esc(p.nama)}"><img src="foto/${esc(p.foto)}" alt="Foto ${esc(p.nama)}"><span class="nt">No. ${esc(p.kode)}</span><span class="bd1" style="background-color:${KCOL[p.kelompok]||'#555'}">${badge(p.kelompok)}<span>${esc(p.unsur)}</span></span></button>
   <div class="is"><div class="jd"><h3>${esc(p.nama)}</h3><div class="gs">${esc(p.generik)} · ${esc(p.spesifik)}</div></div><div class="sisa">${status(p)}
   <div class="ak"><button type="button" data-pv="zoom">${IK.zoom}Zoom ke titik</button><button type="button" data-pv="salin">${IK.salin}<span>Salin koordinat</span></button><button type="button" data-pv="tiga">${IK.tiga}Buka 3D di sini</button><button type="button" data-pv="profil">${IK.prof}Profil dari sini</button></div>
-  <dl>${br('tinggi','Tinggi DTM',z==null?'di luar cakupan DTM':fmt(z,1)+' m')}${br('utm','UTM 50S',`X ${fmt(p.x_utm,1)}<br>Y ${fmt(p.y_utm,1)}`)}${br('ll','Lintang, bujur',`${lat.toFixed(6)}, ${lon.toFixed(6)}`)}${br('desa','Wilayah',esc([p.desa,p.kecamatan,p.kabupaten].filter(Boolean).join(', ')))}${br('kode','Kode wilayah',esc(p.id_wilayah))}${br('tgl','Tanggal survei',esc(T))}</dl>
+  <table class="atr"><caption>Informasi lengkap</caption><tbody>${rinci(p,lat,lon,T).map(([a,v])=>`<tr><th scope="row">${a}</th><td>${v}</td></tr>`).join('')}</tbody></table>
   <div class="nv"><button type="button" data-pv="sblm" aria-label="Titik sebelumnya">${IK.kiri}</button><span>${i+1} dari ${L0.length}</span><button type="button" data-pv="brkt" aria-label="Titik berikutnya">${IK.kanan}</button></div></div></div></div>`;
 }
 /* popTopo dipanggil popup tiap penanda, jadi cukup diganti di sini. */

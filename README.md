@@ -11,7 +11,7 @@ Pembuat: Yunan Aryagama, Farihin Alwi, Muhammad Fiqia Akbar. Logo Universitas Pe
 - **Ukur** jarak dan luas, dihitung di UTM zona 50S.
 - **Profil ketinggian** dari DTM.
 - **3D** (tombol 3D): dibuka tegak lurus, tombol 2D/3D untuk memiringkan. Seret kiri menggeser, seret kanan atau Ctrl/Shift+seret memutar dan memiringkan, roda memperbesar ke kursor; di HP satu jari menggeser, dua jari memperbesar, memutar, dan memiringkan. Ada label nama, tinggi di kursor, pilihan Citra/Warna tinggi/Bayangan relief, dan pembesaran tinggi 1x/2x/3x. Tinggi di luar area data hanya perkiraan.
-- **Cetak** A4 lanskap atau simpan sebagai PDF: peta di kiri, kolom keterangan di kanan, legenda hanya kelas yang tampil. Tema cetak: ikuti tampilan, cerah, atau gelap. Koordinat geografis (WGS 84) ditulis di pita tepi luar peta; bisa ditambah grid tipis atau dimatikan.
+- **Cetak** A4 lanskap atau simpan sebagai PDF: peta di kiri, kolom keterangan di kanan, legenda hanya jenis yang tampil. Tema cetak: ikuti tampilan, cerah, atau gelap. Koordinat geografis (WGS 84) ditulis di pita tepi luar peta; bisa ditambah grid tipis atau dimatikan.
 - **Skala**: klik bilah skala untuk memilih skala peta atau panjang bilah (perkiraan di layar, 96 dpi); skala pilihan dipakai saat mencetak bila semua titik muat.
 - **Menu klik kanan** (ketuk-tahan di HP): zoom ke lapisan, salin koordinat, tinggi DTM, ukur dari sini, buka 3D di sini.
 - **Layar pembuka** di setiap pemuatan, animasi dimulai setelah data selesai diolah (peta Kalimantan, batas kecamatan, jalur, titik), bisa dilewati dengan klik atau Esc.
@@ -63,7 +63,8 @@ Semua disimpan di `lib/`, tanpa CDN. `lib/ubin.js` bukan pustaka: daftar ubin ya
 | three.js | 0.160.0 | MIT |
 
 ## Catatan revisi 2 (2 Des 2026)
-- Setiap kelas digitasi dan kelompok toponimi punya warna sendiri, dan penanda toponimi memakai ikon.
+- Tutupan lahan dibagi menjadi 14 jenis (mengacu SNI 7645 dan unsur RBI); tiap jenis punya kotak centang, luas, dan jumlah poligon. Warna mengikuti Style Peta Desa (Perka BIG No. 3 Tahun 2016), kecuali Lapangan Diperkeras, Perkebunan, dan Semak Belukar yang memakai warna umum RBI.
+- Popup titik memuat foto dan semua kolom data survei. Penanda toponimi memakai ikon.
 - Unsur peta ditambahkan di peta: judul, legenda, skala, arah utara, proyeksi WGS 84 / UTM 50S, sumber data, dan tahun.
 - Titik 4026 GBI Jemaat Ngenyan Asa (X 359505.7, Y 9976179.9) berada sekitar 6 m di luar batas timur segmen, jadi tidak ditampilkan. Datanya disimpan di `_kerja\titik_luar_segmen_4026.geojson`.
 

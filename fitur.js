@@ -314,7 +314,7 @@ function indeksKoordinat(lo){
     for(const a of deret(I.y0,I.y1)){const y=Y(a);t+=`<line x1="3" x2="-3" y1="${y}" y2="${y}" stroke="currentColor" stroke-width=".8"/><text class="kr" x="-9" y="${y}" font-size="8" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 -9 ${y})">${dms(a*3600,false)}</text>`;}}
   return `<svg viewBox="-16 13 200 117" role="img" aria-label="Peta indeks Kabupaten Kutai Barat">${isi}${t}</svg>`;
 }
-/* Isi kolom kanan. Legenda hanya memuat kelas yang tampil di luas cetak dan lapisan yang aktif. */
+/* Isi kolom kanan. Legenda hanya memuat jenis yang tampil di luas cetak dan lapisan yang aktif. */
 function isiKolom(){
   let k=$('#kol');if(!k){k=document.createElement('section');k.id='kol';document.body.appendChild(k);}
   const B=map.getBounds(),on=id=>{const c=document.getElementById(id);return c&&c.checked;},gp=[];
@@ -325,8 +325,8 @@ function isiKolom(){
   if(on('c-jalan'))gr.push('<div class="r"><span class="ln" style="border-top:2px dashed #b35c00"></span><span>Nama jalan</span></div>');
   if(on('c-garis'))gr.push('<div class="r"><span class="ln" style="border-top:2px solid #5a1f1c"></span><span>Garis digitasi asli</span></div>');
   if(gr.length)gp.push(['Garis',gr]);
-  if(on('c-dig')&&dig){const ada={};dig.eachLayer(l=>{const p=l.feature.properties;if(!(ada[p.tema]&&ada[p.tema][p.nama])&&B.intersects(l.getBounds()))(ada[p.tema]=ada[p.tema]||{})[p.nama]=1;});
-    Object.keys(GROUP).forEach(t=>{if(!ada[t])return;const r=Object.entries(stats[t]).sort((a,b)=>b[1]-a[1]).filter(([n])=>ada[t][n]).map(([n])=>`<div class="r"><span class="sw${isNone(n)?' hatch':''}" style="background:${colOf(n)}"></span><span>${esc(n)}</span></div>`);gp.push([t,r]);});}
+  if(on('c-dig')&&dig){const ada=new Set();dig.eachLayer(l=>{const k=jenisOf(l.feature.properties);if(!ada.has(k)&&jenisOn(k)&&B.intersects(l.getBounds()))ada.add(k);});
+    const r=jenisAda().filter(k=>ada.has(k)).map(k=>`<div class="r">${swJenis(k)}<span>${esc(JN[k].n)} (${fmt(JN[k].m2/1e4,2)} ha)</span></div>`);if(r.length)gp.push(['Tutupan lahan (luas total)',r]);}
   if(citra&&on('c-citra'))gp.push(['Citra',['<div class="r"><span class="sw" style="background:linear-gradient(135deg,#6b7f4e,#a99f84,#3f5a3a)"></span><span>Ortofoto foto udara</span></div>']]);
   const dtmOn=on('c-dtm'),bm=$('input[name=bm]:checked'),dasar=bm&&bm.value==='esri'?' · Peta dasar © Esri':bm&&bm.value==='osm'?' · Peta dasar © OpenStreetMap':'';
   /* Skala dari lebar bingkai peta di kertas. */

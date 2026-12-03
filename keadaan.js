@@ -16,6 +16,7 @@ function ambil(){
   const c=map.getCenter(),s={v:VERSI,waktu:Date.now(),peta:{lat:c.lat,lng:c.lng,z:map.getZoom()}};
   const bm=$('input[name=bm]:checked');s.dasar=bm&&bm.value;
   s.lapis=Object.fromEntries(LAPIS.filter(k=>id(k)).map(k=>[k,id(k).checked]));s.geser=Object.fromEntries(GESER.filter(k=>id(k)).map(k=>[k,+id(k).value]));
+  s.jenisMati=[...document.querySelectorAll('#leg-dig [data-j]:not(:checked)')].map(c=>c.dataset.j);
   const t=$('nav button[aria-selected=true]');s.tab=t&&t.dataset.t;s.gulir={...gulir};
   s.kecil=side.classList.contains('min');const lg=id('mleg');s.legenda=lg?lg.classList.contains('min'):null;
   s.cari=id('q').value;s.mati=[...document.querySelectorAll('.chip[aria-pressed=false]')].map(b=>b.dataset.k);
@@ -33,6 +34,7 @@ function terap(s){
   coba(()=>{const r=id('bm-'+s.dasar);if(r&&!r.checked)r.click();});
   coba(()=>GESER.forEach(k=>{if(id(k)&&s.geser&&angka(s.geser[k])){id(k).value=s.geser[k];id(k).dispatchEvent(new Event('input'));}}));
   coba(()=>LAPIS.forEach(k=>{if(s.lapis&&typeof s.lapis[k]==='boolean')setel(id(k),s.lapis[k]);}));
+  coba(()=>document.querySelectorAll('#leg-dig [data-j]').forEach(c=>setel(c,!(s.jenisMati||[]).includes(c.dataset.j))));
   coba(()=>document.querySelectorAll('.chip').forEach(b=>{const mati=(s.mati||[]).includes(b.dataset.k);if((b.getAttribute('aria-pressed')==='false')!==mati)b.click();}));
   coba(()=>{if(id('q').value!==(s.cari||'')){id('q').value=String(s.cari||'');render();}});
   coba(()=>{if(window.saringPeriksa)window.saringPeriksa(s.periksa||null);});

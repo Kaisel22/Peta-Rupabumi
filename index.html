@@ -83,6 +83,12 @@ details.grp summary .strip i{width:8px;height:8px;border-radius:2px;border:1px s
 .legend{display:grid;grid-template-columns:16px 1fr auto;gap:4px 8px;font-size:12.5px;margin:4px 0 4px 14px;align-items:center}
 .legend .ha{color:var(--muted);font-size:11.5px;font-variant-numeric:tabular-nums;text-align:right}
 .sw{width:16px;height:12px;border:1px solid rgba(0,0,0,.25);border-radius:3px}
+.jns{margin:8px 0 0 42px;border-top:1px dashed var(--line);padding-top:4px;font-size:12.5px}
+.jns label{display:grid;grid-template-columns:18px 16px 1fr 42px 46px;gap:8px;align-items:center;padding:4px 0;cursor:pointer}
+.jns input{width:16px;height:16px;margin:0;accent-color:var(--acc)}
+.jns em,#mleg em{font-style:normal;color:var(--muted);font-size:11.5px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}#mleg em{margin-left:auto;padding-left:8px;font-size:10.5px}
+.pop .ka{display:block;margin-top:6px;color:var(--muted);font-size:10.5px}
+@media screen and (max-width:760px){.jns{margin-left:0}.jns label{min-height:40px;font-size:13.5px}.jns input{width:20px;height:20px}}
 .sw.hatch{background:repeating-linear-gradient(45deg,#fff 0 3px,#bbb 3px 4px)!important}
 .ramp{height:10px;border-radius:5px;margin:8px 0 2px 42px;background:linear-gradient(90deg,#e5f5e0,#b5e0ab,#74c476,#2f9e57,#00512d)}
 .rampl{display:flex;justify-content:space-between;margin-left:42px;font-size:11px;color:var(--muted)}
@@ -350,9 +356,9 @@ header .eyebrow{padding-right:96px}
     </div>
     <div class="card">
       <div class="lyr"><span class="ic"><svg class="i"><use href="#i-poly"/></svg></span>
-        <label for="c-dig">Digitasi tutupan lahan<small>Memuat kelas…</small></label>
+        <label for="c-dig">Digitasi tutupan lahan<small>Memuat jenis…</small></label>
         <span class="sw-t"><input type="checkbox" id="c-dig" checked><i></i></span></div>
-      <div class="op"><span>Transparansi</span><input type="range" id="o-dig" min="0" max="1" step=".05" value=".8" aria-label="Transparansi digitasi"></div>
+      <div class="op"><span>Transparansi</span><input type="range" id="o-dig" min="0" max="1" step=".05" value=".7" aria-label="Transparansi digitasi"></div>
       <div id="leg-dig"></div>
     </div>
     <div class="card">
@@ -431,7 +437,7 @@ header .eyebrow{padding-right:96px}
     <h2>Sumber data</h2>
     <div class="prose">
     <p><b>Toponimi.</b> Survei lapangan 4 September 2026. Setiap titik punya nama, unsur, nama generik dan spesifik, desa, kode wilayah, dan foto papan nama. Kelompok warna dan ikon pada peta disusun dari unsur untuk memudahkan membaca.</p>
-    <p><b>Digitasi.</b> Garis batas dan titik label hasil digitasi peta tematik dari ortofoto (versi 1 Desember 2026). Garis batas dirangkai menjadi poligon, lalu tiap poligon diberi kelas dari titik label di dalamnya. Nama kelas mengikuti daftar kode unsur di basis data digitasi. Di banyak tempat garis digitasi belum saling menutup, sehingga satu ruang memuat beberapa titik label. Di ruang seperti itu batas antarkelas diperkirakan dengan membagi ruang ke titik label terdekat; popup menyebut poligon mana yang batasnya perkiraan. Garis digitasi asli tersedia sebagai lapisan sendiri. Poligon tanpa titik label ditandai “Belum berlabel”.</p>
+    <p><b>Digitasi.</b> Garis batas dan titik label hasil digitasi peta tematik dari ortofoto (versi 1 Desember 2026). Garis batas dirangkai menjadi poligon, lalu tiap poligon diberi kelas dari titik label di dalamnya. Jenis tutupan lahan mengacu pada SNI 7645 dan unsur RBI, dikelompokkan dari kode unsur digitasi. Warna mengikuti Style Peta Desa (Perka BIG No. 3 Tahun 2016); Lapangan Diperkeras, Perkebunan, dan Semak Belukar memakai warna umum RBI. Nama kelas mengikuti daftar kode unsur di basis data digitasi. Di banyak tempat garis digitasi belum saling menutup, sehingga satu ruang memuat beberapa titik label. Di ruang seperti itu batas antarkelas diperkirakan dengan membagi ruang ke titik label terdekat; popup menyebut poligon mana yang batasnya perkiraan. Garis digitasi asli tersedia sebagai lapisan sendiri. Poligon tanpa titik label ditandai “Belum berlabel”.</p>
     <p><b>DTM.</b> Warna DTM memakai gradasi hijau (muda rendah, tua tinggi) 102–208 m dengan bayangan relief, dibuat dari DTM per blok resolusi 0,5 m yang dirata-rata ke 2 m. Angka tinggi saat peta diklik dibaca dari data yang sama. Tinggi mengacu pada permukaan laut rata-rata.</p>
     <p><b>DEMNAS.</b> DEMNAS – Badan Informasi Geospasial, resolusi ±8 m (bukan hasil survei ini). Lembar 1815-41, 1815-43, dan 1815-44, dipotong ke Kecamatan Barong Tongkok dengan petak 8 m. Terpisah dari DTM survei; acuan tinggi dan ketelitiannya berbeda sehingga angkanya tidak sama.</p>
     <p><b>Batas wilayah.</b> Batas wilayah: BIG, Batas Kelurahan/Desa 1:10.000. Batas kecamatan adalah gabungan 21 desa dan kelurahan di Kecamatan Barong Tongkok, disederhanakan 1 m. Peta indeks memakai gabungan desa sekabupaten dari sumber yang sama.</p>
@@ -482,37 +488,45 @@ fetch('tiles/citra/info.json').then(r=>r.ok?r.json():Promise.reject()).then(i=>{
 }).catch(()=>{const c=document.getElementById('c-citra');c.disabled=true;document.getElementById('citra-note').textContent='Ubin citra belum dipasang di folder tiles/citra.';});
 
 /* ---------- Digitasi ---------- */
-const GROUP={'Bangunan':1,'Transportasi':2,'Perairan':3,'Vegetasi dan lahan':4,'Belum berlabel':5};
-/* Satu warna unik per kelas (selisih warna CIEDE2000 antarkelas minimal 13). */
-const COL={'Gedung/Bangunan':'#b9716a','Kantor Pemerintah Lainnya':'#7f1d2d','Kantor Kepala Desa/Lurah':'#c2338a','Kantor Polisi':'#1b2a5c','Kantor Bank':'#c99700','Pusat Bisnis dan Perdagangan Lainnya':'#d35400','Hotel/Motel/Hostel/Losmen':'#0b7f8f','Apotek':'#ffb3c7','Poliklinik':'#e3262b','Masjid':'#5b2a86','Gereja':'#b79cf0','Pendidikan Keagamaan':'#4f5bd5','Perpustakaan':'#6b4426','Menara':'#2b2b2b','Tugu/Monumen/Gapura':'#7a7a7a','Stadion/Tribun/Bangunan Olah Raga':'#b6e33d','Pariwisata/Seni/Budaya/Olah Raga Lainnya':'#ff5fa8','Taman Botani':'#00c2a8',
-'Jalan Kolektor':'#ff9a4d','Jalan Lokal':'#ffe14d','Jalan Lingkungan':'#fffbe6',
-'Sungai':'#1f78b4','Saluran Air':'#3fa9e0','Kolam':'#b3ecff',
-'Perkebunan/Kebun':'#2e6b30','Tanaman Campuran':'#4f8f3a','Tegalan/Ladang':'#c9bb72','Semak Belukar':'#8fb34a','Rumput':'#d3f2b0','Pekarangan':'#f3d6cf','Permukaan/Lapangan Diperkeras':'#c4c4d0','Tanah Kosong/Gundul':'#a87a52','Belum berlabel':'#ffffff'};
-const colOf=n=>COL[n]||'#ccc';
-const isNone=n=>n==='Belum berlabel';
-let dig,stats={},digOp=.8;
+/* Jenis tutupan lahan (penamaan mengacu SNI 7645 dan unsur RBI). Warna "BIG" diambil dari Style Peta Desa, Perka BIG No. 3 Tahun 2016 (CMYK ke RGB);
+   warna "umum" dipakai bila padanannya tidak ada di sana atau terlalu mirip dengan jenis lain. [kunci, nama, warna, sumber] */
+const JENIS=[['permukiman','Permukiman dan Bangunan','#ffccbf','BIG'],['pekarangan','Pekarangan','#d1d1d1','BIG'],['keras','Lapangan Diperkeras','#b2a6c4','umum'],['jalan','Jalan','#ffad66','BIG'],
+['kebun','Kebun Campuran','#bdffa1','BIG'],['perkebunan','Perkebunan','#70b85c','umum'],['tegalan','Tegalan/Ladang','#ffff99','BIG'],['taman','Taman','#8aed96','BIG'],['semak','Semak Belukar','#bec464','umum'],['rumput','Padang Rumput','#d4ffbf','BIG'],['kosong','Tanah Kosong','#fff0db','BIG'],
+['perairan','Perairan (Sungai dan Kolam)','#ccffff','BIG'],['saluran','Saluran Air','#73b3ff','BIG'],['belum','Belum Berlabel','#ffffff','umum']];
+const JN=Object.fromEntries(JENIS.map(([k,n,c])=>[k,{n,c,m2:0,jml:0}]));
+/* Kode unsur ke jenis; kode gedung (G...) selain yang tertulis di sini menjadi Permukiman dan Bangunan. */
+const JK={FB006000:'pekarangan',FF008000:'keras',CA008010:'jalan',CA008012:'jalan',CA008014:'jalan',FA008000:'kebun',FA002000:'perkebunan',FA004000:'tegalan',GG008016:'taman',FB004000:'semak',FB002003:'rumput',FF002000:'kosong',DA028000:'perairan',KOLAM:'perairan',DA012000:'saluran'};
+const jenisOf=p=>JK[p.kode]||(/^G/.test(p.kode||'')?'permukiman':'belum');
+const gelapkan=c=>'#'+[1,3,5].map(i=>Math.round(parseInt(c.substr(i,2),16)*.55).toString(16).padStart(2,'0')).join('');
+const swJenis=k=>`<span class="sw${k==='belum'?' hatch':''}" style="background:${JN[k].c};border-color:${gelapkan(JN[k].c)}"></span>`;
+const jenisAda=()=>JENIS.map(j=>j[0]).filter(k=>JN[k].jml);
+const jenisOn=k=>{const c=document.getElementById('j-'+k);return !!(c&&c.checked);};
+let dig,stats={},digOp=.7;
 const digLayer=L.layerGroup().addTo(map);
-const digStyle=f=>{const n=f.properties.nama;return isNone(n)?{stroke:true,color:'#8a9391',weight:.8,dashArray:'3 3',fillColor:'#ffffff',fillOpacity:digOp*.35}
-  :{stroke:true,color:'#333',opacity:.35,weight:.4,fillColor:colOf(n),fillOpacity:digOp};};
+const digStyle=f=>{const k=jenisOf(f.properties),c=JN[k].c;return k==='belum'?{stroke:true,color:'#8a9391',weight:.8,dashArray:'3 3',fillColor:'#ffffff',fillOpacity:digOp*.35}
+  :{stroke:true,color:gelapkan(c),opacity:Math.min(1,digOp+.15),weight:.7,fillColor:c,fillOpacity:digOp};};
+const sub={};
 fetch('data/tutupan_lahan.geojson').then(r=>r.json()).then(g=>{
-  g.features.forEach(f=>{const p=f.properties;(stats[p.tema]??={})[p.nama]=((stats[p.tema]||{})[p.nama]||0)+p.luas_m2;});
+  g.features.forEach(f=>{const p=f.properties,j=JN[jenisOf(p)];j.m2+=p.luas_m2;j.jml++;(stats[p.tema]??={})[p.nama]=((stats[p.tema]||{})[p.nama]||0)+p.luas_m2;});
+  /* dig tidak dipasang ke peta; poligonnya dibagi ke sub-lapisan per jenis. */
   dig=L.geoJSON(g,{pane:'dig',renderer:L.canvas({pane:'dig'}),style:digStyle,
-    onEachFeature:(f,l)=>l.on('click',e=>{L.DomEvent.stopPropagation(e);showDig(f.properties,e.latlng);})});
-  digLayer.addLayer(dig);
-  let h='',n=0;
-  Object.keys(GROUP).forEach((t,gi)=>{if(!stats[t])return;const ent=Object.entries(stats[t]).sort((a,b)=>b[1]-a[1]);n+=ent.length;
-    h+=`<details class="grp"${gi===0?' open':''}><summary>${t} <span class="note">(${ent.length})</span><span class="strip">${ent.slice(0,8).map(([k])=>`<i style="background:${colOf(k)}"></i>`).join('')}</span></summary><div class="legend">`;
-    ent.forEach(([k,a])=>{h+=`<div class="sw${isNone(k)?' hatch':''}" style="background:${colOf(k)}"></div><div>${esc(k)}</div><div class="ha">${fmt(a/1e4,1)} ha</div>`;});h+='</div></details>';});
-  document.getElementById('leg-dig').innerHTML=h;
-  document.querySelector('label[for=c-dig] small').textContent=`${n} kelas, luas dalam hektare`;
+    onEachFeature:(f,l)=>{l.on('click',e=>{L.DomEvent.stopPropagation(e);showDig(f.properties,e.latlng);});const k=jenisOf(f.properties);(sub[k]??=L.featureGroup()).addLayer(l);}});
+  const ada=jenisAda();ada.forEach(k=>digLayer.addLayer(sub[k]));
+  document.getElementById('leg-dig').innerHTML=`<div class="jns"><label class="sm"><input type="checkbox" id="j-semua" checked><span></span><b>Semua jenis</b><em>poligon</em><em>hektare</em></label>${ada.map(k=>`<label><input type="checkbox" id="j-${k}" data-j="${k}" checked>${swJenis(k)}<span>${esc(JN[k].n)}</span><em>${fmt(JN[k].jml)}</em><em>${fmt(JN[k].m2/1e4,2)}</em></label>`).join('')}</div>`;
+  const semua=document.getElementById('j-semua'),kotak=[...document.querySelectorAll('#leg-dig [data-j]')];
+  const pasangJenis=c=>{c.checked?digLayer.addLayer(sub[c.dataset.j]):digLayer.removeLayer(sub[c.dataset.j]);};
+  const segar=()=>{const n=kotak.filter(c=>c.checked).length;semua.checked=n===kotak.length;semua.indeterminate=n>0&&n<kotak.length;updLegend();};
+  kotak.forEach(c=>c.onchange=()=>{pasangJenis(c);segar();});
+  semua.onchange=()=>{const v=semua.checked;kotak.forEach(c=>{if(c.checked!==v){c.checked=v;pasangJenis(c);}});segar();};
+  document.querySelector('label[for=c-dig] small').textContent=`${ada.length} jenis, warna simbologi RBI (BIG)`;
   const tot=g.features.reduce((s,f)=>s+f.properties.luas_m2,0);
   kpi('luas',fmt(tot/1e6,2),'km² luas area data');kpi('pol',fmt(g.features.length),'poligon digitasi');
   updLegend();
 });
 function textOn(hex){const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);return (r*299+g*587+b*114)/1000>160?'#1b1f1e':'#fff';}
 function showDig(p,ll){
-  const c=isNone(p.nama)?'#8a9391':colOf(p.nama);
-  dtmAt(ll).then(z=>L.popup().setLatLng(ll).setContent(`<div class="pop"><span class="kat" style="background:${c};padding-left:8px;color:${textOn(c)}">${esc(p.tema)}</span><h3>${esc(p.nama)}</h3><table><tr><td>Kode unsur</td><td>${esc(p.kode||'–')}</td></tr><tr><td>Luas</td><td>${fmt(p.luas_m2,0)} m²</td></tr><tr><td>Batas poligon</td><td>${p.perkiraan?'perkiraan (garis digitasi di sini belum menutup)':'dari garis digitasi'}</td></tr>${coordRows(ll,z)}</table></div>`).openOn(map));
+  const k=jenisOf(p),j=JN[k],c=k==='belum'?'#8a9391':j.c;
+  dtmAt(ll).then(z=>L.popup().setLatLng(ll).setContent(`<div class="pop"><span class="kat" style="background:${c};padding-left:8px;color:${textOn(c)}">Tutupan lahan</span><h3>${esc(j.n)}</h3><table><tr><td>Luas</td><td>${fmt(p.luas_m2,0)} m² (${fmt(p.luas_m2/1e4,4)} ha)</td></tr>${p.nama&&p.nama!==j.n?`<tr><td>Nama unsur</td><td>${esc(p.nama)}</td></tr>`:''}<tr><td>Batas poligon</td><td>${p.perkiraan?'perkiraan (garis digitasi di sini belum menutup)':'dari garis digitasi'}</td></tr>${coordRows(ll,z)}</table><small class="ka">Kode asal: ${esc(p.kode||'tidak ada')}</small></div>`).openOn(map));
 }
 document.getElementById('o-dig').oninput=e=>{digOp=+e.target.value;dig&&dig.setStyle(digStyle);};
 
@@ -675,8 +689,8 @@ function updLegend(){const b=document.getElementById('mleg-bd');if(!b)return;let
   if(isOn('c-jalan'))gl+='<div class="r"><span class="ln" style="border-top:2px dashed #b35c00"></span>Nama jalan</div>';
   if(isOn('c-garis'))gl+='<div class="r"><span class="ln" style="border-color:#5a1f1c"></span>Garis digitasi asli</div>';
   if(gl)h+='<h4>Garis</h4>'+gl;
-  if(isOn('c-dig')&&Object.keys(stats).length){
-    Object.keys(GROUP).forEach(t=>{if(!stats[t])return;h+=`<h4>${t}</h4><div class="g1">`+Object.entries(stats[t]).sort((a,b)=>b[1]-a[1]).map(([k])=>`<div class="r"><span class="sw${isNone(k)?' hatch':''}" style="background:${colOf(k)}"></span><span>${esc(k)}</span></div>`).join('')+'</div>';});}
+  if(isOn('c-dig')&&dig){const ad=jenisAda().filter(jenisOn);
+    if(ad.length)h+='<h4>Tutupan lahan (ha · poligon)</h4><div class="g1">'+ad.map(k=>`<div class="r">${swJenis(k)}<span>${esc(JN[k].n)}</span><em>${fmt(JN[k].m2/1e4,2)} · ${fmt(JN[k].jml)}</em></div>`).join('')+'</div>';}
   if(isOn('c-dtm'))h+='<h4>Tinggi DTM</h4><div class="ramp" style="margin:4px 0 2px"></div><div class="rampl" style="margin:0"><span>102 m</span><span>155</span><span>208 m</span></div>';
   if(isOn('c-demnas'))h+=`<h4>DEMNAS (BIG, ±8 m)</h4><div class="ramp" style="margin:4px 0 2px"></div><div class="rampl" style="margin:0"><span>0 m</span><span>230</span><span>460 m</span></div><p class="note" style="margin:2px 0 0">${DEMNAS_KET}</p>`;
   if(citra&&isOn('c-citra'))h+='<h4>Citra</h4><div class="r"><span class="sw" style="background:linear-gradient(135deg,#6b7f4e,#a99f84,#3f5a3a)"></span>Ortofoto foto udara</div>';

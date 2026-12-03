@@ -4,7 +4,7 @@
 const gabung=g=>{const b=L.latLngBounds([]);g.eachLayer(l=>{if(l.getBounds)b.extend(l.getBounds());else if(l.getLatLng)b.extend(l.getLatLng());});return b;};
 const LAP=[
   ['c-topo','Toponimi (76 titik)',()=>L.latLngBounds(Object.values(markers).map(m=>m.getLatLng()))],
-  ['c-dig','Tutupan lahan',()=>gabung(digLayer)],
+  ['c-dig','Tutupan lahan',()=>dig?dig.getBounds():gabung(digLayer)],
   ['c-jalan','Nama jalan',()=>gabung(jalan)],
   ['c-dtm','DTM',()=>L.latLngBounds(dtm.options.bounds)],
   ['c-demnas','DEMNAS (BIG, ±8 m)',()=>L.latLngBounds(demnas.options.bounds)],

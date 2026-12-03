@@ -141,7 +141,7 @@ function gambar(kini){
   if(!tenang)raf=requestAnimationFrame(gambar);
 }
 /* Teks dan angka. Luas dan jumlah kelas dihitung dari data yang sama dengan panel peta. */
-const ANGKA=[['titik toponimi',()=>punya(()=>TOP.length)||0,v=>angka(v,0)],['luas area data',()=>punya(()=>Object.values(stats).flatMap(o=>Object.values(o)).reduce((a,b)=>a+b,0)/1e6)||0,v=>angka(v,2)+' km²'],['kelas digitasi',()=>punya(()=>Object.values(stats).reduce((a,o)=>a+Object.keys(o).length,0))||0,v=>angka(v,0)],['tinggi DTM',()=>1,v=>angka(102*v,0)+'–'+angka(208*v,0)+' m'],['tahun',()=>2026,v=>String(Math.round(v))]];
+const ANGKA=[['titik toponimi',()=>punya(()=>TOP.length)||0,v=>angka(v,0)],['luas area data',()=>punya(()=>Object.values(stats).flatMap(o=>Object.values(o)).reduce((a,b)=>a+b,0)/1e6)||0,v=>angka(v,2)+' km²'],['jenis tutupan lahan',()=>punya(()=>jenisAda().length)||0,v=>angka(v,0)],['tinggi DTM',()=>1,v=>angka(102*v,0)+'–'+angka(208*v,0)+' m'],['tahun',()=>2026,v=>String(Math.round(v))]];
 const angka=(v,d)=>v.toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
 q('.ak').innerHTML=ANGKA.map(a=>`<div class="m"><b>–</b><span>${a[0]}</span></div>`).join('');
 const kartu=[...box.querySelectorAll('.ak div')];
