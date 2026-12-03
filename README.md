@@ -2,7 +2,7 @@
 
 Kecamatan Barong Tongkok · Kabupaten Kutai Barat · 2026. Data berada di sekitar Sendawar.
 
-Pembuat: Yunan Aryagama, Farihin Alwi, Muhammad Fiqia Akbar. Logo Universitas Pendidikan Indonesia (UPI) dan Xcel Dynamics ada di `logo/`.
+Pembuat: Yunan Aryagama, Farihin Alwi, Muhammad Fiqia Akbar. Logo Universitas Pendidikan Indonesia (UPI) dan Tortuga Xcel Dynamics ada di `logo/`.
 
 ## Fitur
 - **Lapisan**: titik toponimi, nama jalan (label mulai zoom 15), digitasi tutupan lahan, garis digitasi, DTM, DEMNAS, citra ortofoto, batas area data, batas kecamatan, batas desa/kelurahan, dan pilihan peta dasar.

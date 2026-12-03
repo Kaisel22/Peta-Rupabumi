@@ -85,7 +85,7 @@ body.printing #kol{display:flex;flex-direction:column;gap:7px;position:fixed;lef
 #kol .kt{font-size:8.8px;color:var(--k2)}#kol .kt b{color:var(--k1)}
 #kol .ix svg{display:block;width:146px;height:auto;color:var(--k1)}
 #kol .bwh{display:flex;gap:12px;align-items:flex-start}#kol .bwh>div{min-width:0}#kol .bwh .ix{flex:none}
-#kol .pbt{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px}#kol .pbt .lk{--h:34px;--p:4px;width:100%;column-gap:10px}#kol .pbt .ub{border-radius:8px}#kol .pbt .pt{font-size:7.4px;margin-top:3px;color:var(--k1)}#kol .pbt .ub{box-shadow:0 1px 3px rgba(0,0,0,.25)!important}
+#kol .pbt{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px}#kol .pbt .lk{--h:34px;--p:4px;width:100%;column-gap:6px}#kol .pbt .ub{border-radius:8px}#kol .pbt .pt{font-size:6.5px;margin-top:3px;color:var(--k1)}#kol .pbt .ub{box-shadow:0 1px 3px rgba(0,0,0,.25)!important}
 #kol .pbt span{font-size:8.8px;line-height:1.3}#kol .pbt small{display:block;font-size:8px;color:var(--k3)}
 body.printing #map{position:relative!important;width:708px!important;height:698px!important;margin:20px!important;flex:none!important}
 #grt{display:none}
@@ -102,6 +102,7 @@ body.printing #mleg,body.printing #info,body.printing #loc,body.printing #cart,b
   #ctk{display:none!important}
   .leaflet-control-attribution{font-size:7.5px!important}
 }
+#qc-list li.qc-nol{display:flex;flex-direction:column;align-items:center;gap:6px;padding:26px 16px;text-align:center;cursor:default;border:1px solid var(--line);background:var(--panel);border-radius:var(--r)}.qc-nol svg{width:40px;height:40px;fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.qc-nol b{font-size:14.5px}.qc-nol span{color:var(--muted);font-size:12.5px}
 `;
 document.head.insertAdjacentHTML('beforeend','<style>'+css+'</style>');
 
@@ -116,8 +117,25 @@ function lev(a,b){if(a===b)return 0;const m=a.length,n=b.length;if(Math.abs(m-n)
   for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c;}return p[n];}
 const LV={1:'Perlu dicek',2:'Saran',3:'Info'};
 const CAT={eja:'Ejaan berbeda',hilang:'Nama spesifik tidak ada di nama',unsur:'Unsur tidak cocok',ulang:'Huruf berulang',tanda:'Tanda baca / spasi',kapital:'Huruf kapital',ganda:'Nama ganda',singkatan:'Mengandung singkatan',kosong:'Data kosong',dtm:'Tanpa tinggi DTM'};
-let ISSUES=[],qcFilter=null;
-window.hasilPeriksa=()=>TOP.length&&ISSUES.length?ISSUES:null; // dipakai popup_v2.js
+/* Nama yang sudah diputuskan: kode -> [kategori tanda yang dilepas, alasan]. Ditampilkan di tab Tentang dan popup. */
+const KONFIRMASI={"4050":["hilang","Plang hanya bertuliskan Perpustakaan. Kutai Barat pada kolom spesifik adalah wilayah."],
+  "4054":["hilang","Tidak ada papan nama jembatan di foto. Barong Tongkok pada kolom spesifik adalah wilayah."],
+  "4070":["hilang","Plang hanya memuat Pertashop dan nomornya. Barong Tongkok pada kolom spesifik adalah wilayah."],
+  "4057":["","Nama dan spesifik mengikuti teks di foto: Rumah Dinas Bupati."],
+  "4033":["","Ngenyan Asa sesuai plang (GKII Jemaat Ngenyan Asa)."],
+  "4037":["","GM dipertahankan karena kepanjangannya tidak diketahui."],
+  "4038":["","PT dipertahankan sebagai badan usaha. Plang: PT. Hayyu Pratama Dealer."],
+  "4047":["","Ejaan Sendawar ditetapkan. Plang: Taman Budaya Sentawar."],
+  "4075":["","Bankaltimtara adalah nama merek."],
+  "4079":["","Ejaan Tunasjaya sesuai plang."],
+  "4085":["","Ejaan Ngeriman sesuai plang."],
+  "4072":["","Ejaan Sany sesuai plang."],
+  "4032":["","Nomor dari data survei, tidak terbaca di foto."],
+  "4036":["","Nomor dari data survei, tidak terbaca jelas di foto."],
+  "4101":["","Nomor dari data survei, hanya awalnya terbaca di foto."]};
+window.konfirmasiNama=k=>KONFIRMASI[k]?KONFIRMASI[k][1]:'';
+let ISSUES=[],qcFilter=null,qcSiap=false;
+window.hasilPeriksa=()=>qcSiap?ISSUES:null; // dipakai popup_v2.js
 function runQC(){
   const out=[];const add=(p,cat,lv,msg)=>out.push({kode:p.kode,nama:p.nama,cat,lv,msg});
   const seen={};TOP.forEach(f=>{const k=norm(f.properties.nama);(seen[k]=seen[k]||[]).push(f.properties.kode);});
@@ -148,19 +166,21 @@ function runQC(){
     if(seen[nm]&&seen[nm].length>1)add(p,'ganda',2,`Nama sama dengan titik ${seen[nm].filter(k=>k!==p.kode).map(esc).join(', ')}.`);
     if(p.tinggi_dtm==null)add(p,'dtm',3,'Titik di luar cakupan DTM.');
   });
-  return out.sort((a,b)=>a.lv-b.lv||String(a.kode).localeCompare(String(b.kode)));
+  return out.filter(i=>!(KONFIRMASI[i.kode]&&KONFIRMASI[i.kode][0]===i.cat)).sort((a,b)=>a.lv-b.lv||String(a.kode).localeCompare(String(b.kode)));
 }
+function isiKonfirmasi(){const t=$('#t-tentang');if(!t||$('#kfn'))return;const q=k=>TOP.find(f=>f.properties.kode===k);
+  t.insertAdjacentHTML('beforeend',`<h2>Catatan keputusan nama</h2><div class="prose" id="kfn"><dl class="meta" style="grid-template-columns:1fr;gap:2px">${Object.keys(KONFIRMASI).sort().filter(q).map(k=>`<dt><b>${esc(q(k).properties.nama)}</b> · ${k}</dt><dd style="margin-bottom:8px">${esc(KONFIRMASI[k][1])}</dd>`).join('')}</dl></div>`);}
 function drawQC(){
   const L=ISSUES.filter(i=>!qcFilter||i.cat===qcFilter);
   const pts=new Set(ISSUES.map(i=>i.kode));
   $('#qc-sum').innerHTML=`<div><b>${ISSUES.filter(i=>i.lv===1).length}</b><span>perlu dicek</span></div><div><b>${ISSUES.filter(i=>i.lv>1).length}</b><span>saran & info</span></div><div><b>${pts.size}/${TOP.length}</b><span>titik bertanda</span></div>`;
   const cnt={};ISSUES.forEach(i=>cnt[i.cat]=(cnt[i.cat]||0)+1);
-  $('#qc-f').innerHTML=`<button data-c="" aria-pressed="${!qcFilter}">Semua (${ISSUES.length})</button>`+Object.keys(CAT).filter(c=>cnt[c]).map(c=>`<button data-c="${c}" aria-pressed="${qcFilter===c}">${CAT[c]} (${cnt[c]})</button>`).join('');
+  $('#qc-f').innerHTML=!ISSUES.length?'':`<button data-c="" aria-pressed="${!qcFilter}">Semua (${ISSUES.length})</button>`+Object.keys(CAT).filter(c=>cnt[c]).map(c=>`<button data-c="${c}" aria-pressed="${qcFilter===c}">${CAT[c]} (${cnt[c]})</button>`).join('');
   $('#qc-f').querySelectorAll('button').forEach(b=>b.onclick=()=>{qcFilter=b.dataset.c||null;drawQC();});
-  $('#qc-list').innerHTML=L.length?L.map(i=>`<li tabindex="0" class="lv${i.lv}" data-k="${esc(i.kode)}"><b>${esc(i.nama)}</b> <span class="k">· ${esc(i.kode)} · ${CAT[i.cat]} · ${LV[i.lv]}</span><div class="m">${i.msg}</div></li>`).join(''):'<li class="qc-ok" style="border:0">Tidak ada tanda pada kategori ini.</li>';
+  $('#qc-list').innerHTML=L.length?L.map(i=>`<li tabindex="0" class="lv${i.lv}" data-k="${esc(i.kode)}"><b>${esc(i.nama)}</b> <span class="k">· ${esc(i.kode)} · ${CAT[i.cat]} · ${LV[i.lv]}</span><div class="m">${i.msg}</div></li>`).join(''):ISSUES.length?'<li class="qc-ok" style="border:0">Tidak ada tanda pada kategori ini.</li>':`<li class="qc-nol"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/></svg><b>Semua nama sudah sesuai kaidah</b><span>${TOP.length} titik diperiksa. ${Object.keys(KONFIRMASI).length} catatan keputusan ada di tab Tentang.</span></li>`;
   $('#qc-list').querySelectorAll('li[data-k]').forEach(li=>{const go=()=>{const m=markers[li.dataset.k];if(!m)return;map.setView(m.getLatLng(),Math.max(map.getZoom(),18));m.openPopup();if(innerWidth<=760&&typeof setMin==='function')setMin(true);};li.onclick=go;li.onkeydown=e=>{if(e.key==='Enter')go();};});
 }
-(function wait(){if(typeof TOP!=='undefined'&&TOP.length){ISSUES=runQC();drawQC();}else setTimeout(wait,300);})();
+(function wait(){if(typeof TOP!=='undefined'&&TOP.length){ISSUES=runQC();qcSiap=true;drawQC();isiKonfirmasi();}else setTimeout(wait,300);})();
 
 /* ================= 2–4. Alat di peta ================= */
 const ICO={jarak:'<path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/>',luas:'<path d="M4 7l7-4 9 5-2 10-9 3-5-6z"/>',profil:'<path d="M2 19l6-9 4 5 3-4 7 8z"/><path d="M2 21h20"/>',cetak:'<path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/>'};

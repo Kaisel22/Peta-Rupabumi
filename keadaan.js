@@ -11,7 +11,7 @@ const lama=baca();let siap=false,awal=null,jam=0;
 const gulir={},tampilTab=new WeakSet();
 const pasangGulir=e=>{if(e.clientHeight)e.scrollTop=gulir[e.id]||0;};
 document.querySelectorAll('.tab').forEach(e=>{e.addEventListener('scroll',()=>{if(e.clientHeight&&tampilTab.has(e))gulir[e.id]=e.scrollTop;},{passive:true});
-  if(window.ResizeObserver)new ResizeObserver(()=>{if(!e.clientHeight){tampilTab.delete(e);return;}if(tampilTab.has(e))return;pasangGulir(e);tampilTab.add(e);}).observe(e);});
+  if(window.ResizeObserver)new ResizeObserver(()=>{if(!e.clientHeight){tampilTab.delete(e);return;}if(tampilTab.has(e))return;if(!e.scrollTop)pasangGulir(e);tampilTab.add(e);}).observe(e);});
 function ambil(){
   const c=map.getCenter(),s={v:VERSI,waktu:Date.now(),peta:{lat:c.lat,lng:c.lng,z:map.getZoom()}};
   const bm=$('input[name=bm]:checked');s.dasar=bm&&bm.value;

@@ -228,7 +228,17 @@ header .eyebrow{padding-right:96px}
 .lk .ub.kilat::after{inset:0;width:auto;transform:translateX(-100%);background:linear-gradient(115deg,transparent 30%,rgba(255,215,120,0) 38%,rgba(255,200,70,.85) 50%,rgba(255,200,90,0) 62%,transparent 70%);mix-blend-mode:multiply;animation:kilat-sapu .7s ease-out 1;animation-delay:0s}
 @keyframes kilat-sapu{0%{opacity:1;transform:translateX(-70%)}100%{opacity:1;transform:translateX(70%)}}
 @keyframes kilat-tepi{0%,25%{box-shadow:0 0 0 1px rgba(255,210,110,.6),0 0 14px rgba(255,200,90,.45)}}
-.credit .lk{--h:72px;--p:10px}.credit .lk,.tim .lk{--sep:rgba(255,255,255,.38)}.credit .pt{opacity:.95}
+.credit .lk{--h:72px;--p:10px}
+@media screen and (min-width:761px){
+  .credit{margin-top:6px;padding:14px;gap:0;align-items:stretch;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);border-radius:10px}
+  .credit .lk{--h:52px;--p:7px;column-gap:10px;align-items:start}
+  .credit .lk .ub{border-radius:10px}
+  .credit .lk .hb{display:none}
+  .credit .lk .pt{font-size:11.5px;opacity:.85}
+  .credit>span{margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16);font-size:12.5px;line-height:1.45}
+  .credit>span b{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#bfeadf;opacity:1;margin-bottom:3px}
+}
+.credit .lk,.tim .lk{--sep:rgba(255,255,255,.38)}.credit .pt{opacity:.95}
 .tim .lk{--h:92px;--p:13px}.tim .lk .pt{font-size:12.5px;margin-top:9px}
 #info .lk .pt{font-size:11px;color:var(--ink)}#info .by b{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.lk .ub,.lk.kilau .ub::after{transition:none;animation:none}.lk .ub.kilat{animation:kilat-tepi .5s ease-out}.lk .ub.kilat::after{animation:none;opacity:0}}
@@ -316,7 +326,7 @@ header .eyebrow{padding-right:96px}
     <h1 id="judul">Peta Rupabumi</h1>
     <p id="subjudul">Kecamatan Barong Tongkok · Kabupaten Kutai Barat · 2026</p>
     <div class="kpi" id="kpi"></div>
-    <div class="credit"><div class="lk kilau"><span class="ub u1"><img src="logo/upi.svg" alt="Logo UPI" onerror="this.parentNode.remove()"></span><i class="hb" aria-hidden="true"></i><span class="ub u2"><img src="logo/xcel.webp" alt="Logo Xcel Dynamics" onerror="this.parentNode.remove()"></span><em class="pt">Universitas Pendidikan Indonesia</em><em class="pt">Xcel Dynamics</em></div><span><b>Dibuat oleh</b><span class="nmp"><i>Yunan Aryagama,</i> <i>Farihin Alwi,</i> <i>Muhammad Fiqia Akbar</i></span></span></div>
+    <div class="credit"><div class="lk kilau"><span class="ub u1"><img src="logo/upi.svg" alt="Logo UPI" onerror="this.parentNode.remove()"></span><i class="hb" aria-hidden="true"></i><span class="ub u2"><img src="logo/xcel.webp" alt="Logo Tortuga Xcel Dynamics" onerror="this.parentNode.remove()"></span><em class="pt">Universitas <br>Pendidikan Indonesia</em><em class="pt">Tortuga <br>Xcel Dynamics</em></div><span><b>Dibuat oleh</b><span class="nmp"><i>Yunan Aryagama,</i> <i>Farihin Alwi,</i> <i>Muhammad Fiqia Akbar</i></span></span></div>
     <button id="theme" type="button"></button>
     <button id="toggle" aria-expanded="true"><span>Sembunyikan</span></button>
   </header>
@@ -413,7 +423,7 @@ header .eyebrow{padding-right:96px}
       <dt>Sumber</dt><dd>Survei toponimi lapangan (4 Sep 2026); digitasi ortofoto (1 Des 2026); DTM foto udara; batas wilayah BIG, Batas Kelurahan/Desa 1:10.000; peta dasar © OpenStreetMap / Esri</dd>
     </dl></div>
     <h2>Tim pembuat</h2>
-    <div class="tim"><div class="lk besar"><span class="ub u1"><img src="logo/upi.svg" alt="Logo UPI" onerror="this.parentNode.remove()"></span><i class="hb" aria-hidden="true"></i><span class="ub u2"><img src="logo/xcel.webp" alt="Logo Xcel Dynamics" onerror="this.parentNode.remove()"></span><em class="pt">Universitas Pendidikan Indonesia</em><em class="pt">Xcel Dynamics</em></div><span class="jd">Dibuat oleh</span><ul><li>Yunan Aryagama</li><li>Farihin Alwi</li><li>Muhammad Fiqia Akbar</li></ul></div>
+    <div class="tim"><div class="lk besar"><span class="ub u1"><img src="logo/upi.svg" alt="Logo UPI" onerror="this.parentNode.remove()"></span><i class="hb" aria-hidden="true"></i><span class="ub u2"><img src="logo/xcel.webp" alt="Logo Tortuga Xcel Dynamics" onerror="this.parentNode.remove()"></span><em class="pt">Universitas <br>Pendidikan Indonesia</em><em class="pt">Tortuga <br>Xcel Dynamics</em></div><span class="jd">Dibuat oleh</span><ul><li>Yunan Aryagama</li><li>Farihin Alwi</li><li>Muhammad Fiqia Akbar</li></ul></div>
     <h2>Tentang wilayah</h2>
     <div class="prose">
     <p style="margin:0">Peta ini menampilkan Kecamatan Barong Tongkok, tempat Sendawar, ibu kota Kabupaten Kutai Barat. Titik, digitasi, DTM, dan citra hanya tersedia di dalam area data, dan seluruhnya berada di dalam batas kecamatan.</p>
@@ -673,7 +683,7 @@ function updLegend(){const b=document.getElementById('mleg-bd');if(!b)return;let
   b.innerHTML=h||'<p class="note">Tidak ada lapisan aktif.</p>';}
 const SKALA=L.control.scale({imperial:false,position:'bottomleft',maxWidth:140}).addTo(map);
 const INFO=L.control({position:'bottomright'});INFO.onAdd=()=>{const d=L.DomUtil.create('div','box');d.id='info';
-  d.innerHTML=`<div><b>Proyeksi:</b> WGS 84 / UTM zona 50S (EPSG:32750)</div><div class="src"><b>Sumber:</b> Survei toponimi 4 Sep 2026 · Digitasi ortofoto 1 Des 2026 · DTM foto udara · Batas wilayah: BIG, Batas Kelurahan/Desa 1:10.000 · Peta dasar © OpenStreetMap/Esri</div><div><b>Tahun:</b> ${TAHUN}</div><div class="by"><div class="lk "><span class="ub u1"><img src="logo/upi.svg" alt="Logo UPI" onerror="this.parentNode.remove()"></span><i class="hb" aria-hidden="true"></i><span class="ub u2"><img src="logo/xcel.webp" alt="Logo Xcel Dynamics" onerror="this.parentNode.remove()"></span><em class="pt">Universitas Pendidikan Indonesia</em><em class="pt">Xcel Dynamics</em></div><span><b>Dibuat oleh</b><span class="nmp"><i>Yunan Aryagama,</i> <i>Farihin Alwi,</i> <i>Muhammad Fiqia Akbar</i></span></span></div><div class="xy" id="xy">${HP||matchMedia('(hover:none)').matches?'Ketuk peta':'Arahkan kursor ke peta'} untuk koordinat</div>`;L.DomEvent.disableClickPropagation(d);return d;};INFO.addTo(map);
+  d.innerHTML=`<div><b>Proyeksi:</b> WGS 84 / UTM zona 50S (EPSG:32750)</div><div class="src"><b>Sumber:</b> Survei toponimi 4 Sep 2026 · Digitasi ortofoto 1 Des 2026 · DTM foto udara · Batas wilayah: BIG, Batas Kelurahan/Desa 1:10.000 · Peta dasar © OpenStreetMap/Esri</div><div><b>Tahun:</b> ${TAHUN}</div><div class="by"><div class="lk "><span class="ub u1"><img src="logo/upi.svg" alt="Logo UPI" onerror="this.parentNode.remove()"></span><i class="hb" aria-hidden="true"></i><span class="ub u2"><img src="logo/xcel.webp" alt="Logo Tortuga Xcel Dynamics" onerror="this.parentNode.remove()"></span><em class="pt">Universitas <br>Pendidikan Indonesia</em><em class="pt">Tortuga <br>Xcel Dynamics</em></div><span><b>Dibuat oleh</b><span class="nmp"><i>Yunan Aryagama,</i> <i>Farihin Alwi,</i> <i>Muhammad Fiqia Akbar</i></span></span></div><div class="xy" id="xy">${HP||matchMedia('(hover:none)').matches?'Ketuk peta':'Arahkan kursor ke peta'} untuk koordinat</div>`;L.DomEvent.disableClickPropagation(d);return d;};INFO.addTo(map);
 const tulisXY=e=>{const [x,y]=toUTM(e.latlng.lat,e.latlng.lng);document.getElementById('xy').textContent=`X ${fmt(x,0)} m · Y ${fmt(y,0)} m · ${e.latlng.lat.toFixed(5)}°, ${e.latlng.lng.toFixed(5)}°`;};
 map.on('mousemove',tulisXY);map.on('click',tulisXY);
 

@@ -68,7 +68,7 @@ const daftar=k=>{const l=shown();return l.some(f=>String(f.properties.kode)===St
 function status(p){
   const H=window.hasilPeriksa?window.hasilPeriksa():null;if(!H)return '';
   const m=H.filter(i=>String(i.kode)===String(p.kode)).sort((a,b)=>a.lv-b.lv);
-  if(!m.length)return `<div class="sts s0">${IK.ok}<div><b>Lolos pemeriksaan</b> otomatis</div></div>`;
+  if(!m.length)return `<div class="sts s0">${IK.ok}<div><b>Lolos pemeriksaan</b> otomatis${window.konfirmasiNama&&konfirmasiNama(p.kode)?`. ${esc(konfirmasiNama(p.kode))}`:''}</div></div>`;
   const lv=m[0].lv;return `<div class="sts s${lv}">${IK.cek}<div><b>${lv===1?'Perlu dicek':lv===2?'Saran':'Info'}:</b> ${m.map(i=>i.msg).join(' ')} <button type="button" data-pv="periksa">Buka tab Periksa</button></div></div>`;
 }
 function kartu(p,lat,lon){

@@ -25,7 +25,7 @@ const css=`
 @media print{#pmb{display:none!important}}
 `;
 document.head.insertAdjacentHTML('beforeend','<style>'+css+'</style>');
-document.body.insertAdjacentHTML('afterbegin','<div id="pmb" role="dialog" aria-modal="true" aria-label="Pembuka"><div class="lg"><img src="logo/upi.svg" alt="Logo UPI"><img src="logo/xcel.webp" alt="Logo Xcel Dynamics"></div><h1>Peta Rupabumi</h1><div class="sj">Kecamatan Barong Tongkok · Kabupaten Kutai Barat · 2026 · 2026</div><div class="pbt"><b>Dibuat oleh</b>Yunan Aryagama, Farihin Alwi, Muhammad Fiqia Akbar</div><div class="mt"><i></i><span role="status">Memuat…</span></div><button type="button">Lewati</button></div>');
+document.body.insertAdjacentHTML('afterbegin','<div id="pmb" role="dialog" aria-modal="true" aria-label="Pembuka"><div class="lg"><img src="logo/upi.svg" alt="Logo UPI"><img src="logo/xcel.webp" alt="Logo Tortuga Xcel Dynamics"></div><h1>Peta Rupabumi</h1><div class="sj">Kecamatan Barong Tongkok · Kabupaten Kutai Barat · 2026 · 2026</div><div class="pbt"><b>Dibuat oleh</b>Yunan Aryagama, Farihin Alwi, Muhammad Fiqia Akbar</div><div class="mt"><i></i><span role="status">Memuat…</span></div><button type="button">Lewati</button></div>');
 const box=document.getElementById('pmb'),bar=box.querySelector('.mt i'),tx=box.querySelector('.mt span'),t0=performance.now();
 let selesai=false,dtmSiap=false,dtmDiikuti=false,jam=0;
 box.querySelector('button').focus({preventScroll:true});
