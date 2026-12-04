@@ -457,6 +457,7 @@ header .eyebrow{padding-right:96px}
 <div id="lb" role="dialog" aria-modal="true" aria-label="Foto toponimi"><button aria-label="Tutup">×</button><img alt=""><p></p></div>
 
 <script src="lib/leaflet.js"></script>
+<script>/* Ubin hanya dimuat di akhir zoom, tidak di tiap langkah animasi (lebih lancar). */L.GridLayer.mergeOptions({updateWhenZooming:false});</script>
 <script src="lib/ubin.js"></script>
 <script src="lib/proj4.js"></script>
 <script src="lib/geotiff.js"></script>
@@ -519,7 +520,7 @@ kanvasDig._fillStroke=function(ctx,l){isiAsli.call(this,ctx,l);const o=l.options
 fetch('data/tutupan_lahan.geojson').then(r=>r.json()).then(g=>{
   g.features.forEach(f=>{const p=f.properties,j=JN[jenisOf(p)];j.m2+=p.luas_m2;j.jml++;(stats[p.tema]??={})[p.nama]=((stats[p.tema]||{})[p.nama]||0)+p.luas_m2;});
   /* dig tidak dipasang ke peta; poligonnya dibagi ke sub-lapisan per jenis. */
-  dig=L.geoJSON(g,{pane:'dig',renderer:kanvasDig,style:digStyle,
+  dig=L.geoJSON(g,{pane:'dig',renderer:kanvasDig,style:digStyle,smoothFactor:1.5,
     onEachFeature:(f,l)=>{l.on('click',e=>{L.DomEvent.stopPropagation(e);showDig(f.properties,e.latlng);});const k=jenisOf(f.properties);(sub[k]??=L.featureGroup()).addLayer(l);}});
   const ada=jenisAda();ada.forEach(k=>digLayer.addLayer(sub[k]));
   document.getElementById('leg-dig').innerHTML=`<div class="jns"><label class="sm"><input type="checkbox" id="j-semua" checked><span></span><b>Semua jenis</b><em>poligon</em><em>hektare</em></label>${ada.map(k=>`<label><input type="checkbox" id="j-${k}" data-j="${k}" checked>${swJenis(k)}<span>${esc(JN[k].n)}</span><em>${fmt(JN[k].jml)}</em><em>${fmt(JN[k].m2/1e4,2)}</em></label>`).join('')}<p class="note simb">${SIMB}</p></div>`;
@@ -544,7 +545,7 @@ document.getElementById('o-dig').oninput=e=>{digOp=+e.target.value;dig&&dig.setS
 const GCOL={'Bangunan':'#5a1f1c','Perairan':'#1f5f99','Transportasi':'#8a5a00','Vegetasi dan lahan':'#2f5a20'};
 const garis=L.layerGroup();
 fetch('data/garis_digitasi.geojson').then(r=>r.json()).then(g=>{
-  garis.addLayer(L.geoJSON(g,{pane:'dig',renderer:L.canvas({pane:'dig'}),interactive:false,style:f=>({color:GCOL[f.properties.tema]||'#444',weight:f.properties.tema==='Bangunan'?1:.8,opacity:.9})}));
+  garis.addLayer(L.geoJSON(g,{pane:'dig',renderer:L.canvas({pane:'dig'}),interactive:false,smoothFactor:1.5,style:f=>({color:GCOL[f.properties.tema]||'#444',weight:f.properties.tema==='Bangunan'?1:.8,opacity:.9})}));
 });
 /* Nama jalan */
 const jalan=L.layerGroup().addTo(map);
@@ -673,7 +674,9 @@ function render(){
   S.forEach(f=>{const p=f.properties;topoLayer.addLayer(markers[p.kode]);
     h+=`<li tabindex="0" data-k="${esc(p.kode)}"><span class="th"><img loading="lazy" src="foto/kecil/${esc(p.foto)}" alt="">${badge(p.kelompok)}</span><div><b>${esc(p.nama)}</b><span>${esc(p.unsur)} · ${esc(p.desa)}</span></div></li>`;});
   document.getElementById('list').innerHTML=h;document.getElementById('count').textContent=`Menampilkan ${S.length} dari ${TOP.length} titik`;
-  document.querySelectorAll('#list li').forEach(li=>{const go=()=>{const m=markers[li.dataset.k];map.setView(m.getLatLng(),Math.max(map.getZoom(),18));m.openPopup();if(innerWidth<=760)setMin(true);};li.onclick=go;li.onkeydown=e=>{if(e.key==='Enter')go();};});
+  /* Ke titik: animasi hanya untuk jarak dekat; lompatan jauh tanpa animasi. Popup dibuka setelah peta berhenti. */
+function keTitikPeta(m,z){const ll=m.getLatLng(),anim=Math.abs(map.getZoom()-z)<=2&&map.getBounds().pad(.5).contains(ll);if(anim){map.once('moveend',()=>m.openPopup());map.setView(ll,z,{animate:true});}else{map.setView(ll,z,{animate:false});m.openPopup();}}
+document.querySelectorAll('#list li').forEach(li=>{const go=()=>{const m=markers[li.dataset.k];if(innerWidth<=760)setMin(true);keTitikPeta(m,Math.max(map.getZoom(),18));};li.onclick=go;li.onkeydown=e=>{if(e.key==='Enter')go();};});
 }
 document.getElementById('q').oninput=render;
 
