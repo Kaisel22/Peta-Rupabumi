@@ -171,6 +171,9 @@ dl.meta dd{margin:0;font-weight:500}
 .nm::before{display:none}
 .lbl{background:none;border:0;box-shadow:none;color:#5a3300;font-size:11px;font-weight:700;font-style:italic;display:flex;justify-content:center}
 .jauh .lbl{display:none}
+.lbl-j{display:block!important;width:0;height:0;overflow:visible;pointer-events:none}.jauh .lbl-j{display:none!important}
+.lbl-j span{position:absolute;left:0;top:0;transform-origin:0 0;background:none!important;padding:0!important;font-size:11px;color:#5a3300;text-shadow:-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff,1px 1px 0 #fff,0 0 3px #fff}
+:root[data-theme=dark] .lbl-j span{color:#ffd8a8;text-shadow:-1px -1px 0 #1b1205,1px -1px 0 #1b1205,-1px 1px 0 #1b1205,1px 1px 0 #1b1205,0 0 3px #1b1205}
 .bts-k,.bts-d{stroke:#0b4f2f}.bts-c{stroke:#fff;stroke-opacity:.6}
 .lbl-d{background:none;border:0;box-shadow:none;padding:0;margin:0;color:#0b4f2f;font-size:11px;font-weight:700;text-align:center;white-space:nowrap;text-shadow:-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff,1px 1px 0 #fff,0 0 4px #fff}
 .lbl-d::before{display:none}
@@ -550,9 +553,25 @@ fetch('data/nama_jalan.geojson').then(r=>r.json()).then(g=>{
   g.features.forEach(f=>{const t=f.geometry,k=f.properties.nama;(t.type==='LineString'?[t.coordinates]:t.coordinates).forEach(p=>{let d=0;for(let i=1;i<p.length;i++)d+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);if(!mid[k]||d>mid[k].d)mid[k]={d,c:p[p.length>>1]};});});
   g.features.forEach(f=>{const n=f.properties.nama.replace(/^JL\.?\s*/,'Jalan ').replace(/^JALAN /,'Jalan ');
     const l=L.geoJSON(f,{style:{color:'#b35c00',weight:2.2,opacity:.95,dashArray:'6 4'}}).bindTooltip(titleCase(n),{sticky:true});jalan.addLayer(l);
-    if(!seen[n]){seen[n]=1;const m=mid[f.properties.nama].c,c=[m[1],m[0]];jalan.addLayer(L.marker(c,{icon:L.divIcon({className:'lbl',html:'<span>'+titleCase(n)+'</span>',iconSize:[160,14],iconAnchor:[80,-4]}),interactive:false}));}
+    const t=f.geometry;(t.type==='LineString'?[t.coordinates]:t.coordinates).forEach(p=>garisJalan.push({n:titleCase(n),ll:p.map(c=>L.latLng(c[1],c[0]))}));
   });
+  labelJalan();
 });
+/* Label nama jalan mengikuti arah garis, diulang tiap ±280 px; dihitung ulang setiap zoom. */
+const garisJalan=[],lblJalan=L.layerGroup().addTo(jalan);
+function labelJalan(){
+  lblJalan.clearLayers();const z=map.getZoom(),JARAK=280,ada=[];
+  garisJalan.forEach(g=>{const pt=g.ll.map(ll=>map.project(ll,z)),lebar=g.n.length*6.6+16;let total=0;
+    for(let i=1;i<pt.length;i++)total+=pt[i].distanceTo(pt[i-1]);if(total<lebar+10)return;
+    const n=Math.max(1,Math.floor(total/JARAK));
+    for(let k=0;k<n;k++){let s=total*(k+.5)/n,i=1;while(i<pt.length-1&&s>pt[i].distanceTo(pt[i-1])){s-=pt[i].distanceTo(pt[i-1]);i++;}
+      const a=pt[i-1],b=pt[i],d=a.distanceTo(b)||1,p=a.add(b.subtract(a).multiplyBy(s/d));let sud=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;if(sud>90)sud-=180;if(sud<-90)sud+=180;
+      /* Lewati label yang terlalu dekat dengan label lain (ruas jalan yang sama sering terpecah). */
+      if(ada.some(o=>o.p.distanceTo(p)<(o.n===g.n?JARAK*.6:lebar*.6)))continue;ada.push({p,n:g.n});
+      lblJalan.addLayer(L.marker(map.unproject(p,z),{interactive:false,keyboard:false,icon:L.divIcon({className:'lbl lbl-j',html:`<span style="transform:rotate(${sud.toFixed(1)}deg) translate(-50%,-50%)">${esc(g.n)}</span>`,iconSize:[0,0]})}));}
+  });
+}
+map.on('zoomend',labelJalan);
 function titleCase(s){return s.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());}
 
 /* Label jalan mulai zoom 15 */

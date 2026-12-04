@@ -78,7 +78,7 @@ function rinci(p,lat,lon,T){
   r.push(['Lintang, bujur',`${lat.toFixed(6)}, ${lon.toFixed(6)}`],['UTM zona 50S',`X ${fmt(p.x_utm,2)}<br>Y ${fmt(p.y_utm,2)}`],['Tinggi DTM',p.tinggi_dtm==null?'di luar cakupan DTM':fmt(p.tinggi_dtm,1)+' m']);
   if(p.lintang_survei!=null)r.push(['Koordinat catatan survei',`${p.lintang_survei.toFixed(6)}, ${p.bujur_survei.toFixed(6)}`]);
   r.push(['Tanggal survei',esc(T)]);
-  [['Surveyor','surveyor'],['Sumber data','sumber'],['Nama pada data survei','nama_survei'],['Berkas foto asal','foto_asal'],['Keterangan','keterangan']].forEach(([a,k])=>{pakai.add(k);r.push([a,esc(String(p[k]||'').replace(/ sebelum r\d\w*/g,' sebelumnya'))]);});
+  [['Sumber data','sumber'],['Nama pada data survei','nama_survei'],['Berkas foto asal','foto_asal'],['Keterangan','keterangan']].forEach(([a,k])=>{pakai.add(k);r.push([a,esc(String(p[k]||'').replace(/ sebelum r\d\w*/g,' sebelumnya'))]);});
   if(ko)r.push(['Catatan keputusan',esc(ko)]);
   Object.keys(p).forEach(k=>{if(!pakai.has(k)&&k!=='foto')r.push([esc(k.replace(/_/g,' ').replace(/^./,c=>c.toUpperCase())),esc(p[k]==null?'':p[k])]);});
   return r.filter(x=>x[1]!=='');
