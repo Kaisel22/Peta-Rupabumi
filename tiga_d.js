@@ -9,15 +9,15 @@ const css=`
 :root[data-theme="dark"] #t3{background:#10181a}
 #t3.on{display:block}
 #t3 canvas{display:block;width:100%;height:100%}
-#t3 .bar{position:absolute;left:10px;right:10px;top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;pointer-events:none}
+#t3 .bar{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 150px);display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap-reverse;pointer-events:none}
 #t3 .bar>*{pointer-events:auto}
 #t3 .kotak{background:var(--panel);color:var(--ink);border-radius:10px;box-shadow:var(--shadow);padding:6px 10px;font-size:12.5px}
 #t3 .grup{display:flex;align-items:center;gap:4px}
 #t3 button{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:8px;padding:5px 10px;font-size:12.5px;font-weight:700;cursor:pointer}
 #t3 button[aria-pressed=true]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
 #t3 button:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
-#t3 .tutup{margin-left:auto}
-@media (max-width:760px){#t3 .bar .tutup{position:absolute;right:0;top:0;height:42px}}
+#t3 .tutup{position:absolute;right:10px;top:10px;z-index:4;box-shadow:var(--shadow)}
+@media (max-width:760px){#t3 .bar{left:52px;right:58px;bottom:10px;transform:none;width:auto;max-width:none}#t3 .tutup{height:42px}}
 #t3 .ket{position:absolute;left:10px;bottom:10px;max-width:min(520px,calc(100% - 72px));font-size:11px;line-height:1.45}
 #t3 .pesan{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:calc(100% - 40px);text-align:center;font-size:14px;font-weight:700}
 #t3 .pesan:empty{display:none}
@@ -40,8 +40,8 @@ const css=`
 #t3 canvas{cursor:grab}
 #t3 canvas.seret{cursor:grabbing!important}
 #t3 .info3{position:absolute;left:10px;bottom:10px;width:34px;height:34px;padding:0;border-radius:50%;font-style:italic;font-size:15px;box-shadow:var(--shadow)}
-#t3 .info3[aria-expanded=true]~.ket{bottom:52px}
-#t3 .kartu{position:absolute;right:62px;bottom:10px;width:min(270px,calc(100% - 120px));padding:10px 12px;line-height:1.45}
+#t3 .info3[aria-expanded=true]~.ket{bottom:66px}
+#t3 .kartu{position:absolute;right:62px;bottom:66px;width:min(270px,calc(100% - 120px));padding:10px 12px;line-height:1.45}
 #t3 .kartu[hidden]{display:none}
 #t3 .kartu b{display:block;font-size:14px;padding-right:24px}
 #t3 .kartu .x{position:absolute;right:6px;top:6px;padding:0 7px;border:0;background:none;font-size:16px}
@@ -52,6 +52,8 @@ const css=`
 document.head.insertAdjacentHTML('beforeend','<style>'+css+'</style>');
 document.body.insertAdjacentHTML('beforeend',`<div id="t3" role="dialog" aria-modal="true" aria-label="DTM 3D"><div class="bar"><div class="kotak"><b>DTM 3D</b></div><div class="kotak grup" role="group" aria-label="Pembesaran tinggi"><span>Tinggi</span>${[1,2,3].map(n=>`<button type="button" data-x="${n}" aria-pressed="${n===2}">${n}x</button>`).join('')}</div><div class="kotak grup" role="group" aria-label="Permukaan">${[["citra","Citra"],["warna","Warna tinggi"],["relief","Bayangan relief"]].map(([k,t])=>`<button type="button" data-p="${k}" aria-pressed="${k==="citra"}">${t}</button>`).join("")}</div><div class="kotak leg3" hidden></div><button type="button" class="tutup">Tutup</button></div><div class="lbls"></div><div class="atr">Citra sekitar © Esri World Imagery</div><div class="kotak baca" hidden></div><div class="navi" hidden><button type="button" class="kom" title="Hadap utara" aria-label="Hadap utara"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 3l5 12H10z" fill="#14a08f"/><path d="M15 27l5-12H10z" fill="currentColor" opacity=".55"/><text x="15" y="13" font-size="6" text-anchor="middle" fill="#fff" font-weight="700">U</text></svg></button><button type="button" class="mir"></button><button type="button" class="awl" title="Tampilan awal" aria-label="Tampilan awal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></button><button type="button" class="zin" aria-label="Perbesar">+</button><button type="button" class="zout" aria-label="Perkecil">−</button></div><button type="button" class="info3" aria-label="Keterangan 3D" aria-expanded="false" hidden>i</button><div class="kotak ket" hidden></div><div class="kotak kartu" hidden></div><div class="kotak pesan" role="status"></div></div>`);
 const box=document.getElementById('t3'),ket=box.querySelector('.ket'),inf=box.querySelector('.info3'),kartu=box.querySelector('.kartu'),navi=box.querySelector('.navi'),lbls=box.querySelector('.lbls'),baca=box.querySelector('.baca'),leg3=box.querySelector('.leg3'),pesan=box.querySelector('.pesan');
+/* Baris tombol 3D di bawah layar; tombol Tutup tetap di kanan atas. */
+box.appendChild(box.querySelector('.bar .tutup'));
 const tools=document.querySelector('.tools');
 const btn=document.createElement('button');btn.type='button';btn.className='t3';btn.textContent='3D';btn.title='Lihat DTM 3D';btn.setAttribute('aria-label','Lihat DTM 3D');
 if(tools)tools.appendChild(btn);

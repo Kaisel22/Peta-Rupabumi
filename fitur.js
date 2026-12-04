@@ -107,81 +107,9 @@ body.printing #mleg,body.printing #info,body.printing #loc,body.printing #cart,b
 `;
 document.head.insertAdjacentHTML('beforeend','<style>'+css+'</style>');
 
-/* ================= 1. Pemeriksaan nama ================= */
+/* ================= 1. Tab panel ================= */
 const nav=$('nav[role=tablist]');
-nav.insertAdjacentHTML('beforeend','<button role="tab" aria-selected="false" data-t="periksa"><svg class="i" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/></svg>Periksa</button>');
-$('#t-tentang').insertAdjacentHTML('beforebegin','<section class="tab" id="t-periksa"><h2>Pemeriksaan nama toponimi</h2><p class="note" style="margin:0 2px 8px">Daftar otomatis untuk dicek ulang sebelum laporan. Ini hanya tanda, bukan kesalahan pasti. Klik satu baris untuk membuka titiknya.</p><div class="qc-sum" id="qc-sum"></div><div class="qc-f" id="qc-f"></div><ul class="qc" id="qc-list"></ul></section>');
 nav.querySelectorAll('button').forEach(b=>b.onclick=()=>{nav.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id==='t-'+b.dataset.t));});
-
-const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
-function lev(a,b){if(a===b)return 0;const m=a.length,n=b.length;if(Math.abs(m-n)>2)return 9;let p=Array.from({length:n+1},(_,j)=>j);
-  for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c;}return p[n];}
-const LV={1:'Perlu dicek',2:'Saran',3:'Info'};
-const CAT={eja:'Ejaan berbeda',hilang:'Nama spesifik tidak ada di nama',unsur:'Unsur tidak cocok',ulang:'Huruf berulang',tanda:'Tanda baca / spasi',kapital:'Huruf kapital',ganda:'Nama ganda',singkatan:'Mengandung singkatan',kosong:'Data kosong',dtm:'Tanpa tinggi DTM'};
-/* Nama yang sudah diputuskan: kode -> [kategori tanda yang dilepas, alasan]. Ditampilkan di tab Tentang dan popup. */
-const KONFIRMASI={"4050":["hilang","Plang hanya bertuliskan Perpustakaan. Kutai Barat pada kolom spesifik adalah wilayah."],
-  "4054":["hilang","Tidak ada papan nama jembatan di foto. Barong Tongkok pada kolom spesifik adalah wilayah."],
-  "4070":["hilang","Plang hanya memuat Pertashop dan nomornya. Barong Tongkok pada kolom spesifik adalah wilayah."],
-  "4057":["","Nama dan spesifik mengikuti teks di foto: Rumah Dinas Bupati."],
-  "4033":["","Ngenyan Asa sesuai plang (GKII Jemaat Ngenyan Asa)."],
-  "4037":["","GM dipertahankan karena kepanjangannya tidak diketahui."],
-  "4038":["","PT dipertahankan sebagai badan usaha. Plang: PT. Hayyu Pratama Dealer."],
-  "4047":["","Ejaan Sendawar ditetapkan. Plang: Taman Budaya Sentawar."],
-  "4075":["","Bankaltimtara adalah nama merek."],
-  "4079":["","Ejaan Tunasjaya sesuai plang."],
-  "4085":["","Ejaan Ngeriman sesuai plang."],
-  "4072":["","Ejaan Sany sesuai plang."],
-  "4032":["","Nomor dari data survei, tidak terbaca di foto."],
-  "4036":["","Nomor dari data survei, tidak terbaca jelas di foto."],
-  "4101":["","Nomor dari data survei, hanya awalnya terbaca di foto."]};
-window.konfirmasiNama=k=>KONFIRMASI[k]?KONFIRMASI[k][1]:'';
-let ISSUES=[],qcFilter=null,qcSiap=false;
-window.hasilPeriksa=()=>qcSiap?ISSUES:null; // dipakai popup_v2.js
-function runQC(){
-  const out=[];const add=(p,cat,lv,msg)=>out.push({kode:p.kode,nama:p.nama,cat,lv,msg});
-  const seen={};TOP.forEach(f=>{const k=norm(f.properties.nama);(seen[k]=seen[k]||[]).push(f.properties.kode);});
-  TOP.forEach(f=>{const p=f.properties;const nm=norm(p.nama),sp=norm(p.spesifik),gn=norm(p.generik);
-    ['nama','generik','spesifik','unsur','desa'].forEach(k=>{if(!String(p[k]||'').trim())add(p,'kosong',1,`Kolom ${k} kosong.`);});
-    // ejaan: kata spesifik yang mirip tapi tidak sama dengan kata di nama
-    const nw=nm.split(' '),sw=sp.split(' ').filter(w=>w.length>=4);let miss=0,typo=[];
-    sw.forEach(w=>{if(nw.includes(w))return;const near=nw.find(x=>x.length>=4&&lev(x,w)>0&&lev(x,w)<=2);if(near)typo.push([w,near]);else miss++;});
-    typo.forEach(([w,x])=>add(p,'eja',1,`Spesifik menulis <em>${esc(w)}</em>, nama menulis <em>${esc(x)}</em>.`));
-    if(sw.length&&miss===sw.length&&!typo.length)add(p,'hilang',2,`Spesifik “${esc(p.spesifik)}” tidak muncul di nama.`);
-    else if(miss>0&&!typo.length)add(p,'hilang',3,`Sebagian spesifik (“${esc(p.spesifik)}”) tidak ada di nama.`);
-    // unsur vs generik
-    const u=String(p.unsur||'');
-    if(/hotel|losmen|motel|hostel/i.test(u)&&!/hotel|penginapan|losmen|wisma|motel/.test(gn))add(p,'unsur',1,`Generik “${esc(p.generik)}” tetapi unsur “${esc(u)}”.`);
-    if(/^jalan$/i.test(p.generik)&&!/jalan/i.test(u))add(p,'unsur',1,`Generik jalan tetapi unsur “${esc(u)}”.`);
-    if(/apotek|klinik|bidan|puskesmas|rumah sakit/.test(gn)&&!/kesehatan|klinik|apotek|rumah sakit|puskesmas/i.test(u))add(p,'unsur',2,`Generik kesehatan tetapi unsur “${esc(u)}”.`);
-    if(/gereja|masjid|musholla|pura|vihara/.test(gn)&&!/gereja|masjid|musholla|pura|vihara|ibadah/i.test(u))add(p,'unsur',2,`Generik tempat ibadah tetapi unsur “${esc(u)}”.`);
-    // huruf berulang
-    [p.nama,p.spesifik].forEach(s=>{const m=String(s||'').match(/([A-Za-z])\1\1/);if(m&&!/^[IVXivx]+$/.test(m[0]))add(p,'ulang',1,`Huruf <em>${esc(m[0])}</em> di “${esc(s)}”.`);});
-    // singkatan yang belum dipanjangkan
-    const sk=String(p.nama||'').match(/\b(JL|JLN|GG|KM|ST|CV|UD|GOR|KSP|SPBU|SD|SDN|SMP|SMPN|SMA|SMAN|SMK|SMKN|MI|MTS|MA|TK|PAUD|RS|RSUD|GKII|GBI|GKKA|GPDI|GPIB|HKBP|PIKI|PDIP|PUPR|BKAD|BPBD|DISHUB|DISPAR|DISPORA|BAPENDA|BAPPEDA|DEKRANASDA|KEHATI|POLSEK|POLRES|KORAMIL|RESMOB|PONPES|PUSKESMAS)\b/i);if(sk)add(p,'singkatan',2,`Masih memuat singkatan <em>${esc(sk[0])}</em>.`);
-    // tanda baca / spasi
-    if(/\.[A-Za-z]/.test(p.nama))add(p,'tanda',2,`Tidak ada spasi setelah titik: “${esc(p.nama)}”.`);
-    if(/\s{2,}|^\s|\s$/.test(p.nama||''))add(p,'tanda',2,'Spasi ganda atau spasi di awal/akhir nama.');
-    // kapital pada spesifik (kata panjang huruf besar semua, bukan akronim pendek)
-    const caps=String(p.spesifik||'').split(/\s+/).filter(w=>w.length>=6&&w===w.toUpperCase()&&/[A-Z]/.test(w));
-    if(caps.length)add(p,'kapital',3,`Spesifik ditulis kapital semua: “${esc(p.spesifik)}”.`);
-    if(seen[nm]&&seen[nm].length>1)add(p,'ganda',2,`Nama sama dengan titik ${seen[nm].filter(k=>k!==p.kode).map(esc).join(', ')}.`);
-    if(p.tinggi_dtm==null)add(p,'dtm',3,'Titik di luar cakupan DTM.');
-  });
-  return out.filter(i=>!(KONFIRMASI[i.kode]&&KONFIRMASI[i.kode][0]===i.cat)).sort((a,b)=>a.lv-b.lv||String(a.kode).localeCompare(String(b.kode)));
-}
-function isiKonfirmasi(){const t=$('#t-tentang');if(!t||$('#kfn'))return;const q=k=>TOP.find(f=>f.properties.kode===k);
-  t.insertAdjacentHTML('beforeend',`<h2>Catatan keputusan nama</h2><div class="prose" id="kfn"><dl class="meta" style="grid-template-columns:1fr;gap:2px">${Object.keys(KONFIRMASI).sort().filter(q).map(k=>`<dt><b>${esc(q(k).properties.nama)}</b> · ${k}</dt><dd style="margin-bottom:8px">${esc(KONFIRMASI[k][1])}</dd>`).join('')}</dl></div>`);}
-function drawQC(){
-  const L=ISSUES.filter(i=>!qcFilter||i.cat===qcFilter);
-  const pts=new Set(ISSUES.map(i=>i.kode));
-  $('#qc-sum').innerHTML=`<div><b>${ISSUES.filter(i=>i.lv===1).length}</b><span>perlu dicek</span></div><div><b>${ISSUES.filter(i=>i.lv>1).length}</b><span>saran & info</span></div><div><b>${pts.size}/${TOP.length}</b><span>titik bertanda</span></div>`;
-  const cnt={};ISSUES.forEach(i=>cnt[i.cat]=(cnt[i.cat]||0)+1);
-  $('#qc-f').innerHTML=!ISSUES.length?'':`<button data-c="" aria-pressed="${!qcFilter}">Semua (${ISSUES.length})</button>`+Object.keys(CAT).filter(c=>cnt[c]).map(c=>`<button data-c="${c}" aria-pressed="${qcFilter===c}">${CAT[c]} (${cnt[c]})</button>`).join('');
-  $('#qc-f').querySelectorAll('button').forEach(b=>b.onclick=()=>{qcFilter=b.dataset.c||null;drawQC();});
-  $('#qc-list').innerHTML=L.length?L.map(i=>`<li tabindex="0" class="lv${i.lv}" data-k="${esc(i.kode)}"><b>${esc(i.nama)}</b> <span class="k">· ${esc(i.kode)} · ${CAT[i.cat]} · ${LV[i.lv]}</span><div class="m">${i.msg}</div></li>`).join(''):ISSUES.length?'<li class="qc-ok" style="border:0">Tidak ada tanda pada kategori ini.</li>':`<li class="qc-nol"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/></svg><b>Semua nama sudah sesuai kaidah</b><span>${TOP.length} titik diperiksa. ${Object.keys(KONFIRMASI).length} catatan keputusan ada di tab Tentang.</span></li>`;
-  $('#qc-list').querySelectorAll('li[data-k]').forEach(li=>{const go=()=>{const m=markers[li.dataset.k];if(!m)return;map.setView(m.getLatLng(),Math.max(map.getZoom(),18));m.openPopup();if(innerWidth<=760&&typeof setMin==='function')setMin(true);};li.onclick=go;li.onkeydown=e=>{if(e.key==='Enter')go();};});
-}
-(function wait(){if(typeof TOP!=='undefined'&&TOP.length){ISSUES=runQC();qcSiap=true;drawQC();isiKonfirmasi();}else setTimeout(wait,300);})();
 
 /* ================= 2–4. Alat di peta ================= */
 const ICO={jarak:'<path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/>',luas:'<path d="M4 7l7-4 9 5-2 10-9 3-5-6z"/>',profil:'<path d="M2 19l6-9 4 5 3-4 7 8z"/><path d="M2 21h20"/>',cetak:'<path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/>'};
@@ -231,7 +159,6 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&mode)setMode(mode);});
 /* Dipakai keadaan.js: baca dan pulihkan ukuran yang sedang dibuat. */
 window.keadaanUkur=()=>({mode,pts:pts.map(p=>[p.lat,p.lng]),profil:prof.classList.contains('on')});
 window.pulihkanUkur=s=>{if(!s){if(mode)setMode(mode);return;}if(!['jarak','luas','profil'].includes(s.mode))return;if(mode!==s.mode)setMode(s.mode);pts=s.pts.filter(p=>isFinite(p[0])&&isFinite(p[1])).map(p=>L.latLng(p[0],p[1]));drawM();if(s.profil&&s.mode==='profil'&&pts.length>1)makeProfile();};
-window.saringPeriksa=c=>{if(c===undefined)return qcFilter;qcFilter=c&&CAT[c]?c:null;if(ISSUES.length)drawQC();return qcFilter;};
 
 /* ---- Profil ---- */
 async function makeProfile(){

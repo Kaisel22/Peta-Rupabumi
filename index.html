@@ -405,12 +405,6 @@ header .eyebrow{padding-right:96px}
         <label for="c-desa">Batas desa/kelurahan<small>21 desa, hijau tua tipis, label mulai zoom 12</small></label>
         <span class="sw-t"><input type="checkbox" id="c-desa" checked><i></i></span></div>
     </div>
-    <h2>Peta dasar</h2>
-    <div class="seg" role="radiogroup" aria-label="Peta dasar">
-      <input type="radio" name="bm" id="bm-osm" value="osm" checked><label for="bm-osm">OpenStreetMap</label>
-      <input type="radio" name="bm" id="bm-esri" value="esri"><label for="bm-esri">Satelit Esri</label>
-      <input type="radio" name="bm" id="bm-none" value="none"><label for="bm-none">Polos</label>
-    </div>
     <div class="tip"><svg class="i"><use href="#i-click"/></svg><span>Klik di mana saja dalam area data untuk melihat koordinat dan tinggi tanah dari DTM.</span></div>
   </section>
 
@@ -422,34 +416,11 @@ header .eyebrow{padding-right:96px}
   </section>
 
   <section class="tab" id="t-tentang">
-    <h2>Keterangan peta</h2>
-    <div class="prose"><dl class="meta">
-      <dt>Judul</dt><dd id="m-judul">Peta Rupabumi</dd>
-      <dt>Wilayah</dt><dd>Kecamatan Barong Tongkok, Kabupaten Kutai Barat, Kalimantan Timur</dd>
-      <dt>Pembuat</dt><dd>Yunan Aryagama, Farihin Alwi, Muhammad Fiqia Akbar</dd>
-      <dt>Tahun</dt><dd>2026</dd>
-      <dt>Proyeksi</dt><dd>WGS 84 / UTM zona 50S (EPSG:32750); ditampilkan dalam Web Mercator</dd>
-      <dt>Skala</dt><dd>Skala garis di kiri bawah peta, menyesuaikan zoom</dd>
-      <dt>Sumber</dt><dd>Survei toponimi lapangan (4 Sep 2026); digitasi ortofoto (1 Des 2026); DTM foto udara; batas wilayah BIG, Batas Kelurahan/Desa 1:10.000; peta dasar © OpenStreetMap / Esri</dd>
-    </dl></div>
-    <h2>Tim pembuat</h2>
-    <div class="tim"><div class="lk besar"><span class="ub u1"><img src="logo/upi.svg" alt="Logo UPI" onerror="this.parentNode.remove()"></span><i class="hb" aria-hidden="true"></i><span class="ub u2"><img src="logo/xcel.webp" alt="Logo Tortuga Xcel Dynamics" onerror="this.parentNode.remove()"></span><em class="pt">Universitas <br>Pendidikan Indonesia</em><em class="pt">Tortuga <br>Xcel Dynamics</em></div><span class="jd">Dibuat oleh</span><ul><li>Yunan Aryagama</li><li>Farihin Alwi</li><li>Muhammad Fiqia Akbar</li></ul></div>
-    <h2>Tentang wilayah</h2>
+    <h2>Tentang peta</h2>
     <div class="prose">
-    <p style="margin:0">Peta ini menampilkan Kecamatan Barong Tongkok, tempat Sendawar, ibu kota Kabupaten Kutai Barat. Titik, digitasi, DTM, dan citra hanya tersedia di dalam area data, dan seluruhnya berada di dalam batas kecamatan.</p>
+    <p>Peta Rupabumi Kecamatan Barong Tongkok, Kabupaten Kutai Barat, Kalimantan Timur, disusun dari survei toponimi lapangan 4 September 2026 dan digitasi ortofoto foto udara 1 Desember 2026. Setiap titik toponimi memuat nama, unsur, desa, foto papan nama, dan tinggi tanah dari DTM survei. Batas wilayah dari BIG (Batas Kelurahan/Desa 1:10.000), dan simbol tutupan lahan mengikuti Perka BIG No. 3 Tahun 2016. Peta dibuat oleh Yunan Aryagama, Farihin Alwi, dan Muhammad Fiqia Akbar (Tim Magang Berdampak, UPI dan PT Tortuga Xcel Dynamics), 2026.</p>
+    <p class="note" style="margin:0">Proyeksi WGS 84 / UTM zona 50S (EPSG:32750). Peta dasar © kontributor <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>; citra satelit © Esri, Maxar, Earthstar Geographics; DEMNAS © BIG. Dibuat dengan <a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>.</p>
     </div>
-    <h2>Sumber data</h2>
-    <div class="prose">
-    <p><b>Toponimi.</b> Survei lapangan 4 September 2026. Setiap titik punya nama, unsur, nama generik dan spesifik, desa, kode wilayah, dan foto papan nama. Kelompok warna dan ikon pada peta disusun dari unsur untuk memudahkan membaca.</p>
-    <p><b>Digitasi.</b> Garis batas dan titik label hasil digitasi peta tematik dari ortofoto (versi 1 Desember 2026). Garis batas dirangkai menjadi poligon, lalu tiap poligon diberi kelas dari titik label di dalamnya. Jenis tutupan lahan dinamai menurut kelas RBI (Petunjuk Penggambaran Digitasi RBI 5K, BIG 2020) dan dikelompokkan dari kode unsur digitasi. Simbologi: Perka BIG No. 3 Tahun 2016, Lampiran C (CMYK diubah ke RGB). Permukaan/Lapangan Diperkeras memakai warna Transportasi, dan Hutan Kota, Jalur Hijau, dan Taman Kota memakai warna Vegetasi Non Budidaya Lainnya, karena keduanya tidak punya warna sendiri di peraturan itu. Nama kelas mengikuti daftar kode unsur di basis data digitasi. Di banyak tempat garis digitasi belum saling menutup, sehingga satu ruang memuat beberapa titik label. Di ruang seperti itu batas antarkelas diperkirakan dengan membagi ruang ke titik label terdekat; popup menyebut poligon mana yang batasnya perkiraan. Garis digitasi asli tersedia sebagai lapisan sendiri. Poligon tanpa titik label ditandai “Belum berlabel”.</p>
-    <p><b>DTM.</b> Warna DTM memakai gradasi hijau (muda rendah, tua tinggi) 102–208 m dengan bayangan relief, dibuat dari DTM per blok resolusi 0,5 m yang dirata-rata ke 2 m. Angka tinggi saat peta diklik dibaca dari data yang sama. Tinggi mengacu pada permukaan laut rata-rata.</p>
-    <p><b>DEMNAS.</b> DEMNAS – Badan Informasi Geospasial, resolusi ±8 m (bukan hasil survei ini). Lembar 1815-41, 1815-43, dan 1815-44, dipotong ke Kecamatan Barong Tongkok dengan petak 8 m. Terpisah dari DTM survei; acuan tinggi dan ketelitiannya berbeda sehingga angkanya tidak sama.</p>
-    <p><b>Batas wilayah.</b> Batas wilayah: BIG, Batas Kelurahan/Desa 1:10.000. Batas kecamatan adalah gabungan 21 desa dan kelurahan di Kecamatan Barong Tongkok, disederhanakan 1 m. Peta indeks memakai gabungan desa sekabupaten dari sumber yang sama.</p>
-    <p><b>Batas Kalimantan.</b> Batas Kalimantan di layar pembuka memakai Natural Earth 1:10m Admin-1 (domain publik, naturalearthdata.com), disederhanakan 0,005 derajat. Pada versi ini Kalimantan Utara masih tergabung dalam Kalimantan Timur.</p>
-    <p style="margin:0"><b>Citra.</b> Ortofoto hasil foto udara, dipotong sebatas area data.</p>
-    </div>
-    <h2>Batasan</h2>
-    <div class="prose"><p class="note" style="margin:0">Rute, kepemilikan lahan, dan status hukum nama tidak termasuk. Tinggi tanah di titik toponimi diambil dari DTM, bukan dari GPS genggam.</p></div>
   </section>
 </aside>
 <div id="map" role="application" aria-label="Peta Rupabumi"></div>
@@ -729,6 +700,28 @@ const INFO=L.control({position:'bottomright'});INFO.onAdd=()=>{const d=L.DomUtil
   d.innerHTML=`<div><b>Proyeksi:</b> WGS 84 / UTM zona 50S (EPSG:32750)</div><div class="src"><b>Sumber:</b> Survei toponimi 4 Sep 2026 · Digitasi ortofoto 1 Des 2026 · DTM foto udara · Batas wilayah: BIG, Batas Kelurahan/Desa 1:10.000 · Peta dasar © OpenStreetMap/Esri</div><div><b>Tahun:</b> ${TAHUN}</div><div class="by"><div class="lk "><span class="ub u1"><img src="logo/upi.svg" alt="Logo UPI" onerror="this.parentNode.remove()"></span><i class="hb" aria-hidden="true"></i><span class="ub u2"><img src="logo/xcel.webp" alt="Logo Tortuga Xcel Dynamics" onerror="this.parentNode.remove()"></span><em class="pt">Universitas <br>Pendidikan Indonesia</em><em class="pt">Tortuga <br>Xcel Dynamics</em></div><span><b>Dibuat oleh</b><span class="nmp"><i>Yunan Aryagama,</i> <i>Farihin Alwi,</i> <i>Muhammad Fiqia Akbar</i></span></span></div><div class="xy" id="xy">${HP||matchMedia('(hover:none)').matches?'Ketuk peta':'Arahkan kursor ke peta'} untuk koordinat</div>`;L.DomEvent.disableClickPropagation(d);return d;};INFO.addTo(map);
 const tulisXY=e=>{const [x,y]=toUTM(e.latlng.lat,e.latlng.lng);document.getElementById('xy').textContent=`X ${fmt(x,0)} m · Y ${fmt(y,0)} m · ${e.latlng.lat.toFixed(5)}°, ${e.latlng.lng.toFixed(5)}°`;};
 map.on('mousemove',tulisXY);map.on('click',tulisXY);
+/* Muka peta ringkas: judul, peta indeks, dan kotak sumber/logo tidak tampil di layar; isinya tetap dipakai kolom cetak.
+   Atribusi peta dasar ada di tab Tentang dan di hasil cetak. */
+document.head.insertAdjacentHTML('beforeend',`<style>
+body:not(.printing) #cart,body:not(.printing) #loc,body:not(.printing) #info,body:not(.printing) .leaflet-control-attribution{display:none!important}
+#xyk{padding:2px 8px!important;border-radius:7px!important;font-size:10.5px;line-height:1.6;font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none;color:var(--muted)}
+#bmk{display:flex;gap:2px;padding:3px!important;border-radius:10px!important}
+#bmk input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+#bmk label{padding:5px 11px;border-radius:7px;font-size:12px;font-weight:700;line-height:1.2;cursor:pointer;color:var(--muted);user-select:none}
+#bmk label:hover{color:var(--ink)}
+#bmk input:checked+label{background:var(--acc);color:var(--acc-ink)}
+#bmk input:focus-visible+label{outline:2px solid var(--hi);outline-offset:1px}
+body.printing #xyk,body.printing #bmk{display:none!important}
+@media(max-width:760px){#xyk{display:none}}
+</style>`);
+/* Peta dasar: hanya OpenStreetMap dan Satelit, tombol kecil di kanan atas peta. */
+const BMK=L.control({position:'topright'});BMK.onAdd=()=>{const d=L.DomUtil.create('div','box');d.id='bmk';d.setAttribute('role','radiogroup');d.setAttribute('aria-label','Peta dasar');
+  d.innerHTML='<input type="radio" name="bm" id="bm-osm" value="osm" checked><label for="bm-osm" title="Peta dasar OpenStreetMap">OSM</label><input type="radio" name="bm" id="bm-esri" value="esri"><label for="bm-esri" title="Citra satelit Esri">Satelit</label>';
+  L.DomEvent.disableClickPropagation(d);return d;};
+BMK.addTo(map);{const k=BMK.getContainer(),c=k.parentNode;c.insertBefore(k,c.firstChild);}
+document.querySelectorAll('#bmk input[name=bm]').forEach(r=>r.onchange=()=>{if(curBase)map.removeLayer(curBase);curBase=base[r.value];if(curBase)curBase.addTo(map).bringToBack();});
+/* Koordinat kursor: kecil di sudut kanan bawah peta. */
+const XYK=L.control({position:'bottomright'});XYK.onAdd=()=>{const d=L.DomUtil.create('div','box');d.id='xyk';const x=document.getElementById('xy');if(x)d.appendChild(x);return d;};XYK.addTo(map);
 
 /* Peta indeks: Kecamatan Barong Tongkok di dalam Kabupaten Kutai Barat (BIG) */
 const LOC=L.control({position:'bottomright'});LOC.onAdd=()=>{const d=L.DomUtil.create('div','box');d.id='loc';d.title='Letak Kecamatan Barong Tongkok di Kabupaten Kutai Barat';return d;};LOC.addTo(map);

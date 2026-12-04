@@ -3,11 +3,11 @@
 'use strict';
 const KUNCI='panduan-peta';
 const LANGKAH=[
-  ['Lapisan peta','Di tab Lapisan, nyalakan atau matikan titik toponimi, nama jalan, digitasi, DTM, dan citra ortofoto. Peta dasar juga diganti di sini.'],
+  ['Lapisan peta','Di tab Lapisan, nyalakan atau matikan titik toponimi, nama jalan, digitasi, DTM, dan citra ortofoto.'],
   ['Titik toponimi','Klik atau ketuk titik berwarna untuk melihat nama, unsur, koordinat, tinggi, dan foto. Daftar dan pencarian ada di tab Toponimi.'],
   ['Alat ukur, profil, dan 3D','Tombol di kiri peta: ukur jarak, ukur luas, profil ketinggian DTM, dan tampilan 3D. Tombol 3D menampilkan medan yang bisa diputar.'],
   ['Cetak','Tombol cetak membuat peta A4 lanskap. Pilih “Simpan sebagai PDF” di jendela cetak.'],
-  ['Tema dan pemeriksaan nama','Tombol di kepala panel mengganti tema cerah atau gelap. Tab Periksa memuat nama yang perlu dicek ulang.']
+  ['Tema dan peta dasar','Tombol di kepala panel mengganti tema cerah atau gelap. Tombol OSM atau Satelit di kanan atas peta mengganti peta dasar.']
 ];
 const css=`
 #pnd{position:fixed;inset:0;z-index:2400;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.45)}
