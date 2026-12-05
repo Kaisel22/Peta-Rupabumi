@@ -662,7 +662,7 @@ function render(){
   document.getElementById('list').innerHTML=h;document.getElementById('count').textContent=`Menampilkan ${S.length} dari ${TOP.length} titik`;
   /* Ke titik: animasi hanya untuk jarak dekat; lompatan jauh tanpa animasi. Popup dibuka setelah peta berhenti. */
 function keTitikPeta(m,z){const ll=m.getLatLng(),anim=Math.abs(map.getZoom()-z)<=2&&map.getBounds().pad(.5).contains(ll);if(anim){map.once('moveend',()=>m.openPopup());map.setView(ll,z,{animate:true});}else{map.setView(ll,z,{animate:false});m.openPopup();}}
-document.querySelectorAll('#list li').forEach(li=>{const go=()=>{const m=markers[li.dataset.k];if(innerWidth<=760)setMin(true);keTitikPeta(m,Math.max(map.getZoom(),18));};li.onclick=go;li.onkeydown=e=>{if(e.key==='Enter')go();};});
+document.querySelectorAll('#list li').forEach(li=>{const go=()=>{const m=markers[li.dataset.k];if(innerWidth<=760)setMin(true);keTitikPeta(m,Math.min(map.getMaxZoom(),Math.max(map.getZoom(),20)));};li.onclick=go;li.onkeydown=e=>{if(e.key==='Enter')go();};});
 }
 document.getElementById('q').oninput=render;
 

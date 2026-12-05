@@ -100,7 +100,7 @@ if(A&&A.blok&&A.blok.length){
   const tt=document.getElementById('t-tentang'),dl=tt&&tt.querySelector('.prose');
   if(dl){dl.insertAdjacentHTML('afterend',`<h2>Uji akurasi</h2><div class="prose" id="akurasi">${A.blok.map(blok).join('')}
     <p class="note" style="margin:0">Selisih dalam cm: koordinat di ortofoto atau tinggi di DTM dikurangi hasil ukur GNSS di titik uji. CE90 = 1,5175 × RMSE XY; LE90 = 1,6499 × RMSE Z. Sumber: ${A.sumber.map(esc).join(', ')}.</p></div>`);
-    tt.querySelectorAll('#akurasi tr[data-k]').forEach(r=>{const go=()=>{const m=ada[r.dataset.k];if(!m)return;const c=document.getElementById('c-titik');if(c&&!c.checked)c.click();if(window.keTitikPeta)keTitikPeta(m,Math.max(map.getZoom(),18));else{map.setView(m.getLatLng(),18);m.openPopup();}};r.onclick=go;r.onkeydown=e=>{if(e.key==='Enter')go();};});}
+    tt.querySelectorAll('#akurasi tr[data-k]').forEach(r=>{const go=()=>{const m=ada[r.dataset.k];if(!m)return;const c=document.getElementById('c-titik');if(c&&!c.checked)c.click();if(window.keTitikPeta)keTitikPeta(m,Math.min(map.getMaxZoom(),Math.max(map.getZoom(),20)));else{map.setView(m.getLatLng(),18);m.openPopup();}};r.onclick=go;r.onkeydown=e=>{if(e.key==='Enter')go();};});}
   /* Baris uji akurasi di kartu titik (popup di desktop, lembar di HP). Isi kartu dibuat ulang tiap dibuka, jadi ditambahkan saat muncul. */
   const isi=el=>{const t=cari(el.dataset.kode);if(!t||el.querySelector('.akr-pop'))return;
     el.insertAdjacentHTML('beforeend',`<div class="akr-pop"><b>Uji akurasi${t.blok?' · '+esc(t.blok):''}</b>${t.dxy!=null?`Selisih XY ${cm(t.dxy)} cm (ΔX ${cm(t.dx)}, ΔY ${cm(t.dy)})`:''}${t.dz!=null?`${t.dxy!=null?'<br>':''}Selisih Z ${cm(t.dz)} cm`:''}</div>`);};

@@ -133,7 +133,7 @@ document.addEventListener('click',async e=>{
   const b=e.target.closest('[data-pv]');if(!b)return;const K=b.closest('.kp'),f=K&&data(K.dataset.kode);if(!f)return;e.preventDefault();
   const p=f.properties,[lon,lat]=f.geometry.coordinates,ll=L.latLng(lat,lon),a=b.dataset.pv;
   if(a==='foto')lightbox(Object.assign(b,{alt:'Foto '+p.nama}));
-  else if(a==='zoom'){if(hp()){map.setView(ll,18,{animate:false});geserPeta(ll);}else{map.closePopup();map.setView(ll,18,{animate:false});markers[p.kode].openPopup();}}
+  else if(a==='zoom'){const z=Math.min(map.getMaxZoom(),Math.max(map.getZoom(),20));if(hp()){map.setView(ll,z,{animate:false});geserPeta(ll);}else{const m=markers[p.kode];map.closePopup();map.once('moveend',()=>m.openPopup());map.setView(ll,z,{animate:true,duration:.45});}}
   else if(a==='salin'){const ok=await salin(KOOR.ll(lat,lon));const s=b.querySelector('span');s.textContent=ok?'Disalin':'Gagal';setTimeout(()=>{s.textContent='Salin koordinat';},1500);}
   else if(a==='tiga'){map.closePopup();tutupLembar();if(window.buka3D)window.buka3D(ll);}
   else if(a==='profil'){map.closePopup();tutupLembar();const t=document.querySelector('.tools button[data-m=profil]');if(t){if(t.getAttribute('aria-pressed')!=='true')t.click();map.fire('click',{latlng:ll});}}
