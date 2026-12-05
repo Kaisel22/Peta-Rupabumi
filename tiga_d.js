@@ -234,7 +234,7 @@ async function bangun(id){
   /* Baca tinggi di kursor (paling banyak 20 kali per detik); di layar sentuh lewat ketuk-tahan. */
   let tAkhir=0,tahan=0;
   const bacaDi=(X,Y,sentuh)=>{const p=ctl.kena(X,Y);if(!p){baca.hidden=true;return;}const h=tanahDTM(p.x,p.z);
-    baca.textContent=`Tinggi: ${h==null?'di luar DTM':fmt(h+zmin,1)+' m'} · X ${fmt(p.x+cx,1)} · Y ${fmt(cy-p.z,1)}`;baca.hidden=false;
+    baca.textContent=`Tinggi: ${h==null?'di luar DTM':fmt(h+zmin,1)+' m'} · ${(p.x+cx).toFixed(1)} mE · ${(cy-p.z).toFixed(1)} mN`;baca.hidden=false;
     const bw=baca.offsetWidth,bh=baca.offsetHeight,w=box.clientWidth,h2=box.clientHeight;
     baca.style.transform=`translate(${Math.max(6,Math.min(w-bw-6,sentuh?X-bw/2:X+16))}px,${Math.max(6,Math.min(h2-bh-6,sentuh?Y-70:Y+16))}px)`;};
   const batalTahan=()=>{clearTimeout(tahan);tahan=0;};

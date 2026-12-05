@@ -50,14 +50,14 @@ function zoomLapisan(id){const l=LAP.find(x=>x[0]===id),c=document.getElementByI
   if(b&&b.isValid()){if(innerWidth<=760&&typeof setMin==='function'){setMin(true);setTimeout(()=>map.fitBounds(b,{padding:[20,20]}),120);}else map.fitBounds(b,{padding:[20,20]});}}
 async function salin(t){try{await navigator.clipboard.writeText(t);return true;}catch(e){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy');}catch(x){}a.remove();return ok;}}
 function menuPeta(ll,X,Y){
-  const [x,y]=toUTM(ll.lat,ll.lng),utm=`X ${fmt(x,1)} Y ${fmt(y,1)}`;
+  const [x,y]=toUTM(ll.lat,ll.lng),utm=KOOR.utm(x,y,1);
   M.innerHTML=`<div class="kt">UTM 50S ${utm}</div><button type="button" data-a="lap" aria-expanded="false">Zoom ke lapisan<span class="pnh">›</span></button><div class="sub" hidden>${LAP.map(l=>`<button type="button" data-l="${l[0]}">${l[1]}</button>`).join('')}</div><button type="button" data-a="seg">Zoom ke area data</button><button type="button" data-a="pus">Pusatkan di sini</button><hr><button type="button" data-a="sal">Salin koordinat<small></small></button><button type="button" data-a="dtm">Tinggi DTM di sini<small>…</small></button><hr><button type="button" data-a="ukr">Ukur jarak dari sini</button><button type="button" data-a="t3">Buka 3D di sini</button>`;
   const q=a=>M.querySelector(`[data-a=${a}]`);
   q('lap').onclick=()=>{const s=M.querySelector('.sub');s.hidden=!s.hidden;q('lap').setAttribute('aria-expanded',!s.hidden);tata(X,Y);};
   M.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{tutup();zoomLapisan(b.dataset.l);});
   q('seg').onclick=()=>{tutup();keData();};
   q('pus').onclick=()=>{tutup();map.panTo(ll);};
-  q('sal').onclick=async()=>{const ok=await salin(`UTM 50S X ${x.toFixed(1)} Y ${y.toFixed(1)}; ${ll.lat.toFixed(6)}, ${ll.lng.toFixed(6)}`);q('sal').querySelector('small').textContent=ok?'Disalin':'Gagal menyalin';waktu=setTimeout(tutup,1200);};
+  q('sal').onclick=async()=>{const ok=await salin(KOOR.ll(ll.lat,ll.lng));q('sal').querySelector('small').textContent=ok?'Disalin':'Gagal menyalin';waktu=setTimeout(tutup,1200);};
   let z=null;dtmAt(ll).then(v=>{z=v;const s=q('dtm')&&q('dtm').querySelector('small');if(s)s.textContent=v==null?'di luar DTM':fmt(v,1)+' m';}).catch(()=>{});
   q('dtm').onclick=()=>{if(z==null)return;tutup();L.popup().setLatLng(ll).setContent(`<div class="pop"><h3>Tinggi DTM ${fmt(z,1)} m</h3><table>${coordRows(ll,z)}</table></div>`).openOn(map);};
   q('ukr').onclick=()=>{tutup();const b=document.querySelector('.tools button[data-m=jarak]');if(!b)return;if(b.getAttribute('aria-pressed')!=='true')b.click();map.fire('click',{latlng:ll});};

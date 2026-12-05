@@ -439,6 +439,7 @@ body.printing header #back{display:none}
 <script>/* Ubin hanya dimuat di akhir zoom, tidak di tiap langkah animasi (lebih lancar). */L.GridLayer.mergeOptions({updateWhenZooming:false});</script>
 <script src="lib/ubin.js"></script>
 <script src="lib/proj4.js"></script>
+<script src="koordinat.js"></script>
 <script src="lib/geotiff.js"></script>
 <script>
 const JUDUL=document.getElementById('judul').textContent, TAHUN='2026';
@@ -595,7 +596,7 @@ const dtmAt=ll=>nilaiDi(tifReady,ll,100);
 let demnasTif=null;
 const demnasAt=ll=>nilaiDi(demnasTif||(demnasTif=fetch('data/demnas_tinggi.tif').then(r=>r.arrayBuffer()).then(b=>GeoTIFF.fromArrayBuffer(b)).then(t=>t.getImage()).catch(()=>null)),ll,10);
 function coordRows(ll,z,zd){const [x,y]=toUTM(ll.lat,ll.lng);
-  return `<tr><td>UTM 50S</td><td>X ${fmt(x,1)}<br>Y ${fmt(y,1)}</td></tr><tr><td>Lintang, bujur</td><td>${ll.lat.toFixed(6)}, ${ll.lng.toFixed(6)}</td></tr><tr><td>Tinggi DTM</td><td>${z==null?'di luar cakupan DTM':fmt(z,1)+' m'}</td></tr>${zd===undefined?'':`<tr><td>Tinggi DEMNAS</td><td>${zd==null?'di luar kecamatan':fmt(zd,1)+' m'}<br><small>${DEMNAS_KET}</small></td></tr>`}`;}
+  return `${KOOR.baris(x,y,'50S',ll.lat,ll.lng,1)}<tr><td>Tinggi DTM</td><td>${z==null?'di luar cakupan DTM':fmt(z,1)+' m'}</td></tr>${zd===undefined?'':`<tr><td>Tinggi DEMNAS</td><td>${zd==null?'di luar kecamatan':fmt(zd,1)+' m'}<br><small>${DEMNAS_KET}</small></td></tr>`}`;}
 map.on('click',e=>Promise.all([dtmAt(e.latlng),isOn('c-demnas')?demnasAt(e.latlng):undefined]).then(([z,zd])=>L.popup().setLatLng(e.latlng).setContent(`<div class="pop"><h3>Titik di peta</h3><table>${coordRows(e.latlng,z,zd)}</table></div>`).openOn(map)));
 
 /* ---------- Popup: muat di peta dan tidak tertutup kontrol ---------- */
@@ -646,7 +647,7 @@ function popTopo(p,lat,lon){
   <tr><td>Generik</td><td>${esc(p.generik)}</td></tr><tr><td>Spesifik</td><td>${esc(p.spesifik)}</td></tr>
   <tr><td>Desa</td><td>${esc(p.desa)}</td></tr><tr><td>Kecamatan</td><td>${esc(p.kecamatan)}</td></tr>
   <tr><td>Kode wilayah</td><td>${esc(p.id_wilayah)}</td></tr><tr><td>Tanggal survei</td><td>4 September 2026</td></tr>
-  <tr><td>UTM 50S</td><td>X ${fmt(p.x_utm,1)}<br>Y ${fmt(p.y_utm,1)}</td></tr><tr><td>Lintang, bujur</td><td>${lat.toFixed(6)}, ${lon.toFixed(6)}</td></tr>
+  ${KOOR.baris(p.x_utm,p.y_utm,'50S',lat,lon,2)}
   <tr><td>Tinggi DTM</td><td>${z==null?'di luar cakupan DTM':fmt(z,1)+' m'}</td></tr></table></div>`;
 }
 const match=p=>{const q=document.getElementById('q').value.trim().toLowerCase();return active.has(p.kelompok)&&(!q||[p.nama,p.unsur,p.generik,p.desa,p.kode].join(' ').toLowerCase().includes(q));};
@@ -712,7 +713,7 @@ function updLegend(){const b=document.getElementById('mleg-bd');if(!b)return;let
 const SKALA=L.control.scale({imperial:false,position:'bottomleft',maxWidth:140}).addTo(map);
 const INFO=L.control({position:'bottomright'});INFO.onAdd=()=>{const d=L.DomUtil.create('div','box');d.id='info';
   d.innerHTML=`<div><b>Proyeksi:</b> WGS 84 / UTM zona 50S (EPSG:32750)</div><div class="src"><b>Sumber:</b> Survei toponimi 4 Sep 2026 · Digitasi ortofoto 1 Des 2026 · DTM foto udara · Batas wilayah: BIG, Batas Kelurahan/Desa 1:10.000 · Peta dasar © OpenStreetMap/Esri</div><div><b>Tahun:</b> ${TAHUN}</div><div class="by"><div class="lk "><span class="ub u1"><img src="logo/upi.svg" alt="Logo UPI" onerror="this.parentNode.remove()"></span><i class="hb" aria-hidden="true"></i><span class="ub u2"><img src="logo/xcel.webp" alt="Logo Tortuga Xcel Dynamics" onerror="this.parentNode.remove()"></span><em class="pt">Universitas <br>Pendidikan Indonesia</em><em class="pt">Tortuga <br>Xcel Dynamics</em></div><span><b>Dibuat oleh</b><span class="nmp"><i>Yunan Aryagama,</i> <i>Farihin Alwi,</i> <i>Muhammad Fiqia Akbar</i></span></span></div><div class="xy" id="xy">${HP||matchMedia('(hover:none)').matches?'Ketuk peta':'Arahkan kursor ke peta'} untuk koordinat</div>`;L.DomEvent.disableClickPropagation(d);return d;};INFO.addTo(map);
-const tulisXY=e=>{const [x,y]=toUTM(e.latlng.lat,e.latlng.lng);document.getElementById('xy').textContent=`X ${fmt(x,0)} m · Y ${fmt(y,0)} m · ${e.latlng.lat.toFixed(5)}°, ${e.latlng.lng.toFixed(5)}°`;};
+const tulisXY=e=>{const [x,y]=toUTM(e.latlng.lat,e.latlng.lng);document.getElementById('xy').textContent=`${KOOR.utm(x,y,0)} · ${KOOR.ll(e.latlng.lat,e.latlng.lng)}`;};
 map.on('mousemove',tulisXY);map.on('click',tulisXY);
 /* Muka peta ringkas: judul, peta indeks, dan kotak sumber/logo tidak tampil di layar; isinya tetap dipakai kolom cetak.
    Atribusi peta dasar ada di tab Tentang dan di hasil cetak. */

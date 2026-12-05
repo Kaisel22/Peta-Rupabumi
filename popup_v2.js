@@ -70,7 +70,7 @@ function status(){return '';}
 function rinci(p,lat,lon,T){
   const ko=window.konfirmasiNama?konfirmasiNama(p.kode):'',pakai=new Set(['x_utm','y_utm','tanggal','bujur_survei','lintang_survei','tinggi_dtm','nama_survei']),
   r=[['Kode titik','kode'],['Nama rupabumi','nama'],['Unsur','unsur'],['Elemen generik','generik'],['Elemen spesifik','spesifik'],['Kelompok','kelompok'],['Desa/kelurahan','desa'],['Kecamatan','kecamatan'],['Kabupaten','kabupaten'],['Provinsi','provinsi'],['Kode wilayah','id_wilayah']].map(([a,k])=>{pakai.add(k);return [a,esc(p[k]||'')];});
-  r.push(['Lintang, bujur',`${lat.toFixed(6)}, ${lon.toFixed(6)}`],['UTM zona 50S',`X ${fmt(p.x_utm,2)}<br>Y ${fmt(p.y_utm,2)}`],['Tinggi DTM',p.tinggi_dtm==null?'di luar cakupan DTM':fmt(p.tinggi_dtm,1)+' m']);
+  r.push(['Lintang, bujur',`<span class="koor">${KOOR.ll(lat,lon)}<br><span class="dms">${KOOR.dms(lat,lon)}</span><br><a href="${KOOR.gmaps(lat,lon)}" target="_blank" rel="noopener">Buka di Google Maps</a></span>`],['UTM zona 50S',`<span class="koor">${p.x_utm.toFixed(2)} mE<br>${p.y_utm.toFixed(2)} mN</span>`],['Tinggi DTM',p.tinggi_dtm==null?'di luar cakupan DTM':fmt(p.tinggi_dtm,1)+' m']);
   if(p.lintang_survei!=null)r.push(['Koordinat catatan survei',`${p.lintang_survei.toFixed(6)}, ${p.bujur_survei.toFixed(6)}`]);
   r.push(['Tanggal survei',esc(T)]);
   [['Sumber data','sumber'],['Nama pada data survei','nama_survei'],['Berkas foto asal','foto_asal'],['Keterangan','keterangan']].forEach(([a,k])=>{pakai.add(k);r.push([a,esc(String(p[k]||'').replace(/ sebelum r\d\w*/g,' sebelumnya'))]);});
@@ -134,7 +134,7 @@ document.addEventListener('click',async e=>{
   const p=f.properties,[lon,lat]=f.geometry.coordinates,ll=L.latLng(lat,lon),a=b.dataset.pv;
   if(a==='foto')lightbox(Object.assign(b,{alt:'Foto '+p.nama}));
   else if(a==='zoom'){if(hp()){map.setView(ll,18,{animate:false});geserPeta(ll);}else{map.closePopup();map.setView(ll,18,{animate:false});markers[p.kode].openPopup();}}
-  else if(a==='salin'){const ok=await salin(`${p.nama}; UTM 50S X ${p.x_utm.toFixed(1)} Y ${p.y_utm.toFixed(1)}; ${lat.toFixed(6)}, ${lon.toFixed(6)}`);const s=b.querySelector('span');s.textContent=ok?'Disalin':'Gagal';setTimeout(()=>{s.textContent='Salin koordinat';},1500);}
+  else if(a==='salin'){const ok=await salin(KOOR.ll(lat,lon));const s=b.querySelector('span');s.textContent=ok?'Disalin':'Gagal';setTimeout(()=>{s.textContent='Salin koordinat';},1500);}
   else if(a==='tiga'){map.closePopup();tutupLembar();if(window.buka3D)window.buka3D(ll);}
   else if(a==='profil'){map.closePopup();tutupLembar();const t=document.querySelector('.tools button[data-m=profil]');if(t){if(t.getAttribute('aria-pressed')!=='true')t.click();map.fire('click',{latlng:ll});}}
   else{const l=daftar(p.kode),i=l.findIndex(x=>x===f);keTitik(l[(i+(a==='brkt'?1:-1)+l.length)%l.length].properties.kode);}
