@@ -59,7 +59,10 @@ const btn=document.createElement('button');btn.type='button';btn.className='t3';
 if(tools)tools.appendChild(btn);
 btn.onclick=()=>{const a=document.querySelector('.tools button[aria-pressed=true]');if(a)a.click();buka();};
 
-let sesi=0,S=null,exag=2,muka='citra';
+/* Dibuka dari berkas (file://): ubin ortofoto lokal tidak boleh dipakai WebGL (kanvas tercemar), jadi permukaan awal warna tinggi. */
+const DARI_BERKAS=location.protocol==='file:';
+let sesi=0,S=null,exag=2,muka=DARI_BERKAS?'warna':'citra';
+if(DARI_BERKAS)box.querySelectorAll('[data-p]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.p===muka);if(b.dataset.p==='citra'){b.disabled=true;b.title='Citra ortofoto 3D hanya tersedia saat dibuka online';}});
 const HIPSO=['#0000ff','#00a2ff','#00ffa0','#3cdc00','#ffff00','#ff9a00','#ff0000'];
 const jeda=()=>new Promise(r=>setTimeout(r,0));
 const hp=()=>innerWidth<=760||(matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<=760);
@@ -109,7 +112,7 @@ function pilih(p){
 
 async function bangun(id){
   const t0=performance.now();
-  let [T,img]=await Promise.all([import('./lib/three.module.min.js'),tifReady]);
+  let [T,img]=await Promise.all([(window.imporThree?imporThree():import('./lib/three.module.min.js')),tifReady]);
   if(id!==sesi)return;
   if(!img)img=await fetch('data/dtm_tinggi_2m.tif').then(r=>r.arrayBuffer()).then(b=>GeoTIFF.fromArrayBuffer(b)).then(t=>t.getImage());
   if(id!==sesi)return;
@@ -138,7 +141,7 @@ async function bangun(id){
     if(perlu.size<=muat||z<=13)break;}
   await jeda();if(id!==sesi){ren.dispose();ren.forceContextLoss();return;}
   const N=2**z,ubin=new Map();
-  await Promise.all([...perlu.keys()].map(k=>new Promise(ok=>{const im=new Image();im.onload=()=>{ubin.set(k,im);ok();};im.onerror=()=>ok();im.src=`tiles/citra/${z}/${k}.webp`;})));
+  await Promise.all([...perlu.keys()].map(k=>new Promise(ok=>{const im=new Image();im.onload=()=>{ubin.set(k,im);ok();};im.onerror=()=>ok();if(DARI_BERKAS)ok();else im.src=`tiles/citra/${z}/${k}.webp`;})));
   if(id!==sesi){ren.dispose();ren.forceContextLoss();return;}
   const cv=document.createElement('canvas');cv.width=cv.height=texN;const g=cv.getContext('2d');g.fillStyle='#8f9488';g.fillRect(0,0,texN,texN);
   perlu.forEach((no,k)=>{const [x,y]=k.split('/').map(Number),sx=(no%kol)*PT,sy=Math.floor(no/kol)*PT;
