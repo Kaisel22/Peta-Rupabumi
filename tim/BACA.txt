@@ -1,0 +1,4 @@
+Foto anggota tim magang untuk kartu tim (klik logo UPI/XCEL).
+1. Simpan foto di folder ini: yunan_aryagama.webp, farihin_alwi.webp, muhammad_fiqia_akbar.webp (persegi, wajah di tengah, sekitar 300 x 300 piksel).
+2. Tulis nama berkasnya di daftar.js, mis. window.FOTO_TIM=['yunan_aryagama','farihin_alwi','muhammad_fiqia_akbar'];
+Yang belum ada tetap tampil sebagai inisial.
