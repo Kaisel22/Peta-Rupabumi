@@ -29,6 +29,9 @@ const css=`
 #ktim .kt-x{position:absolute;right:10px;top:10px;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;background:var(--panel2);color:var(--ink);font-size:18px;line-height:1;cursor:pointer}
 #ktim .kt-x:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
 .credit .lk{cursor:pointer}
+/* Logo tidak ikut terseleksi (kotak biru) saat diklik cepat; garis fokus hanya untuk papan ketik. */
+.credit .lk,.credit .lk *{-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+.credit .lk:focus{outline:none}.credit .lk:focus-visible{outline:2px solid var(--hi);outline-offset:3px;border-radius:14px}
 @media(max-width:520px){#ktim ul{grid-template-columns:repeat(2,1fr)}#ktim .kt-foto{width:60px;height:60px;font-size:20px}}
 @media print{#ktim{display:none!important}}`;
 document.head.insertAdjacentHTML('beforeend','<style>'+css+'</style>');

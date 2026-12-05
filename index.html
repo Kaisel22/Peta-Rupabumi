@@ -453,7 +453,10 @@ map.createPane('dtm').style.zIndex=320;
 map.createPane('citra').style.zIndex=300;
 
 const base={
-  osm:L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:21,maxNativeZoom:19,opacity:.6,className:'osm-tiles',attribution:'© OpenStreetMap'}),
+  /* Dibuka dari berkas (file://), server OSM menolak ubin (403, tanpa Referer): pakai peta jalan Esri, sama seperti halaman survei. */
+  osm:location.protocol==='file:'
+    ? L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:21,maxNativeZoom:16,opacity:.7,className:'osm-tiles',attribution:'Peta jalan © Esri, HERE, Garmin, © OpenStreetMap'})
+    : L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:21,maxNativeZoom:19,opacity:.6,className:'osm-tiles',attribution:'© OpenStreetMap'}),
   esri:L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:21,maxNativeZoom:18,attribution:'Citra © Esri'}),
   none:null
 };

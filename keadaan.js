@@ -5,7 +5,9 @@
 if(new URLSearchParams(location.search).get('pembuka')==='lama')return;
 const KUNCI='keadaan-peta-v1',VERSI=2,LAPIS=['c-topo','c-jalan','c-dig','c-garis','c-dtm','c-demnas','c-citra','c-aoi','c-kec','c-desa'],GESER=['o-dig','o-dtm','o-demnas','o-citra'];
 const $=s=>document.querySelector(s),id=s=>document.getElementById(s),angka=v=>typeof v==='number'&&isFinite(v);
-const baca=()=>{try{const o=JSON.parse(localStorage.getItem(KUNCI));return o&&o.v===VERSI&&o.peta&&angka(o.peta.lat)&&angka(o.peta.lng)&&angka(o.peta.z)&&Math.abs(o.peta.lat)<=85?o:null;}catch(e){return null;}};
+/* Tampilan tersimpan yang terlalu jauh atau di luar area data (mis. dari kunjungan saat data gagal dimuat) tidak dipulihkan. */
+const dekat=p=>p.z>=11&&p.lat>-0.45&&p.lat<0&&p.lng>115.4&&p.lng<115.95;
+const baca=()=>{try{const o=JSON.parse(localStorage.getItem(KUNCI));return o&&o.v===VERSI&&o.peta&&angka(o.peta.lat)&&angka(o.peta.lng)&&angka(o.peta.z)&&Math.abs(o.peta.lat)<=85&&dekat(o.peta)?o:null;}catch(e){return null;}};
 const lama=baca();let siap=false,awal=null,jam=0;
 /* Tab yang tersembunyi selalu melaporkan gulir 0, jadi posisi terakhirnya dicatat dan dipasang lagi saat tab tampil. */
 const gulir={},tampilTab=new WeakSet();
