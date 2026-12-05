@@ -60,7 +60,7 @@ if(tools)tools.appendChild(btn);
 btn.onclick=()=>{const a=document.querySelector('.tools button[aria-pressed=true]');if(a)a.click();buka();};
 
 let sesi=0,S=null,exag=2,muka='citra';
-const HIPSO=['#e5f5e0','#b5e0ab','#74c476','#2f9e57','#00512d'];
+const HIPSO=['#0000ff','#00a2ff','#00ffa0','#3cdc00','#ffff00','#ff9a00','#ff0000'];
 const jeda=()=>new Promise(r=>setTimeout(r,0));
 const hp=()=>innerWidth<=760||(matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<=760);
 

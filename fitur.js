@@ -81,7 +81,7 @@ body.printing #kol{display:flex;flex-direction:column;gap:7px;position:fixed;lef
 #kol .sw{width:11px;height:8px;flex:none;border:.6px solid var(--k3);border-radius:1.5px;margin:0}
 #kol .badge{width:11px;height:11px;flex:none}#kol .badge svg{width:7px;height:7px}
 #kol .ln{width:18px;flex:none;border-top-width:2px}
-#kol .rmp{height:8px;border-radius:2px;background:linear-gradient(90deg,#e5f5e0,#b5e0ab,#74c476,#2f9e57,#00512d)}
+#kol .rmp{height:8px;border-radius:2px;background:linear-gradient(90deg,#0000ff,#00a2ff,#00ffa0,#3cdc00,#ffff00,#ff9a00,#ff0000)}
 #kol .rl{display:flex;justify-content:space-between}
 #kol .kt{font-size:8.8px;color:var(--k2)}#kol .kt b{color:var(--k1)}
 #kol .ix svg{display:block;width:146px;height:auto;color:var(--k1)}

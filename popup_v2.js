@@ -64,13 +64,8 @@ document.body.insertAdjacentHTML('beforeend','<section id="lbr" role="dialog" ar
 const S=document.getElementById('lbr'),rol=S.querySelector('.rol'),pg=S.querySelector('.pg');
 const hp=()=>innerWidth<=760,data=k=>TOP.find(f=>String(f.properties.kode)===String(k));
 const daftar=k=>{const l=shown();return l.some(f=>String(f.properties.kode)===String(k))?l:TOP;};
-/* Status hanya dari hasil tab Periksa. */
-function status(p){
-  const H=window.hasilPeriksa?window.hasilPeriksa():null;if(!H)return '';
-  const m=H.filter(i=>String(i.kode)===String(p.kode)).sort((a,b)=>a.lv-b.lv);
-  if(!m.length)return `<div class="sts s0">${IK.ok}<div><b>Lolos pemeriksaan</b> otomatis${window.konfirmasiNama&&konfirmasiNama(p.kode)?`. ${esc(konfirmasiNama(p.kode))}`:''}</div></div>`;
-  const lv=m[0].lv;return `<div class="sts s${lv}">${IK.cek}<div><b>${lv===1?'Perlu dicek':lv===2?'Saran':'Info'}:</b> ${m.map(i=>i.msg).join(' ')} <button type="button" data-pv="periksa">Buka tab Periksa</button></div></div>`;
-}
+/* Tab Periksa sudah dihapus: tidak ada status pemeriksaan di kartu titik. */
+function status(){return '';}
 /* Semua kolom titik; kolom tak dikenal tetap tampil, kolom kosong disembunyikan. */
 function rinci(p,lat,lon,T){
   const ko=window.konfirmasiNama?konfirmasiNama(p.kode):'',pakai=new Set(['x_utm','y_utm','tanggal','bujur_survei','lintang_survei','tinggi_dtm','nama_survei']),
@@ -79,7 +74,6 @@ function rinci(p,lat,lon,T){
   if(p.lintang_survei!=null)r.push(['Koordinat catatan survei',`${p.lintang_survei.toFixed(6)}, ${p.bujur_survei.toFixed(6)}`]);
   r.push(['Tanggal survei',esc(T)]);
   [['Sumber data','sumber'],['Nama pada data survei','nama_survei'],['Berkas foto asal','foto_asal'],['Keterangan','keterangan']].forEach(([a,k])=>{pakai.add(k);r.push([a,esc(String(p[k]||'').replace(/ sebelum r\d\w*/g,' sebelumnya'))]);});
-  if(ko)r.push(['Catatan keputusan',esc(ko)]);
   Object.keys(p).forEach(k=>{if(!pakai.has(k)&&k!=='foto')r.push([esc(k.replace(/_/g,' ').replace(/^./,c=>c.toUpperCase())),esc(p[k]==null?'':p[k])]);});
   return r.filter(x=>x[1]!=='');
 }
@@ -143,7 +137,6 @@ document.addEventListener('click',async e=>{
   else if(a==='salin'){const ok=await salin(`${p.nama}; UTM 50S X ${p.x_utm.toFixed(1)} Y ${p.y_utm.toFixed(1)}; ${lat.toFixed(6)}, ${lon.toFixed(6)}`);const s=b.querySelector('span');s.textContent=ok?'Disalin':'Gagal';setTimeout(()=>{s.textContent='Salin koordinat';},1500);}
   else if(a==='tiga'){map.closePopup();tutupLembar();if(window.buka3D)window.buka3D(ll);}
   else if(a==='profil'){map.closePopup();tutupLembar();const t=document.querySelector('.tools button[data-m=profil]');if(t){if(t.getAttribute('aria-pressed')!=='true')t.click();map.fire('click',{latlng:ll});}}
-  else if(a==='periksa'){map.closePopup();tutupLembar();if(typeof setMin==='function'&&hp())setMin(false);document.querySelector('nav button[data-t=periksa]').click();const semua=document.querySelector('#qc-f button[data-c=""]');if(semua)semua.click();const li=document.querySelector(`#qc-list li[data-k="${p.kode}"]`);if(li){li.scrollIntoView({block:'center'});li.focus({preventScroll:true});}}
   else{const l=daftar(p.kode),i=l.findIndex(x=>x===f);keTitik(l[(i+(a==='brkt'?1:-1)+l.length)%l.length].properties.kode);}
 });
 })();
