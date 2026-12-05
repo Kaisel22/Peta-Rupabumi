@@ -242,6 +242,28 @@ function indeksKoordinat(lo){
     for(const a of deret(I.y0,I.y1)){const y=Y(a);t+=`<line x1="3" x2="-3" y1="${y}" y2="${y}" stroke="currentColor" stroke-width=".8"/><text class="kr" x="-9" y="${y}" font-size="8" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 -9 ${y})">${dms(a*3600,false)}</text>`;}}
   return `<svg viewBox="-16 13 200 117" role="img" aria-label="Peta indeks Kabupaten Kutai Barat">${isi}${t}</svg>`;
 }
+/* Skala batang gaya RBI: dua baris ruas hitam-putih berselang, ruas di kiri nol dibagi empat, angka di tiap ruas,
+   satuan di ujung kanan. Lebar dalam px CSS = ukuran di kertas (96 px per inci) pada cetak 100%. */
+function bilahRBI(mpx){
+  const maks=220;let d=0;
+  for(let k=Math.floor(Math.log10(maks*mpx))+1;k>-3&&!d;k--)for(const m of [5,2.5,2,1]){const v=m*10**k;if(5*v/mpx<=maks){d=v;break;}}
+  const km=4*d>=1000,sat=km?'km':'m',nilai=v=>{const x=km?v/1000:v;return fmt(x,Math.abs(x%1)>1e-9?(Math.abs(x*10%1)>1e-9?2:1):0);};
+  const r=d/mpx,kiri=10,x0=kiri+r,lebar=kiri+5*r+40,y=10,h=3.2;let s='';
+  const kotak=(x,w,baris,hitam)=>`<rect x="${x.toFixed(2)}" y="${(y+baris*h).toFixed(2)}" width="${w.toFixed(2)}" height="${h}" style="fill:var(${hitam?'--k1':'--k0'})"/>`;
+  for(let i=0;i<4;i++){const x=kiri+i*r/4;s+=kotak(x,r/4,0,i%2===0)+kotak(x,r/4,1,i%2===1);}
+  for(let i=0;i<4;i++){const x=x0+i*r;s+=kotak(x,r,0,i%2===1)+kotak(x,r,1,i%2===0);}
+  s+=`<rect x="${kiri}" y="${y}" width="${(5*r).toFixed(2)}" height="${2*h}" fill="none" style="stroke:var(--k1)" stroke-width=".6"/>`;
+  const t=(x,v)=>`<line x1="${x.toFixed(2)}" x2="${x.toFixed(2)}" y1="${y-1.6}" y2="${y}" style="stroke:var(--k1)" stroke-width=".6"/><text x="${x.toFixed(2)}" y="${y-2.6}" font-size="7.6" text-anchor="middle" style="fill:var(--k1)">${v}</text>`;
+  s+=t(kiri,nilai(d))+t(x0,'0');for(let i=1;i<=4;i++)s+=t(x0+i*r,nilai(i*d));
+  s+=`<text x="${(x0+4*r+9).toFixed(2)}" y="${y+2*h-.4}" font-size="7.6" style="fill:var(--k1)">${sat==='km'?'Kilometer':'Meter'}</text>`;
+  return `<svg class="rbi" data-w="${lebar.toFixed(2)}" width="${lebar.toFixed(2)}" height="${y+2*h+1}" viewBox="0 0 ${lebar.toFixed(2)} ${y+2*h+1}" style="display:block;overflow:visible;margin:4px 0 0 -${kiri}px;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:600">${s}</svg>`;
+}
+/* Garis batas area data dibuat tipis dan agak transparan selama cetak; dipulihkan sesudahnya. */
+function tipiskanAoi(){
+  if(typeof aoi==='undefined'||!aoi)return()=>{};const ub=[];
+  const jalan=l=>{if(l.eachLayer)l.eachLayer(jalan);else if(l.setStyle&&l.options){ub.push([l,{weight:l.options.weight,dashArray:l.options.dashArray,opacity:l.options.opacity}]);l.setStyle({weight:.7,dashArray:'4 2.5',opacity:.75});}};
+  jalan(aoi);return()=>ub.forEach(([l,o])=>l.setStyle(o));
+}
 /* Isi kolom kanan. Legenda hanya memuat jenis yang tampil di luas cetak dan lapisan yang aktif. */
 function isiKolom(){
   let k=$('#kol');if(!k){k=document.createElement('section');k.id='kol';document.body.appendChild(k);}
@@ -262,7 +284,7 @@ function isiKolom(){
   let pj=window.bilahPilihan?window.bilahPilihan():0;if(!pj||pj/mpx>200||pj/mpx<20){const mk=150*mpx,d=10**Math.floor(Math.log10(mk));pj=[5,2,1].map(x=>x*d).find(v=>v<=mk);}
   const tj=pj>=1000?fmt(pj/1000,pj%1000?1:0)+' km':fmt(pj)+' m',ut=$('.north svg'),lo=$('#loc svg');
   k.innerHTML=`<div><h1>${esc(JUDUL)}</h1><div class="sb">Kecamatan Barong Tongkok · Kabupaten Kutai Barat · ${TAHUN}</div></div>
-  <div class="blk as"><div class="ut">${ut?ut.outerHTML:''}U</div><div><b class="s">Skala 1:${fmt(Math.round(skala))}</b><div class="bl" style="width:${(pj/mpx).toFixed(1)}px"></div><div class="lbb" style="width:${(pj/mpx).toFixed(1)}px"><span>0</span><span>${tj}</span></div></div></div>
+  <div class="blk as"><div class="ut">${ut?ut.outerHTML:''}U</div><div><b class="s">Skala 1 : ${fmt(Math.round(skala))}</b>${bilahRBI(mpx)}</div></div>
   <div class="blk lgd"><h2>Legenda</h2><div class="leg">${gp.map(([t,r])=>`<div class="gp${r.length>9?' pj':''}"><h4>${esc(t)}</h4>${r.join('')}</div>`).join('')}</div>${dtmOn?'<div style="margin-top:4px"><h4>Tinggi DTM (rentang area data)</h4><div class="rmp"></div><div class="rl"><span>102 m</span><span>155</span><span>208 m</span></div></div>':''}${on('c-demnas')?`<div style="margin-top:4px"><h4>DEMNAS (BIG, ±8 m)</h4><div class="rmp"></div><div class="rl"><span>0 m</span><span>230</span><span>460 m</span></div></div>`:''}</div>
   <div class="blk kt"><b>Proyeksi:</b> WGS 84 / UTM zona 50S (EPSG:32750)<br><b>Sistem grid:</b> Grid geografis WGS 84<br><b>Sumber:</b> Survei toponimi 4 Sep 2026 · Digitasi ortofoto 1 Des 2026 · DTM foto udara · Batas wilayah: BIG, Batas Kelurahan/Desa 1:10.000${on('c-demnas')?' · '+DEMNAS_KET:''}${dasar}<br><b>Tahun:</b> ${TAHUN}</div>
   <div class="blk bwh">${lo?`<div class="ix"><h2>Peta indeks Kab. Kutai Barat</h2>${indeksKoordinat(lo)}</div>`:''}
@@ -274,6 +296,10 @@ function isiKolom(){
   if(!muat()){const x=k.querySelector('.ix svg');if(x)x.style.width='112px';}
   if(!muat()){k.style.setProperty('--kl',3);}
   if(!muat()){let z=1;while(!muat()&&z>.6){z-=.04;k.style.height=(738/z)+'px';k.style.width=(306/z)+'px';k.style.left=(789/z)+'px';k.style.top=(26/z)+'px';k.style.zoom=z;}}
+  /* Zoom kolom memperkecil isi: bilah skala diperlebar sebanding agar ukurannya di kertas tetap benar. */
+  {const z=+k.style.zoom||1,b=k.querySelector('svg.rbi');if(b&&z!==1){b.setAttribute('width',(b.dataset.w/z).toFixed(2));b.setAttribute('height',(b.height.baseVal.value/z).toFixed(2));b.style.marginLeft=(-10/z)+'px';}}
+  /* Contoh garis batas area data di legenda cetak ikut tipis. */
+  k.querySelectorAll('.r').forEach(r=>{if(/Batas area data/.test(r.textContent)){const l=r.querySelector('.ln');if(l){l.style.borderTopWidth='1px';l.style.opacity='.75';}}});
   k.dataset.huruf=f.toFixed(1);k.dataset.muat=muat();
 }
 let cetak=null,temaCetak='ikut';
@@ -330,7 +356,7 @@ function siapkanCetak(ev){
     const coba=(p,a,b)=>{for(let t=a;t<=b;t+=.1){map.setView(p,t,{animate:false});if(!bolong(tutup))return true;}return false;};
     const dapat=coba(c1,z1,z+.1)||coba(c,Math.max(z-1,map.getMinZoom()),Math.min(map.getMaxZoom(),z+2.5));
     if(!dapat)map.setView(c1,z1,{animate:false});map.options.zoomSnap=sn;}
-  const buang=langsung?kanvasJadiSvg():null;cetak={c,z,tema,ingat,lepas:()=>{if(lepas)lepas();if(buang)buang();}};isiKolom();gambarKoordinat();return ingat;
+  const aoiPulih=tipiskanAoi(),buang=langsung?kanvasJadiSvg():null;cetak={c,z,tema,ingat,lepas:()=>{aoiPulih();if(lepas)lepas();if(buang)buang();}};isiKolom();gambarKoordinat();return ingat;
 }
 function pulihkanCetak(){
   if(!cetak)return;const {c,z,tema,lepas}=cetak;cetak=null;if(lepas)lepas();document.body.classList.remove('printing');document.documentElement.dataset.theme=tema;mbox.classList.remove('on');
