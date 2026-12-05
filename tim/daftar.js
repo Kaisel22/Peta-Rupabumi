@@ -1,2 +1,8 @@
-/* Daftar foto anggota yang sudah ada di folder ini (nama berkas tanpa .webp), mis. ['yunan_aryagama','farihin_alwi','muhammad_fiqia_akbar']. */
+/* Kartu tim (klik logo UPI/XCEL). Lihat BACA.txt.
+   FOTO_TIM: nama berkas foto yang sudah ada di folder ini (tanpa .webp).
+   PEMBIMBING_TIM: isi nama (dan foto bila ada) Dosen Pembimbing dan Mentor Magang; selama nama kosong kartu tampil "Nama menyusul". */
 window.FOTO_TIM=[];
+window.PEMBIMBING_TIM={
+  dosen:{nama:'',foto:''},
+  mentor:{nama:'',foto:''}
+};
