@@ -3,6 +3,6 @@
    PEMBIMBING_TIM: isi nama (dan foto bila ada) Dosen Pembimbing dan Mentor Magang; selama nama kosong kartu tampil "Nama menyusul". */
 window.FOTO_TIM=[];
 window.PEMBIMBING_TIM={
-  dosen:{nama:'',foto:''},
-  mentor:{nama:'',foto:''}
+  dosen:{nama:'Muhammad Ihsan, S.T., M.T.',inisial:'MI',foto:''},
+  mentor:{nama:'Ferdian Ramos, S.T., M.T.',inisial:'FR',foto:''}
 };
